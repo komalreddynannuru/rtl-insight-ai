@@ -64,6 +64,8 @@ from backend.defect_detection.config import (
     MULTICLASS_MODEL_FILE,
     MULTICLASS_OOD_FILE,
     MULTICLASS_PREP_FILE,
+    MULTI_DEFECT_AUDIT_JSON,
+    MULTI_DEFECT_CSV,
     RANDOM_SEED,
     VERIBUGBENCH_RAW_DIR,
 )
@@ -239,19 +241,16 @@ def _evaluate_binary(
     df: pd.DataFrame,
     out_dir: Path,
 ) -> dict[str, Any]:
-    """Train, 5-fold StratifiedGroupKFold CV, and evaluate binary mutant-vs-clean models."""
+    """Train, 5-fold StratifiedGroupKFold CV, and evaluate binary defect-vs-clean models."""
     X_all = df[FEATURE_COLUMNS].copy()
     y_all = df["label"].astype(int).to_numpy()
-    groups_all = df["project_id"].astype(str).to_numpy()
-
-    # Holdout split (project-grouped from pipeline)
-    train_mask = df["split"].isin(["train", "val"]).to_numpy()
-    test_mask = (df["split"] == "test").to_numpy()
-    # Guard: ensure both classes exist in test; otherwise record note
-    X_train_raw, y_train = X_all.iloc[train_mask], y_all[train_mask]
-    X_test_raw, y_test = X_all.iloc[test_mask], y_all[test_mask]
+    group_col = "group_id" if "group_id" in df.columns else "project_id"
+    groups_all = df[group_col].astype(str).to_numpy()
 
     cv = StratifiedGroupKFold(n_splits=5)
+    first_tr, first_te = next(cv.split(X_all, y_all, groups_all))
+    X_train_raw, y_train = X_all.iloc[first_tr], y_all[first_tr]
+    X_test_raw, y_test = X_all.iloc[first_te], y_all[first_te]
     models_proto = _build_models("binary", 2)
     results_table: list[dict[str, Any]] = []
     oof_probs: dict[str, np.ndarray] = {}
@@ -384,13 +383,14 @@ def _evaluate_binary(
 
 
 def _evaluate_multiclass(df: pd.DataFrame, out_dir: Path) -> dict[str, Any]:
-    """Train, 5-fold StratifiedGroupKFold CV, and evaluate 6 fault-family classes."""
-    mut_df = df[df["label"] == 1].copy()
+    """Train, 5-fold StratifiedGroupKFold CV, and evaluate fault-family classes."""
+    mut_df = df[(df["label"] == 1) & (df["fault_family"].notna()) & (df["fault_family"] != "clean")].copy()
     X_all = mut_df[FEATURE_COLUMNS].copy()
     le = LabelEncoder()
     y_all = le.fit_transform(mut_df["fault_family"].astype(str).to_numpy())
     class_names = list(le.classes_)
-    groups_all = mut_df["project_id"].astype(str).to_numpy()
+    group_col = "group_id" if "group_id" in mut_df.columns else "project_id"
+    groups_all = mut_df[group_col].astype(str).to_numpy()
     n_classes = len(class_names)
 
     cv = StratifiedGroupKFold(n_splits=5)
@@ -428,16 +428,15 @@ def _evaluate_multiclass(df: pd.DataFrame, out_dir: Path) -> dict[str, Any]:
         y_all, oof_preds[best_name], target_names=class_names, output_dict=True, zero_division=0
     )
 
-    # Holdout importance on project split
-    tr_mask = mut_df["split"].isin(["train", "val"]).to_numpy()
-    te_mask = (mut_df["split"] == "test").to_numpy()
+    # Holdout importance on group-split fold 0
+    tr_idx_mc, te_idx_mc = next(cv.split(X_all, y_all, groups_all))
     hprep = TabularPreprocessor(FEATURE_COLUMNS, scaler_type="robust")
-    X_htr = hprep.fit_transform(X_all.iloc[tr_mask])
-    X_hte = hprep.transform(X_all.iloc[te_mask])
+    X_htr = hprep.fit_transform(X_all.iloc[tr_idx_mc])
+    X_hte = hprep.transform(X_all.iloc[te_idx_mc])
     hmdl, use_sw_h = _build_models("multiclass", n_classes)[best_name]
-    _fit_model(hmdl, X_htr, y_all[tr_mask], use_sw_h)
+    _fit_model(hmdl, X_htr, y_all[tr_idx_mc], use_sw_h)
     global_imp = compute_global_importance(
-        hmdl, X_hte, y_all[te_mask], hprep.selected_columns_, scoring="f1_macro", random_state=RANDOM_SEED
+        hmdl, X_hte, y_all[te_idx_mc], hprep.selected_columns_, scoring="f1_macro", random_state=RANDOM_SEED
     )
 
     # Fit final deployed multi-class model + preprocessor + OOD on ALL validated mutants
@@ -509,9 +508,24 @@ def run_training() -> dict[str, Any]:
     EXPERIMENT_DIR.mkdir(parents=True, exist_ok=True)
     MODEL_DIR.mkdir(parents=True, exist_ok=True)
 
-    print("[Engine 1] Rebuilding validated VeriBugBench v1.0 dataset with Phase 2 parser...")
-    df, audit_summary = rebuild_validated_veribugbench()
-    print(f"  Validated rows={len(df)}, projects={df['project_id'].nunique()}")
+    if MULTI_DEFECT_CSV.exists():
+        print(f"[Engine 1] Loading Multi-Dataset Pool from {MULTI_DEFECT_CSV}...")
+        df = pd.read_csv(MULTI_DEFECT_CSV)
+        audit_summary = json.loads(MULTI_DEFECT_AUDIT_JSON.read_text(encoding="utf-8")) if MULTI_DEFECT_AUDIT_JSON.exists() else {}
+        group_col = "group_id"
+        ds_desc = (
+            f"Multi-Dataset RTL Defect Pool ({len(df):,} validated: VeriBugBench v1.0 + "
+            "HWE-bench real-world commit bugs/fixes + VeriDebug + CirFix + Clean Reference RTL)"
+        )
+        ver = "2.0.0-multidataset"
+    else:
+        print("[Engine 1] Rebuilding validated VeriBugBench v1.0 dataset with Phase 2 parser...")
+        df, audit_summary = rebuild_validated_veribugbench()
+        group_col = "project_id"
+        ds_desc = "VeriBugBench v1.0 (MIT; synthetic inverse mutations only — 0 real-world commit bugs)"
+        ver = "1.0.0"
+
+    print(f"  Validated rows={len(df)}, groups={df[group_col].nunique()}, clean={(df['label']==0).sum()}, bug/mutant={(df['label']==1).sum()}")
 
     print("[Engine 1] Training & evaluating Binary task (5-fold StratifiedGroupKFold)...")
     bin_res = _evaluate_binary(df, EXPERIMENT_DIR)
@@ -523,19 +537,13 @@ def run_training() -> dict[str, Any]:
 
     metadata = {
         "engine": "defect_detection",
-        "version": "1.0.0",
+        "version": ver,
         "trained_at_utc": datetime.now(timezone.utc).isoformat(),
         "random_seed": RANDOM_SEED,
         "feature_schema_version": FEATURE_SCHEMA_VERSION,
         "feature_columns": FEATURE_COLUMNS,
-        "dataset": "VeriBugBench v1.0 (MIT; synthetic inverse mutations only — 0 real-world commit bugs)",
-        "dataset_audit_summary": {
-            "validated_count": audit_summary["validated_count"],
-            "unverified_count": audit_summary["unverified_count"],
-            "excluded_count": audit_summary["excluded_count"],
-            "missing_mutant_files": audit_summary.get("missing_mutant_files"),
-            "project_count": int(df["project_id"].nunique()),
-        },
+        "dataset": ds_desc,
+        "dataset_audit_summary": audit_summary,
         "fault_family_map": FAULT_FAMILY_MAP,
         "disclaimer": DEFECT_ENGINE_DISCLAIMER,
         "binary_task": bin_res,

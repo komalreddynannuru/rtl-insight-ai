@@ -8,6 +8,8 @@ MODEL_DIR = ROOT / "models" / "synthesis_prediction"
 EXPERIMENT_DIR = ROOT / "experiments" / "synthesis_prediction"
 METREX_PROCESSED_CSV = ROOT / "datasets" / "processed" / "metrex_validated_training_eligible.csv"
 METREX_AUDIT_JSON = ROOT / "datasets" / "reports" / "metrex_audit_report.json"
+ENGINE2_MULTI_CSV = ROOT / "datasets" / "processed" / "engine2_multidataset_validated.csv"
+ENGINE2_MULTI_AUDIT_JSON = ROOT / "datasets" / "reports" / "engine2_multi_audit_report.json"
 
 RANDOM_SEED = 42
 

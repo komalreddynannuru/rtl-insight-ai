@@ -36,11 +36,14 @@ FAULT_FAMILY_MAP: dict[str, str] = {
 }
 
 DEFECT_ENGINE_DISCLAIMER = (
-    "Predictions reflect similarity to synthetic single-fault mutation patterns "
-    "from VeriBugBench v1.0 (0 real-world commit bugs in training data). "
-    "A flagged pattern is NOT a confirmed functional hardware bug unless "
-    "independently verified via simulation or formal checking."
+    "Predictions reflect similarity to real-world commit bug-fix patterns (HWE-bench), "
+    "curated RTL bugs (VeriDebug/CirFix), synthetic mutations (VeriBugBench v1.0), "
+    "and verified clean RTL baselines. A flagged pattern is NOT a confirmed functional "
+    "hardware bug unless independently verified via simulation or formal checking."
 )
+
+MULTI_DEFECT_CSV = ROOT / "datasets" / "processed" / "engine1_multidataset_validated.csv"
+MULTI_DEFECT_AUDIT_JSON = ROOT / "datasets" / "reports" / "engine1_multi_audit_report.json"
 
 BINARY_MODEL_FILE = "binary_model.joblib"
 BINARY_PREP_FILE = "binary_preprocessor.joblib"

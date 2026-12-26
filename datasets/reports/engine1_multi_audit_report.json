@@ -1,0 +1,108 @@
+{
+  "dataset_name": "Engine 1 Multi-Dataset Defect Detection Pool",
+  "total_validated_rows": 6687,
+  "label_distribution": {
+    "clean_0": 3126,
+    "defect_or_bug_1": 3561
+  },
+  "origin_distribution": {
+    "generated_mutation": 2427,
+    "clean_reference": 2106,
+    "real_world_commit_bug": 706,
+    "real_world_verified_fix": 670,
+    "curated_verilog_bug": 369,
+    "curated_verilog_fix": 350,
+    "benchmark_student_bug": 59
+  },
+  "fault_family_distribution": {
+    "expression": 968,
+    "statement_branch": 939,
+    "pointer_index": 433,
+    "clock_edge": 198,
+    "assign_io": 134,
+    "partselect_slice": 124
+  },
+  "unique_groups": 2342,
+  "source_breakdown": {
+    "VeriBugBench_v1": {
+      "raw": 2518,
+      "validated": 2518,
+      "validated_label_1": 2427,
+      "validated_label_0": 91
+    },
+    "HWE_Bench_RealWorld": {
+      "raw": 1854,
+      "excluded_syntax_error": 344,
+      "validated": 1376,
+      "validated_label_1": 706,
+      "validated_label_0": 670,
+      "excluded_conflicting_label": 75,
+      "excluded_duplicate": 51,
+      "excluded_size_or_empty": 8
+    },
+    "VeriDebug": {
+      "raw": 742,
+      "validated": 719,
+      "validated_label_1": 369,
+      "validated_label_0": 350,
+      "excluded_duplicate": 19,
+      "excluded_syntax_error": 4
+    },
+    "CirFix_Benchmarks": {
+      "raw": 114,
+      "validated": 101,
+      "validated_label_0": 42,
+      "validated_label_1": 59,
+      "excluded_duplicate": 8,
+      "excluded_syntax_error": 3,
+      "excluded_conflicting_label": 2
+    },
+    "VerilogEval_v2_Clean": {
+      "raw": 156,
+      "validated": 155,
+      "validated_label_0": 155,
+      "excluded_duplicate": 1
+    },
+    "RTLLM_Clean": {
+      "raw": 50,
+      "validated": 45,
+      "validated_label_0": 45,
+      "excluded_duplicate": 5
+    },
+    "RTL_PPA_Clean": {
+      "raw": 41,
+      "validated": 41,
+      "validated_label_0": 41
+    },
+    "Pluto_Clean": {
+      "raw": 232,
+      "validated": 232,
+      "validated_label_0": 232
+    },
+    "Pluto_Train_Clean": {
+      "raw": 1021,
+      "validated": 1000,
+      "validated_label_0": 1000,
+      "excluded_duplicate": 21
+    },
+    "PyraNet_Clean": {
+      "raw": 640,
+      "validated": 500,
+      "validated_label_0": 500,
+      "excluded_duplicate": 140
+    }
+  },
+  "excluded_external_dataset_audit": {
+    "dataset_name": "matthewdelorenzo/dpo_verilog_buggy",
+    "license": "MIT",
+    "original_count": 2774,
+    "parse_counts": {
+      "syntax_error": 1472,
+      "ok": 931,
+      "partial_unsupported": 370,
+      "empty_or_unreadable": 1
+    },
+    "rows_with_explicit_bug_comments": 2253,
+    "decision": "Excluded from training (high syntax_error rate + explicit '// Bug:' comments leak comment_lines)"
+  }
+}

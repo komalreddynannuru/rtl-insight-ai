@@ -47,6 +47,8 @@ from backend.explainability import compute_global_importance
 from backend.feature_extraction import FEATURE_COLUMNS, FEATURE_SCHEMA_VERSION
 from backend.preprocessing import TabularPreprocessor
 from backend.synthesis_prediction.config import (
+    ENGINE2_MULTI_AUDIT_JSON,
+    ENGINE2_MULTI_CSV,
     EXPERIMENT_DIR,
     METADATA_FILE,
     METREX_AUDIT_JSON,
@@ -150,6 +152,10 @@ def _train_single_target(
     meta: dict[str, Any],
     out_dir: Path,
 ) -> dict[str, Any]:
+    df_train = df_train[df_train[target].notna()].copy()
+    df_val = df_val[df_val[target].notna()].copy()
+    df_test = df_test[df_test[target].notna()].copy()
+
     prep = TabularPreprocessor(FEATURE_COLUMNS, scaler_type="robust")
     X_tr = prep.fit_transform(df_train[FEATURE_COLUMNS])
     X_va = prep.transform(df_val[FEATURE_COLUMNS])
@@ -277,10 +283,11 @@ def _train_single_target(
 
 
 def run_training() -> dict[str, Any]:
-    if not METREX_PROCESSED_CSV.exists():
-        raise FileNotFoundError(f"Missing MetRex validated CSV: {METREX_PROCESSED_CSV}")
+    csv_path = ENGINE2_MULTI_CSV if ENGINE2_MULTI_CSV.exists() else METREX_PROCESSED_CSV
+    if not csv_path.exists():
+        raise FileNotFoundError(f"Missing Engine 2 validated CSV: {csv_path}")
 
-    # Clean stale CircuitNet 3.0 artifacts so no mixed/stale targets remain
+    # Preserve replay_anchor if present or rebuild later; remove stale models cleanly
     if MODEL_DIR.exists():
         shutil.rmtree(MODEL_DIR)
     if EXPERIMENT_DIR.exists():
@@ -288,8 +295,8 @@ def run_training() -> dict[str, Any]:
     MODEL_DIR.mkdir(parents=True, exist_ok=True)
     EXPERIMENT_DIR.mkdir(parents=True, exist_ok=True)
 
-    print(f"[Engine 2 — MetRex] Loading {METREX_PROCESSED_CSV}...")
-    df = pd.read_csv(METREX_PROCESSED_CSV)
+    print(f"[Engine 2 — Pre-Synthesis] Loading {csv_path}...")
+    df = pd.read_csv(csv_path)
     df_train = df[df["split"] == "train"].copy()
     df_val = df[df["split"] == "val"].copy()
     df_test = df[df["split"] == "test"].copy()
@@ -340,15 +347,22 @@ def run_training() -> dict[str, Any]:
     fig.savefig(EXPERIMENT_DIR / "all_targets_r2_summary.png", dpi=140)
     plt.close(fig)
 
-    audit_summary = json.loads(METREX_AUDIT_JSON.read_text(encoding="utf-8")) if METREX_AUDIT_JSON.exists() else {}
+    is_multi = csv_path == ENGINE2_MULTI_CSV
+    audit_path = ENGINE2_MULTI_AUDIT_JSON if (is_multi and ENGINE2_MULTI_AUDIT_JSON.exists()) else METREX_AUDIT_JSON
+    audit_summary = json.loads(audit_path.read_text(encoding="utf-8")) if audit_path.exists() else {}
     metadata = {
         "engine": "synthesis_prediction",
-        "version": "2.0.0-metrex-presynth",
+        "version": "2.1.0-multi-presynth" if is_multi else "2.0.0-metrex-presynth",
         "trained_at_utc": datetime.now(timezone.utc).isoformat(),
         "random_seed": RANDOM_SEED,
         "feature_schema_version": FEATURE_SCHEMA_VERSION,
         "feature_columns": FEATURE_COLUMNS,
-        "dataset": "MetRex (24,029 validated Verilog modules; Yosys + Skywater 130nm pre-layout logic synthesis, BSD-3-Clause)",
+        "dataset": (
+            f"Multi-Dataset Pre-Synthesis Pool ({len(df):,} validated Yosys + Skywater 130nm modules: "
+            "MetRex + Pluto + Pluto-train + VerilogEval + RTLLM + a015kh + VeriBugBench Origins + PyraNet-Clean)"
+            if is_multi
+            else "MetRex (24,029 validated Verilog modules; Yosys + Skywater 130nm pre-layout logic synthesis, BSD-3-Clause)"
+        ),
         "dataset_audit_summary": audit_summary,
         "supported_targets": VERIFIED_TARGETS,
         "unsupported_targets": UNSUPPORTED_TARGETS,
