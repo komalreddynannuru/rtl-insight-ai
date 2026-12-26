@@ -87,3 +87,11 @@
   - `static_power_nw`: `Test R²(log1p)=+0.8302`, `RMSLE=0.9963`, `MdAE=34.29` nW
 - **Runtime & UI Alignment:** Updated `cli.py`, `backend/design_comparison/comparator.py`, `backend/quality_assessment/assessor.py`, `app/main.py`, `app/pages/3_Synthesis_Prediction.py`, `tests/test_synthesis_prediction.py`, `docs/engine2_evaluation_report.md`, and `README.md`.
 - Verified `examples/counter8.v` (`25.06` Sky130 cells / `238.66 µm²` / `0.835 ns` / `105.99 nW`), `42 / 42` unit tests, and 8/8 Streamlit `AppTest` pages (empty + populated).
+
+## 2026-12-27 — In-App Data-Quality-Gated Incremental Model Training
+
+- Built `backend/online_training/` (`ContributedDatasetStore` + `incremental_trainer.py`) enabling users to train Engine 1 and Engine 2 incrementally from verified uploaded `.v`/`.sv` designs (single-file or bulk `.v`/`.sv` + CSV batch) without fabricating pseudo-labels on unlabelled files.
+- Enforced strict quality gates on every contributed record: syntax-broken files (`syntax_error` / `empty_or_unreadable`), duplicates (`normalized_sha256`), non-positive Engine 2 metrics, and held-out split collisions are automatically quarantined (`Excluded`); zero raw RTL source is persisted in SQLite (`datasets/contributed/contributed_samples.sqlite`).
+- Generated compact train-split-only replay anchors (`models/*/replay_anchor.joblib`, `27 KB` Engine 2 / `23.5 KB` Engine 1) and automatic `backup_base/` snapshots so fast XGBoost warm-start and balanced gradient-boosted adaptation run smoothly in `< 3s` both locally and on Streamlit Cloud, alongside 1-click Reset to Base Pretrained Models.
+- Added upload-page training feedback (`app/pages/1_RTL_Upload_and_Validation.py`), dedicated page `app/pages/8_Train_and_Improve_Models.py`, and automatic Streamlit engine cache reload (`reload_engines_and_refresh_active()`).
+- Added unit tests in `tests/test_online_training.py`; verified `45 / 45` tests and `9 / 9` Streamlit `AppTest` pages cleanly.

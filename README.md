@@ -30,8 +30,8 @@ python -m unittest discover -s tests -v
   - Multi-class 6 fault families (`XGBoost`): `acc=0.4211`, `bal_acc=0.2727`, `macro-F1=0.2420`.
 - **Engine 2 — Pre-Synthesis Performance Prediction (`backend/synthesis_prediction/`):** Trained independently on **`24,029` validated pre-layout Verilog modules from MetRex** (Yosys + Skywater 130nm PDK, BSD-3-Clause; `16,801 / 3,648 / 3,580` leakage-free splits). `dynamic_power` is unavailable in MetRex and excluded rather than fabricated.
   - Held-out test `R²(log1p)` / `MdAE` (`XGBoost_log1p`): `area_um2` **`+0.8335`** (`MdAE 90.0 µm²`), `static_power_nw` **`+0.8302`** (`MdAE 34.3 nW`), `cell_count` **`+0.8146`** (`MdAE 11.2 Sky130 cells`), `delay_ns` **`+0.5878`** (`MdAE 0.28 ns`).
-- **Advanced Intelligence (`backend/quality_assessment/`, `backend/design_comparison/`, `backend/report_generation/`):** Transparent rubric quality assessment, rule-based improvement suggestions, review-priority risk analysis, compatibility-guarded multi-design comparison, SQLite history (no raw RTL stored), and ReportLab PDF/CSV/JSON exports.
-- **Dashboard (`app/`):** 8 Streamlit pages — Home, RTL Upload & Validation, Defect Detection, Synthesis Prediction, Design Comparison, RTL Quality Assessment, Dataset Quality Dashboard, and Reports & History.
+- **Advanced Intelligence (`backend/quality_assessment/`, `backend/design_comparison/`, `backend/report_generation/`, `backend/online_training/`):** Transparent rubric quality assessment, rule-based improvement suggestions, review-priority risk analysis, compatibility-guarded multi-design comparison, SQLite history (no raw RTL stored), ReportLab PDF/CSV/JSON exports, and data-quality-gated incremental adaptation on verified uploaded RTL (with 1-click reset to pretrained base models).
+- **Dashboard (`app/`):** 9 Streamlit pages — Home, RTL Upload & Validation, Defect Detection, Synthesis Prediction, Design Comparison, RTL Quality Assessment, Dataset Quality Dashboard, Reports & History, and **Train & Improve Models**.
 
 ## Key Documentation
 

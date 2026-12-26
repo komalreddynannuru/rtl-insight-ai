@@ -75,8 +75,8 @@ with s3:
         """
         <div class="step-box">
           <div class="step-num">3</div><br/>
-          <strong>Compare & Export Reports</strong><br/>
-          <small>Compare multiple RTL designs side-by-side and download clean PDF, CSV, or JSON reports for your team.</small>
+          <strong>Compare, Adapt &amp; Export</strong><br/>
+          <small>Compare designs, adapt AI models on your verified RTL data, and export clean PDF, CSV, or JSON reports.</small>
         </div>
         """,
         unsafe_allow_html=True,

@@ -12,6 +12,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from backend.defect_detection import DefectDetectionEngine
+from backend.online_training import ContributedDatasetStore
 from backend.quality_assessment import assess_rtl_quality
 from backend.report_generation import AnalysisHistoryStore
 from backend.rtl_parser import parse_rtl_source, validate_uploaded_bytes
@@ -52,6 +53,26 @@ def get_synthesis_engine() -> SynthesisPredictionEngine:
 @st.cache_resource(show_spinner=False)
 def get_history_store() -> AnalysisHistoryStore:
     return AnalysisHistoryStore()
+
+
+@st.cache_resource(show_spinner=False)
+def get_contribution_store() -> ContributedDatasetStore:
+    return ContributedDatasetStore()
+
+
+def reload_engines_and_refresh_active() -> None:
+    """Clear cached AI engines after retraining and refresh active design predictions."""
+    get_defect_engine.clear()
+    get_synthesis_engine.clear()
+    active = get_active_analysis()
+    if active and active.get("ok") and active.get("source_text"):
+        refreshed = run_full_analysis(
+            active["source_text"].encode("utf-8"),
+            active["design_name"],
+            save_to_history=False,
+        )
+        if refreshed.get("ok"):
+            set_active_analysis(refreshed)
 
 
 def run_full_analysis(

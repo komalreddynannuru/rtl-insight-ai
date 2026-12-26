@@ -13,9 +13,11 @@ datasets/inspected/
 datasets/cleaned/
 datasets/processed/
 datasets/rejected/
+datasets/contributed/
 # NOTE: datasets/reports/ is intentionally KEPT so Page 7 (Dataset Quality Dashboard) works when deployed!
 
 # Local runtime SQLite history & user-exported reports
+models/*/backup_base/
 experiments/analysis_history.db
 *.db
 *.sqlite
