@@ -1,4 +1,4 @@
-"""Shared backend service loaders and active-design session helpers for Streamlit."""
+"""Shared backend service loaders, sample-design loader, and session helpers."""
 from __future__ import annotations
 
 import sys
@@ -16,6 +16,27 @@ from backend.quality_assessment import assess_rtl_quality
 from backend.report_generation import AnalysisHistoryStore
 from backend.rtl_parser import parse_rtl_source, validate_uploaded_bytes
 from backend.synthesis_prediction import SynthesisPredictionEngine
+
+EXAMPLES_DIR = ROOT / "examples"
+
+BUILTIN_EXAMPLES: dict[str, dict[str, str]] = {
+    "counter8.v": {
+        "label": "8-Bit Counter (Clean Verilog)",
+        "desc": "Clean synchronous counter with async reset — great baseline example.",
+    },
+    "style_review.v": {
+        "label": "Style Review Example (4 Hints)",
+        "desc": "Contains common RTL coding pitfalls to showcase improvement suggestions.",
+    },
+    "alu_slice.sv": {
+        "label": "8-Bit ALU Slice (SystemVerilog)",
+        "desc": "Combinational + sequential SystemVerilog ALU using always_comb & always_ff.",
+    },
+    "broken_syntax.v": {
+        "label": "Broken Syntax Example",
+        "desc": "Demonstrates safe syntax validation before AI analysis.",
+    },
+}
 
 
 @st.cache_resource(show_spinner=False)
@@ -53,7 +74,6 @@ def run_full_analysis(
     pr.encoding_used = val.encoding_used
     pr.warnings = val.warnings
 
-    # Run Engine 1 and Engine 2 independently with graceful fault isolation
     try:
         defect_eng = get_defect_engine()
         defect_res = defect_eng.predict_from_source(val.text, val.sanitized_filename)
@@ -93,7 +113,7 @@ def run_full_analysis(
     return {
         "ok": True,
         "design_name": val.sanitized_filename,
-        "source_text": val.text,  # kept in session memory only, NOT written to SQLite!
+        "source_text": val.text,
         "validation": val.to_summary_dict(),
         "parse_result": pr.to_dict(),
         "defect_result": defect_res,
@@ -103,9 +123,47 @@ def run_full_analysis(
     }
 
 
+def load_example_analysis(filename: str, save_to_history: bool = False) -> dict[str, Any]:
+    """Load and analyze one of the built-in sample RTL designs."""
+    p = EXAMPLES_DIR / filename
+    if not p.exists():
+        return {"ok": False, "errors": [f"Sample file not found: {filename}"]}
+    return run_full_analysis(p.read_bytes(), p.name, save_to_history=save_to_history)
+
+
 def get_active_analysis() -> dict[str, Any] | None:
     return st.session_state.get("active_analysis")
 
 
 def set_active_analysis(bundle: dict[str, Any]) -> None:
     st.session_state["active_analysis"] = bundle
+
+
+def render_sidebar_status() -> None:
+    """Display a calm, helpful active-design card in the sidebar across all pages."""
+    with st.sidebar:
+        st.markdown("### Active Design")
+        active = get_active_analysis()
+        if active and active.get("ok"):
+            qa = active.get("quality_result") or {}
+            st.success(f"**{active['design_name']}**")
+            st.caption(
+                f"Quality: {qa.get('transparent_checklist_index', 'N/A')}/100  \n"
+                f"Priority: {(qa.get('risk_analysis') or {}).get('review_priority', 'N/A')}"
+            )
+        else:
+            st.info("No design selected yet.")
+            st.caption("Load a quick sample below or upload your `.v`/`.sv` file on **RTL Upload & Validation**.")
+        ex_names = [fn for fn in BUILTIN_EXAMPLES if (EXAMPLES_DIR / fn).exists()]
+        if ex_names:
+            pick = st.selectbox(
+                "Quick sample",
+                options=ex_names,
+                format_func=lambda f: BUILTIN_EXAMPLES[f]["label"],
+                key="sidebar_sample_pick",
+            )
+            if st.button("Load Sample", key="sidebar_load_btn", width="stretch"):
+                res = load_example_analysis(pick, save_to_history=False)
+                if res.get("ok"):
+                    set_active_analysis(res)
+                    st.rerun()

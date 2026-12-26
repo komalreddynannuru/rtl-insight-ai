@@ -1,4 +1,4 @@
-"""Page 4: Engine 2 — RTL Synthesis Performance Prediction."""
+"""Page 4: Early Synthesis Estimates (Engine 2 — Beginner-Friendly)."""
 from __future__ import annotations
 
 import sys
@@ -12,81 +12,111 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from app.components.state import get_active_analysis, get_synthesis_engine
-from app.components.ui import inject_theme, plot_explanation_bar, render_hero, render_ood_banner
+from app.components.state import get_active_analysis, get_synthesis_engine, render_sidebar_status
+from app.components.ui import (
+    inject_theme,
+    plot_explanation_bar,
+    render_empty_design_prompt,
+    render_familiarity_badge,
+    render_hero,
+)
 from backend.report_generation import build_json_bytes
 
-st.set_page_config(page_title="Synthesis Prediction — RTL Insight AI", page_icon="⚡", layout="wide")
+PLAIN_TARGET_HELP = {
+    "total_power": "Estimated total power consumption in CircuitNet 3.0 reference units.",
+    "cell_count": "Estimated number of standard logic cells after synthesis.",
+    "max_at": "Estimated arrival time of the slowest signal endpoint.",
+    "wns": "Worst Negative Slack: negative values indicate paths slower than the reference clock target.",
+    "tns": "Total Negative Slack: sum of timing slack across failing paths.",
+    "max_cell_delay": "Estimated slowest single-gate arc delay.",
+    "mean_cell_delay": "Estimated average gate arc delay across the circuit.",
+}
+
+st.set_page_config(page_title="Synthesis Estimates — RTL Insight AI", page_icon="⚡", layout="wide")
 inject_theme()
+render_sidebar_status()
+
 render_hero(
-    "Engine 2: Synthesis Performance Prediction",
-    "Per-target ML estimates trained on CircuitNet 3.0 canonical unmutated designs with p10–p90 residual bands",
+    "Early Synthesis Performance Estimates",
+    "Preview estimated power, logic cell count, and timing behavior before running lengthy EDA synthesis flows.",
 )
 
 eng = get_synthesis_engine()
 if not eng.is_available():
-    st.error("**Model Not Available** — Engine 2 artifacts failed to load or are missing in `models/synthesis_prediction/`.")
+    st.info("**Synthesis estimation models are currently unavailable in this environment.**")
     err_msg = eng.get_status().get("load_error")
     if err_msg:
-        st.code(err_msg)
+        with st.expander("Technical Details"):
+            st.code(err_msg)
     st.stop()
 
 active = get_active_analysis()
 if not active or not active.get("ok"):
-    st.info("No active design loaded. Upload an RTL file on **RTL Upload and Validation** first.")
+    render_empty_design_prompt("Select a design to estimate early synthesis metrics.")
     st.stop()
 
 res = active["synthesis_result"]
-st.caption(f"Active Design: **{active['design_name']}** | Engine Version: `{res.get('model_version', 'N/A')}`")
+st.caption(f"Estimating hardware metrics for **{active['design_name']}**")
 
 if res.get("status") == "parse_failed_not_predicted":
-    st.error(res.get("message", "Parse failed."))
+    st.warning("Fix the syntax issues on **Upload & Analyze** first so synthesis metrics can be estimated.")
     st.stop()
 if res.get("status") != "ok":
-    st.error(f"Engine 2 unavailable: {res.get('message', res.get('status'))}")
+    st.info(f"Synthesis estimates unavailable: {res.get('message', res.get('status'))}")
     st.stop()
 
-st.warning(f"**Technology & Limitation Disclosure:** {res.get('disclaimer')}")
-render_ood_banner(res.get("ood"), "Engine 2 OOD Check")
+render_familiarity_badge(res.get("ood"), "Circuit Structure Match")
 
 preds = res.get("predictions") or {}
+
+# 1. Clean 4-Card Headline Metrics
+k_cols = st.columns(4)
+headline = [
+    ("total_power", "Estimated Power", "ref. units"),
+    ("cell_count", "Estimated Cells", "cells"),
+    ("max_cell_delay", "Max Cell Delay", "ref. time"),
+    ("mean_cell_delay", "Mean Cell Delay", "ref. time"),
+]
+for col, (key, title, unit_lbl) in zip(k_cols, headline):
+    with col:
+        if key in preds:
+            v = preds[key]["predicted_value"]
+            fmt = f"{v:,.0f}" if key == "cell_count" else f"{v:.3f}"
+            st.metric(title, f"{fmt}", help=PLAIN_TARGET_HELP.get(key, ""))
+            st.caption(unit_lbl)
+        else:
+            st.metric(title, "Unavailable")
+
+st.markdown("---")
+
+# 2. Full Breakdown Table
+st.subheader("All Supported Metrics & Typical Ranges")
 rows = []
 for tgt, info in preds.items():
     iv = info.get("interval_p10_p90") or {}
     rows.append(
         {
-            "Target": info["display_name"],
-            "Key": tgt,
-            "Predicted": info["predicted_value"],
-            "p10 Lower": iv.get("lower"),
-            "p90 Upper": iv.get("upper"),
-            "Model": info.get("model_name"),
-            "5-Fold CV R²": info.get("cv_r2"),
-            "Unit / Status": info.get("unit"),
+            "Metric": info["display_name"],
+            "Estimate": round(float(info["predicted_value"]), 4),
+            "Typical Low (p10)": round(float(iv.get("lower", 0)), 4),
+            "Typical High (p90)": round(float(iv.get("upper", 0)), 4),
+            "What It Means": PLAIN_TARGET_HELP.get(tgt, ""),
         }
     )
-
-st.subheader("Predicted Synthesis Metrics (Dataset-Native Units)")
 st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
 
-# Explicitly disclose unsupported targets
-unsup = res.get("unsupported_targets") or {}
-if unsup:
-    for ut, reason in unsup.items():
-        st.info(f"**Unsupported target `{ut}`:** {reason}")
-
-# Error-bar chart for selected target family
+# 3. Interactive Target Inspector
 st.markdown("---")
-st.subheader("Inspect Prediction Explanation & Residual Band")
+st.subheader("Explore What Drives Each Estimate")
 if preds:
     chosen = st.selectbox(
-        "Select target metric to inspect SHAP / feature contributions",
+        "Choose a metric to inspect its expected range and top RTL drivers",
         options=list(preds.keys()),
-        format_func=lambda k: f"{preds[k]['display_name']} ({preds[k]['predicted_value']})",
+        format_func=lambda k: f"{preds[k]['display_name']} — {preds[k]['predicted_value']}",
     )
     info = preds[chosen]
     iv = info["interval_p10_p90"]
-    c1, c2 = st.columns([1, 1.8])
+    c1, c2 = st.columns([1, 1.7])
     with c1:
         val = float(info["predicted_value"])
         lo = float(iv["lower"])
@@ -96,26 +126,41 @@ if preds:
                 x=[info["display_name"]],
                 y=[val],
                 mode="markers",
-                marker=dict(size=14, color="#1b4965"),
-                error_y=dict(type="data", symmetric=False, array=[hi - val], arrayminus=[val - lo], thickness=3, width=10, color="#2c7fb8"),
+                marker=dict(size=15, color="#0d9488"),
+                error_y=dict(
+                    type="data",
+                    symmetric=False,
+                    array=[max(0.0, hi - val)],
+                    arrayminus=[max(0.0, val - lo)],
+                    thickness=3,
+                    width=12,
+                    color="#1b4965",
+                ),
             )
         )
         fig_iv.update_layout(
-            title=f"{info['display_name']} + p10–p90 Band",
-            yaxis_title=info["unit"][:40],
+            title="Estimate & Typical Expected Range",
+            yaxis_title="Dataset-Native Units",
             height=320,
             template="plotly_white",
         )
         st.plotly_chart(fig_iv, width="stretch")
-        st.caption(iv.get("note", ""))
     with c2:
-        fig_exp = plot_explanation_bar(info["explanation"], f"{info['display_name']} Contributions")
+        fig_exp = plot_explanation_bar(info["explanation"], f"Top RTL Drivers — {info['display_name']}")
         if fig_exp:
             st.plotly_chart(fig_exp, width="stretch")
-        st.caption(info["explanation"].get("disclaimer", ""))
+
+with st.expander("About Reference Units, Unavailable Area & Model Scope"):
+    st.markdown(
+        f"""
+        - **Reference Conditions:** {res.get('disclaimer')}
+        - **Silicon Area:** Physical silicon area (µm²) is not available because the public CircuitNet 3.0 release excludes standard-cell `.lib` area tables. Estimated **Cell Count** serves as a structural size indicator instead.
+        - **Expected Ranges:** Low/High (`p10–p90`) ranges are empirical uncertainty bounds derived from 5-fold cross-validation residuals, not formal signoff guarantees.
+        """
+    )
 
 st.download_button(
-    "Download Synthesis Predictions (JSON)",
+    "Download Synthesis Estimates (JSON)",
     data=build_json_bytes(res),
     file_name=f"{active['design_name']}_synthesis_report.json",
     mime="application/json",

@@ -1,4 +1,4 @@
-"""Page 8: Reports and Analysis History."""
+"""Page 8: Downloadable Reports & Local History (Beginner-Friendly)."""
 from __future__ import annotations
 
 import sys
@@ -11,8 +11,8 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from app.components.state import get_active_analysis, get_history_store
-from app.components.ui import inject_theme, render_hero
+from app.components.state import get_active_analysis, get_history_store, render_sidebar_status
+from app.components.ui import inject_theme, render_empty_design_prompt, render_hero
 from backend.report_generation import (
     build_csv_bytes,
     build_individual_pdf_bytes,
@@ -22,14 +22,17 @@ from backend.report_generation import (
 
 st.set_page_config(page_title="Reports & History — RTL Insight AI", page_icon="📄", layout="wide")
 inject_theme()
+render_sidebar_status()
+
 render_hero(
     "Reports & Analysis History",
-    "Download PDF/CSV/JSON reports for the active design and manage local SQLite history (no raw RTL source stored)",
+    "Download shareable PDF, CSV, and JSON reports or manage your local analysis history (raw RTL code is never stored).",
 )
 
 active = get_active_analysis()
-st.subheader("Active Design Reports")
+st.subheader("Export Report for Active Design")
 if active and active.get("ok"):
+    st.caption(f"Ready to export for **{active['design_name']}**")
     d1, d2, d3 = st.columns(3)
     with d1:
         pdf_bytes = build_individual_pdf_bytes(
@@ -40,10 +43,11 @@ if active and active.get("ok"):
             active["quality_result"],
         )
         st.download_button(
-            "Download Individual Report (PDF)",
+            "Download PDF Report",
             data=pdf_bytes,
             file_name=f"{active['design_name']}_analysis_report.pdf",
             mime="application/pdf",
+            width="stretch",
         )
     with d2:
         csv_bytes = build_single_analysis_csv_bytes(
@@ -54,10 +58,11 @@ if active and active.get("ok"):
             active["quality_result"],
         )
         st.download_button(
-            "Download Individual Report (CSV)",
+            "Download CSV Summary",
             data=csv_bytes,
             file_name=f"{active['design_name']}_analysis_report.csv",
             mime="text/csv",
+            width="stretch",
         )
     with d3:
         payload = {
@@ -68,33 +73,31 @@ if active and active.get("ok"):
             "quality_result": active["quality_result"],
         }
         st.download_button(
-            "Download Full Bundle (JSON)",
+            "Download Full JSON Bundle",
             data=build_json_bytes(payload),
             file_name=f"{active['design_name']}_analysis_bundle.json",
             mime="application/json",
+            width="stretch",
         )
 else:
-    st.info("No active design in session. Upload one on **RTL Upload and Validation** to export an individual PDF/CSV.")
+    render_empty_design_prompt("Select a design to generate an individual PDF or CSV report.")
 
 st.markdown("---")
-st.subheader("Saved Analysis History (SQLite — Metadata & Predictions Only)")
+st.subheader("Saved Analysis History")
 store = get_history_store()
 items = store.list_analyses(limit=200)
 
 if not items:
-    st.info("Analysis history is empty.")
+    st.info("No saved analyses yet. Enable **Save summary to Analysis History** when analyzing an uploaded file.")
 else:
     hdf = pd.DataFrame(
         [
             {
                 "ID": r["id"],
                 "Design": r["design_id"],
-                "Timestamp (UTC)": r["timestamp_utc"][:19].replace("T", " "),
-                "SHA-256 (prefix)": r["sha256"][:12],
-                "Parse": r["parse_status"],
-                "Defect Ver": r["defect_model_version"] or "N/A",
-                "Synth Ver": r["synth_model_version"] or "N/A",
-                "Checklist Index": r["checklist_index"],
+                "Analyzed (UTC)": r["timestamp_utc"][:16].replace("T", " "),
+                "Syntax": "Valid" if r["parse_status"] == "ok" else r["parse_status"],
+                "Checklist Score": r["checklist_index"],
                 "Review Priority": r["review_priority"],
             }
             for r in items
@@ -111,18 +114,18 @@ else:
 
     c1, c2 = st.columns(2)
     with c1:
-        del_id = st.selectbox("Select record ID to inspect or delete", options=[r["id"] for r in items])
+        del_id = st.selectbox("Select record ID to inspect or remove", options=[r["id"] for r in items])
         rec = store.get_analysis(int(del_id))
         if rec:
-            with st.expander(f"Inspect record #{del_id} summary JSON"):
+            with st.expander(f"Inspect record #{del_id} summary"):
                 st.json(rec["summary"])
         if st.button(f"Delete Record #{del_id}"):
             store.delete_analysis(int(del_id))
             st.success(f"Deleted record #{del_id}.")
             st.rerun()
     with c2:
-        st.markdown("**Clear All History**")
-        if st.checkbox("Confirm delete ALL saved analysis records"):
+        st.markdown("**Clear History**")
+        if st.checkbox("Confirm clearing all saved history records"):
             if st.button("Clear All History", type="secondary"):
                 cnt = store.clear_all()
                 st.success(f"Cleared {cnt} record(s).")
