@@ -25,7 +25,10 @@ render_hero(
 
 eng = get_synthesis_engine()
 if not eng.is_available():
-    st.error("**Model Not Available** — Engine 2 artifacts are missing in `models/synthesis_prediction/`.")
+    st.error("**Model Not Available** — Engine 2 artifacts failed to load or are missing in `models/synthesis_prediction/`.")
+    err_msg = eng.get_status().get("load_error")
+    if err_msg:
+        st.code(err_msg)
     st.stop()
 
 active = get_active_analysis()

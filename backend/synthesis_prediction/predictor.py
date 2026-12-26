@@ -46,19 +46,32 @@ class SynthesisPredictionEngine:
         if not meta_p.exists():
             self._load_error = f"Metadata file not found in {self.model_dir}"
             return
+        errors: list[str] = []
         try:
             self.metadata = json.loads(meta_p.read_text(encoding="utf-8"))
-            if (self.model_dir / PREP_FILE).exists() and (self.model_dir / OOD_FILE).exists():
+        except Exception as exc:
+            self._load_error = f"metadata.json: {exc}"
+            return
+
+        if (self.model_dir / PREP_FILE).exists() and (self.model_dir / OOD_FILE).exists():
+            try:
                 self.shared_prep = TabularPreprocessor.load(self.model_dir / PREP_FILE)
                 self.ood = FeatureOODDetector.load(self.model_dir / OOD_FILE)
-            for target in self.metadata.get("supported_targets", []):
-                mp = self.model_dir / f"{target}_model.joblib"
-                pp = self.model_dir / f"{target}_preprocessor.joblib"
-                if mp.exists() and pp.exists():
+            except Exception as exc:
+                errors.append(f"ood_detector: {exc}")
+
+        for target in self.metadata.get("supported_targets", []):
+            mp = self.model_dir / f"{target}_model.joblib"
+            pp = self.model_dir / f"{target}_preprocessor.joblib"
+            if mp.exists() and pp.exists():
+                try:
                     self.target_models[target] = joblib.load(mp)
                     self.target_preps[target] = TabularPreprocessor.load(pp)
-        except Exception as exc:
-            self._load_error = str(exc)
+                except Exception as exc:
+                    errors.append(f"{target}: {exc}")
+
+        if errors:
+            self._load_error = "; ".join(errors)
 
     def is_available(self) -> bool:
         return len(self.target_models) > 0

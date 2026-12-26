@@ -25,7 +25,10 @@ render_hero(
 
 eng = get_defect_engine()
 if not eng.is_available():
-    st.error("**Model Not Available** — Engine 1 artifacts are missing in `models/defect_detection/`.")
+    st.error("**Model Not Available** — Engine 1 artifacts failed to load or are missing in `models/defect_detection/`.")
+    err_msg = eng.get_status().get("load_error")
+    if err_msg:
+        st.code(err_msg)
     st.stop()
 
 active = get_active_analysis()

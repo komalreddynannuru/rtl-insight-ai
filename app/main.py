@@ -58,6 +58,8 @@ with c1:
         """,
         unsafe_allow_html=True,
     )
+    if defect_status.get("load_error"):
+        st.caption(f"⚠️ Engine 1 load notice: `{defect_status['load_error']}`")
 
 with c2:
     ok_s = synth_status["available"]
@@ -77,6 +79,8 @@ with c2:
         """,
         unsafe_allow_html=True,
     )
+    if synth_status.get("load_error"):
+        st.caption(f"⚠️ Engine 2 load notice: `{synth_status['load_error']}`")
 
 # Row 2: Dataset Audit Snapshot
 st.subheader("Audited Dataset Status")

@@ -53,20 +53,33 @@ class DefectDetectionEngine:
         if not meta_p.exists():
             self._load_error = f"Metadata file not found in {self.model_dir}"
             return
+        errors: list[str] = []
         try:
             self.metadata = json.loads(meta_p.read_text(encoding="utf-8"))
-            if (self.model_dir / BINARY_MODEL_FILE).exists():
+        except Exception as exc:
+            self._load_error = f"metadata.json: {exc}"
+            return
+
+        if (self.model_dir / BINARY_MODEL_FILE).exists():
+            try:
                 self.binary_model = joblib.load(self.model_dir / BINARY_MODEL_FILE)
                 self.binary_prep = TabularPreprocessor.load(self.model_dir / BINARY_PREP_FILE)
                 self.binary_ood = FeatureOODDetector.load(self.model_dir / BINARY_OOD_FILE)
-            if (self.model_dir / MULTICLASS_MODEL_FILE).exists():
+            except Exception as exc:
+                errors.append(f"binary: {exc}")
+
+        if (self.model_dir / MULTICLASS_MODEL_FILE).exists():
+            try:
                 bundle = joblib.load(self.model_dir / MULTICLASS_MODEL_FILE)
                 self.mc_model = bundle["model"]
                 self.mc_le = bundle["label_encoder"]
                 self.mc_prep = TabularPreprocessor.load(self.model_dir / MULTICLASS_PREP_FILE)
                 self.mc_ood = FeatureOODDetector.load(self.model_dir / MULTICLASS_OOD_FILE)
-        except Exception as exc:
-            self._load_error = str(exc)
+            except Exception as exc:
+                errors.append(f"multiclass: {exc}")
+
+        if errors:
+            self._load_error = "; ".join(errors)
 
     def is_available(self) -> bool:
         return self.binary_model is not None or self.mc_model is not None
