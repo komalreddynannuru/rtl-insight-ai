@@ -1,8 +1,5 @@
-target,best_model,n_samples,r2,rmse,mae,mape_pct
-total_power,XGBoost_log1p,1780,0.5425,15.825678,6.254979,56.918
-cell_count,XGBoost_log1p,1780,0.5117,1504.53933,592.675474,49.86
-max_at,XGBoost_log1p,1780,0.1698,2.911009,0.659697,43.047
-wns,HistGradientBoosting,1780,0.1233,2.944772,0.937454,
-tns,MLP_Lightweight,1780,0.1006,229.474241,47.459687,
-max_cell_delay,XGBoost,1780,0.578,0.078466,0.03494,15.43
-mean_cell_delay,XGBoost,1780,0.5382,0.00647,0.004628,8.896
+target,best_model,n_train,n_val,n_test,test_r2_log1p,test_rmsle,test_mdae,test_mae,test_mape_pct
+cell_count,XGBoost_log1p,16801,3648,3580,0.8146,0.9718,11.2129,1328.9286,140.74
+area_um2,XGBoost_log1p,16801,3648,3580,0.8335,0.9901,90.0222,16105.6621,122.09
+delay_ns,XGBoost_log1p,16801,3648,3580,0.5878,0.5486,0.2766,14.309,121.71
+static_power_nw,XGBoost_log1p,16801,3648,3580,0.8302,0.9963,34.2873,6238.532,127.0

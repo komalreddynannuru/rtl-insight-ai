@@ -107,7 +107,7 @@ def _print_single_summary(res: dict) -> None:
         print(f"Engine 1: {dr.get('status')} ({dr.get('message', '')})")
 
     if sr.get("status") == "ok":
-        print(f"Engine 2 (Synthesis Estimates - CircuitNet 3.0 native units; OOD={(sr.get('ood') or {}).get('ood_status')}):")
+        print(f"Engine 2 (Pre-Synthesis Estimates - MetRex / Sky130; OOD={(sr.get('ood') or {}).get('ood_status')}):")
         for k, v in sr["predictions"].items():
             iv = v["interval_p10_p90"]
             print(f"  - {k:16s}: {v['predicted_value']}  [p10={iv['lower']}, p90={iv['upper']}]")

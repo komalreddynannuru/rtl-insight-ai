@@ -75,3 +75,15 @@
 - Retrained Engine 2 on **`1,780` validated canonical designs** (`141` unverified, `78` excluded): RMSE & MAE improved across all 7/7 targets; `total_power` R²=`+0.5787`, `max_cell_delay` R²=`+0.5780`, `cell_count` R²=`+0.5444`, `mean_cell_delay` R²=`+0.5382` (MAPE `8.9%`).
 - Updated `docs/engine2_evaluation_report.md` and `README.md`.
 - Switched Engine 2 selection criterion on strictly positive heavy-tail targets (`total_power`, `cell_count`, `max_at`) to prefer `log1p`-transformed models + scale-aware relative `p10–p90` intervals (`predictor.py`), cutting `total_power` MAPE `101.4% → 56.9%` (`R²=+0.5425`) and `cell_count` MAPE `95.6% → 49.9%` (`R²=+0.5117`) while preventing negative extrapolation to `0.0`.
+
+## 2026-12-27 — Engine 2 Pre-Synthesis Upgrade (MetRex / Skywater 130nm)
+
+- **Root Cause Fixed:** CircuitNet 3.0's public `cell_count` and `total_power` come from post-P&R netlists, inflating small-RTL predictions (`counter8.v` predicted `~165` cells instead of pre-synthesis complexity).
+- **New Pre-Synthesis Dataset Audit (`scale-lab/MetRex`, BSD-3-Clause):** Stream-audited all `25,868` rows (`backend/data_validation/audit_metrex.py`, `189.1s`) → **`24,029` Validated** (`train=16,801`, `val=3,648`, `test=3,580`, `0` overlap), `1,075` Unverified, `764` Excluded (`748` near-dupes + `16` syntax errors), `0` missing/non-positive targets, `99.93%` parse success rate. Saved `datasets/reports/metrex_audit_report.json` and `docs/data_quality_reports/metrex.md`.
+- **Engine 2 Retraining (`2.0.0-metrex-presynth`):** Retrained on Yosys + Sky130 pre-synthesis metrics (`cell_count`, `area_um2`, `delay_ns`, `static_power_nw`; `dynamic_power` explicitly marked unsupported). Removed stale CircuitNet 3.0 `.joblib` artifacts. Test results (`XGBoost_log1p`):
+  - `cell_count`: `Test R²(log1p)=+0.8146`, `RMSLE=0.9718`, `MdAE=11.21` cells
+  - `area_um2`: `Test R²(log1p)=+0.8335`, `RMSLE=0.9901`, `MdAE=90.02` µm²
+  - `delay_ns`: `Test R²(log1p)=+0.5878`, `RMSLE=0.5486`, `MdAE=0.2766` ns
+  - `static_power_nw`: `Test R²(log1p)=+0.8302`, `RMSLE=0.9963`, `MdAE=34.29` nW
+- **Runtime & UI Alignment:** Updated `cli.py`, `backend/design_comparison/comparator.py`, `backend/quality_assessment/assessor.py`, `app/main.py`, `app/pages/3_Synthesis_Prediction.py`, `tests/test_synthesis_prediction.py`, `docs/engine2_evaluation_report.md`, and `README.md`.
+- Verified `examples/counter8.v` (`25.06` Sky130 cells / `238.66 µm²` / `0.835 ns` / `105.99 nW`), `42 / 42` unit tests, and 8/8 Streamlit `AppTest` pages (empty + populated).

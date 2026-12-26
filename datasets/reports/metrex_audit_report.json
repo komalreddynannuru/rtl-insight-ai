@@ -1,0 +1,109 @@
+{
+  "dataset_name": "MetRex (Yosys + Skywater 130nm Pre-P&R Logic Synthesis)",
+  "source_url": "https://huggingface.co/datasets/scale-lab/MetRex",
+  "license": "BSD-3-Clause",
+  "schema_version": "1.0.0",
+  "original_record_count": 25868,
+  "json_parse_errors": 0,
+  "validated_count": 24029,
+  "unverified_count": 1075,
+  "excluded_count": 764,
+  "corrupted_unreadable_rtl_count": 0,
+  "exact_duplicate_count": 0,
+  "near_duplicate_count": 748,
+  "parse_status_counts": {
+    "ok": 25044,
+    "partial_unsupported": 807,
+    "syntax_error": 17
+  },
+  "rtl_parse_success_rate": 0.9993,
+  "rtl_to_report_match_rate": 1.0,
+  "target_missing_counts": {
+    "cell_count": 0,
+    "area_um2": 0,
+    "delay_ns": 0,
+    "static_power_nw": 0
+  },
+  "target_nonpositive_counts": {
+    "cell_count": 0,
+    "area_um2": 0,
+    "delay_ns": 0,
+    "static_power_nw": 0
+  },
+  "audit_reason_counts": {
+    "ok": 24029,
+    "contains_unsupported_sv_or_macro_constructs": 794,
+    "near_duplicate_normalized_rtl": 748,
+    "degenerate_single_cell_synthesis": 281,
+    "rtl_syntax_error": 16
+  },
+  "outlier_stats_validated": {
+    "cell_count": {
+      "evaluated": true,
+      "count_valid": 24029,
+      "count_outliers": 2496,
+      "q1": 6.0,
+      "q3": 154.0,
+      "iqr": 148.0,
+      "lower_fence": -438.0,
+      "upper_fence": 598.0,
+      "min": 1.0,
+      "median": 28.0,
+      "max": 346797.0,
+      "method": "IQR*3.0"
+    },
+    "area_um2": {
+      "evaluated": true,
+      "count_valid": 24029,
+      "count_outliers": 2505,
+      "q1": 60.06,
+      "q3": 1455.22,
+      "iqr": 1395.16,
+      "lower_fence": -4125.42,
+      "upper_fence": 5640.7,
+      "min": 3.75,
+      "median": 258.97,
+      "max": 4978792.11,
+      "method": "IQR*3.0"
+    },
+    "delay_ns": {
+      "evaluated": true,
+      "count_valid": 24029,
+      "count_outliers": 1690,
+      "q1": 0.33,
+      "q3": 2.05,
+      "iqr": 1.72,
+      "lower_fence": -4.83,
+      "upper_fence": 7.21,
+      "min": 0.02,
+      "median": 0.79,
+      "max": 58229.33,
+      "method": "IQR*3.0"
+    },
+    "static_power_nw": {
+      "evaluated": true,
+      "count_valid": 24029,
+      "count_outliers": 2527,
+      "q1": 23.74,
+      "q3": 554.2,
+      "iqr": 530.46,
+      "lower_fence": -1567.64,
+      "upper_fence": 2145.58,
+      "min": 0.42,
+      "median": 99.04,
+      "max": 1898647.79,
+      "method": "IQR*3.0"
+    }
+  },
+  "split_info": {
+    "split_counts": {
+      "train": 16801,
+      "val": 3648,
+      "test": 3580
+    },
+    "unique_groups": 24029,
+    "group_overlap_across_splits": 0,
+    "normalized_hash_overlap_across_splits": 0
+  },
+  "elapsed_seconds": 189.1
+}

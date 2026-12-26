@@ -1,7 +1,0 @@
-target,model,n_samples,mae,rmse,r2,mape_pct,use_log1p
-tns,MLP_Lightweight,1780,47.459687,229.474241,0.1006,,False
-tns,XGBoost,1780,41.430132,235.426857,0.0533,,False
-tns,RandomForest,1780,42.050968,241.62954,0.0028,,False
-tns,Dummy_Median_Baseline,1780,40.464767,244.403004,-0.0202,,False
-tns,HistGradientBoosting,1780,52.92041,246.459147,-0.0375,,False
-tns,GradientBoosting,1780,43.439867,251.305361,-0.0787,,False

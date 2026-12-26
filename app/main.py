@@ -138,9 +138,9 @@ with c2:
     st.markdown(
         f"""
         <div class="soft-card soft-card-blue">
-          <strong>Early Synthesis Estimator (Engine 2)</strong> &nbsp; {pill_s}<br/>
+          <strong>Pre-Synthesis Estimator (Engine 2)</strong> &nbsp; {pill_s}<br/>
           <small>
-            Estimates {n_tgts} early hardware metrics (power, cell count, arrival time, WNS/TNS, and cell delays) using models trained on 1,780 validated CircuitNet 3.0 designs.
+            Estimates {n_tgts} pre-layout logic-synthesis metrics (standard-cell count, silicon area in µm², critical delay in ns, and static power in nW) trained on 24,029 validated MetRex designs (Yosys + Sky130).
           </small>
         </div>
         """,
@@ -173,7 +173,7 @@ with col_r:
     ds_rows = []
     for label, rp in [
         ("VeriBugBench v1.0 (Patterns)", ROOT / "datasets" / "reports" / "veribugbench_v1_phase3_audit_report.json"),
-        ("CircuitNet 3.0 (Synthesis)", ROOT / "datasets" / "reports" / "circuitnet3_canon600_audit_report.json"),
+        ("MetRex (Pre-Synthesis Yosys/Sky130)", ROOT / "datasets" / "reports" / "metrex_audit_report.json"),
     ]:
         if rp.exists():
             d = json.loads(rp.read_text(encoding="utf-8"))
@@ -193,7 +193,7 @@ with st.expander("Methodology, Scientific Scope & Technical Notes"):
         """
         - **Advisory & Early-Stage Guidance:** RTL Insight AI provides static RTL analysis and early ML estimates. Predictions are **not** equivalent to formal simulation verification or commercial EDA synthesis signoff.
         - **Engine 1 Scope:** Trained on synthetic single-fault mutations from VeriBugBench v1.0 (`2,427` mutants, `91` clean baselines). Flagged patterns indicate review candidates, not confirmed hardware bugs.
-        - **Engine 2 Scope:** Trained on `1,780` validated CircuitNet 3.0 designs using dataset-native units (silicon `area` and specific PDK/clock constraints are excluded from the public CircuitNet 3.0 release).
+        - **Engine 2 Scope:** Trained on `24,029` validated MetRex Verilog modules synthesized with open-source **Yosys + Skywater 130nm PDK** (`cell_count`, `area_um2`, `delay_ns`, `static_power_nw`). Reflects pre-layout logic synthesis (dynamic switching power and P&R clock-tree/routing parasitics are excluded).
         - **Privacy:** Uploaded RTL source code is analyzed in session memory only and is **not** stored in the local history database.
         """
     )

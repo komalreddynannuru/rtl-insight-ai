@@ -15,3 +15,13 @@ Chronological log of all data-quality actions, exclusions, and discoveries execu
 | 2026-12-26 | VeriMM | Remote README + GitHub API inspection | 57,304 documented designs; 200 JSONL chunks; 735.4 MB repo (not cloned) | Code-generation dataset with no bug labels |
 | 2026-12-26 | DeepCircuitX | Remote GitBook + `cure-lab/LCM-Dataset` inspection | Umbrella repo contains only `README.md`; no direct PPA archive URL found | Marked Blocked / Not Currently Usable |
 | 2026-12-26 | TRACE | Web search verification | No verified standalone RTL-to-PPA dataset located | Marked Unverified / Not Suitable |
+
+## 2026-12-27 — MetRex Pre-Synthesis Dataset Audit
+
+- User requested switching Engine 2 from post-P&R (`CircuitNet 3.0`) to true **pre-synthesis** metrics.
+- Researched candidates (`scale-lab/MetRex`, `makyash/RTL-PP`, `weiber2002/ICRTL`, `hkust-zhiyao/RTL-Timer`, `CircuitNet 3.0 dataset/Netlist/`):
+  - `RTL-PP` (`makyash/RTL-PP`) contained code/graph/instruction text without numeric PPA targets.
+  - `scale-lab/MetRex` (BSD-3-Clause, `136.7 MB`) contained `25,868` Verilog modules with Yosys + Skywater 130nm pre-layout synthesis labels (`cell_count`, `area_um2`, `delay_ns`, `static_power_nw`).
+- Streamed & audited all `25,868` rows in `189.1s`: **`24,029` Validated**, `1,075` Unverified (`794` unsupported SV/macros, `281` degenerate single-cell synthesis), `764` Excluded (`748` near-duplicate normalized RTL, `16` syntax errors); `0` missing/non-positive targets; `0` split leakage.
+- Free disk remaining: `5.60 GB`.
+- **Status:** Stopped at Training Approval Gate for MetRex Engine 2 retraining.

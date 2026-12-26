@@ -1,4 +1,4 @@
-"""Page 4: Early Synthesis Estimates (Engine 2 — Beginner-Friendly)."""
+"""Page 4: Pre-Synthesis Performance Estimates (Engine 2 — MetRex Yosys/Sky130)."""
 from __future__ import annotations
 
 import sys
@@ -23,27 +23,24 @@ from app.components.ui import (
 from backend.report_generation import build_json_bytes
 
 PLAIN_TARGET_HELP = {
-    "total_power": "Estimated total power consumption in CircuitNet 3.0 reference units.",
-    "cell_count": "Estimated number of standard logic cells after synthesis.",
-    "max_at": "Estimated arrival time of the slowest signal endpoint.",
-    "wns": "Worst Negative Slack: negative values indicate paths slower than the reference clock target.",
-    "tns": "Total Negative Slack: sum of timing slack across failing paths.",
-    "max_cell_delay": "Estimated slowest single-gate arc delay.",
-    "mean_cell_delay": "Estimated average gate arc delay across the circuit.",
+    "cell_count": "Estimated pre-layout standard-cell count after Yosys logic synthesis (no P&R buffer inflation).",
+    "area_um2": "Estimated standard-cell silicon area in µm² targeting the Skywater 130nm PDK.",
+    "delay_ns": "Estimated pre-layout critical-path logic delay in nanoseconds (ns).",
+    "static_power_nw": "Estimated static leakage power in nanowatts (nW) in Skywater 130nm.",
 }
 
-st.set_page_config(page_title="Synthesis Estimates — RTL Insight AI", page_icon="⚡", layout="wide")
+st.set_page_config(page_title="Pre-Synthesis Estimates — RTL Insight AI", page_icon="⚡", layout="wide")
 inject_theme()
 render_sidebar_status()
 
 render_hero(
-    "Early Synthesis Performance Estimates",
-    "Preview estimated power, logic cell count, and timing behavior before running lengthy EDA synthesis flows.",
+    "Pre-Synthesis Performance Estimates",
+    "Estimate pre-layout standard-cell count, silicon area (µm²), critical delay (ns), and static power (nW) for Skywater 130nm.",
 )
 
 eng = get_synthesis_engine()
 if not eng.is_available():
-    st.info("**Synthesis estimation models are currently unavailable in this environment.**")
+    st.info("**Pre-synthesis estimation models are currently unavailable in this environment.**")
     err_msg = eng.get_status().get("load_error")
     if err_msg:
         with st.expander("Technical Details"):
@@ -52,17 +49,17 @@ if not eng.is_available():
 
 active = get_active_analysis()
 if not active or not active.get("ok"):
-    render_empty_design_prompt("Select a design to estimate early synthesis metrics.")
+    render_empty_design_prompt("Select a design to estimate pre-synthesis metrics.")
     st.stop()
 
 res = active["synthesis_result"]
-st.caption(f"Estimating hardware metrics for **{active['design_name']}**")
+st.caption(f"Pre-synthesis estimates (Yosys / Skywater 130nm) for **{active['design_name']}**")
 
 if res.get("status") == "parse_failed_not_predicted":
-    st.warning("Fix the syntax issues on **Upload & Analyze** first so synthesis metrics can be estimated.")
+    st.warning("Fix the syntax issues on **Upload & Analyze** first so pre-synthesis metrics can be estimated.")
     st.stop()
 if res.get("status") != "ok":
-    st.info(f"Synthesis estimates unavailable: {res.get('message', res.get('status'))}")
+    st.info(f"Pre-synthesis estimates unavailable: {res.get('message', res.get('status'))}")
     st.stop()
 
 render_familiarity_badge(res.get("ood"), "Circuit Structure Match")
@@ -72,17 +69,17 @@ preds = res.get("predictions") or {}
 # 1. Clean 4-Card Headline Metrics
 k_cols = st.columns(4)
 headline = [
-    ("total_power", "Estimated Power", "ref. units"),
-    ("cell_count", "Estimated Cells", "cells"),
-    ("max_cell_delay", "Max Cell Delay", "ref. time"),
-    ("mean_cell_delay", "Mean Cell Delay", "ref. time"),
+    ("cell_count", "Pre-Synth Cell Count", "cells (pre-P&R)"),
+    ("area_um2", "Silicon Area", "µm² (Sky130)"),
+    ("delay_ns", "Critical Delay", "ns"),
+    ("static_power_nw", "Static Power", "nW (leakage)"),
 ]
 for col, (key, title, unit_lbl) in zip(k_cols, headline):
     with col:
         if key in preds:
             v = preds[key]["predicted_value"]
-            fmt = f"{v:,.0f}" if key == "cell_count" else f"{v:.3f}"
-            st.metric(title, f"{fmt}", help=PLAIN_TARGET_HELP.get(key, ""))
+            fmt = f"{v:,.0f}" if key == "cell_count" else (f"{v:,.2f}" if v >= 10 else f"{v:.3f}")
+            st.metric(title, fmt, help=PLAIN_TARGET_HELP.get(key, ""))
             st.caption(unit_lbl)
         else:
             st.metric(title, "Unavailable")
@@ -90,16 +87,17 @@ for col, (key, title, unit_lbl) in zip(k_cols, headline):
 st.markdown("---")
 
 # 2. Full Breakdown Table
-st.subheader("All Supported Metrics & Typical Ranges")
+st.subheader("Pre-Synthesis Metrics & Typical Expected Ranges")
 rows = []
 for tgt, info in preds.items():
     iv = info.get("interval_p10_p90") or {}
     rows.append(
         {
             "Metric": info["display_name"],
-            "Estimate": round(float(info["predicted_value"]), 4),
-            "Typical Low (p10)": round(float(iv.get("lower", 0)), 4),
-            "Typical High (p90)": round(float(iv.get("upper", 0)), 4),
+            "Estimate": round(float(info["predicted_value"]), 3),
+            "Typical Low (p10)": round(float(iv.get("lower", 0)), 3),
+            "Typical High (p90)": round(float(iv.get("upper", 0)), 3),
+            "Unit": info.get("unit", ""),
             "What It Means": PLAIN_TARGET_HELP.get(tgt, ""),
         }
     )
@@ -140,7 +138,7 @@ if preds:
         )
         fig_iv.update_layout(
             title="Estimate & Typical Expected Range",
-            yaxis_title="Dataset-Native Units",
+            yaxis_title=info.get("unit", ""),
             height=320,
             template="plotly_white",
         )
@@ -150,17 +148,17 @@ if preds:
         if fig_exp:
             st.plotly_chart(fig_exp, width="stretch")
 
-with st.expander("About Reference Units, Unavailable Area & Model Scope"):
+with st.expander("About Skywater 130nm Reference Technology & Scope"):
     st.markdown(
         f"""
-        - **Reference Conditions:** {res.get('disclaimer')}
-        - **Silicon Area:** Physical silicon area (µm²) is not available because the public CircuitNet 3.0 release excludes standard-cell `.lib` area tables. Estimated **Cell Count** serves as a structural size indicator instead.
-        - **Expected Ranges:** Low/High (`p10–p90`) ranges are empirical uncertainty bounds derived from 5-fold cross-validation residuals, not formal signoff guarantees.
+        - **Pre-Layout Logic Synthesis Scope:** {res.get('disclaimer')}
+        - **Dynamic Switching Power:** Not included because dynamic power depends on testbench switching activity and clock frequency.
+        - **Expected Ranges:** Low/High (`p10–p90`) ranges are empirical uncertainty bounds derived from held-out validation/test residuals.
         """
     )
 
 st.download_button(
-    "Download Synthesis Estimates (JSON)",
+    "Download Pre-Synthesis Estimates (JSON)",
     data=build_json_bytes(res),
     file_name=f"{active['design_name']}_synthesis_report.json",
     mime="application/json",

@@ -98,8 +98,8 @@ def compare_designs(entries: list[dict[str, Any]]) -> dict[str, Any]:
         )
     if synth_rows:
         compat_warnings.append(
-            "Note: CircuitNet 3.0 metrics use dataset-native units (PDK/.lib & clock period "
-            "omitted). Compare designs ONLY as relative ML estimates under identical conditions."
+            "Note: Pre-synthesis estimates are calibrated for Yosys + Skywater 130nm standard cells "
+            "(MetRex). Compare designs ONLY as relative ML estimates under identical conditions."
         )
 
     return {

@@ -158,12 +158,12 @@ class SynthesisPredictionEngine:
             "status": "ok",
             "model_version": self.metadata.get("version"),
             "dataset": self.metadata.get("dataset"),
-            "technology_conditions": "CircuitNet 3.0 canonical unmutated synthesis flow (PDK/.lib & clock period omitted)",
+            "technology_conditions": "Pre-layout Yosys logic synthesis targeting Skywater 130nm (sky130) PDK",
             "disclaimer": SYNTHESIS_ENGINE_DISCLAIMER,
             "ood": ood_info,
             "predictions": predictions,
             "unsupported_targets": {
-                t: "Unavailable — no verified ground-truth label in CircuitNet 3.0 public release."
+                t: "Unavailable — MetRex reports pre-layout static leakage power, not dynamic switching power."
                 for t in UNSUPPORTED_TARGETS
             },
         }

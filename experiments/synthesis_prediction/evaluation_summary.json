@@ -1,7 +1,7 @@
 {
   "engine": "synthesis_prediction",
-  "version": "1.0.0",
-  "trained_at_utc": "2026-12-26T18:00:42.958892+00:00",
+  "version": "2.0.0-metrex-presynth",
+  "trained_at_utc": "2026-12-26T19:54:00.364486+00:00",
   "random_seed": 42,
   "feature_schema_version": "1.0.0",
   "feature_columns": [
@@ -68,1777 +68,1098 @@
     "pattern_case_no_default",
     "pattern_width_mismatch_hint"
   ],
-  "dataset": "CircuitNet 3.0 canonical unmutated subset (Apache-2.0; PDK/.lib & units omitted)",
+  "dataset": "MetRex (24,029 validated Verilog modules; Yosys + Skywater 130nm pre-layout logic synthesis, BSD-3-Clause)",
   "dataset_audit_summary": {
-    "dataset_name": "CircuitNet 3.0 (canonical unmutated subset)",
+    "dataset_name": "MetRex (Yosys + Skywater 130nm Pre-P&R Logic Synthesis)",
+    "source_url": "https://huggingface.co/datasets/scale-lab/MetRex",
+    "license": "BSD-3-Clause",
     "schema_version": "1.0.0",
-    "original_record_count": 1999,
-    "validated_count": 1780,
-    "unverified_count": 141,
-    "excluded_count": 78,
+    "original_record_count": 25868,
+    "json_parse_errors": 0,
+    "validated_count": 24029,
+    "unverified_count": 1075,
+    "excluded_count": 764,
     "corrupted_unreadable_rtl_count": 0,
-    "exact_duplicate_count": 73,
-    "rtl_to_report_match_rate": 1.0,
+    "exact_duplicate_count": 0,
+    "near_duplicate_count": 748,
     "parse_status_counts": {
-      "ok": 1843,
-      "partial_unsupported": 151,
-      "syntax_error": 5
+      "ok": 25044,
+      "partial_unsupported": 807,
+      "syntax_error": 17
     },
-    "rtl_parse_success_rate": 0.9975,
+    "rtl_parse_success_rate": 0.9993,
+    "rtl_to_report_match_rate": 1.0,
     "target_missing_counts": {
-      "total_power": 0,
       "cell_count": 0,
-      "max_at": 0,
-      "wns": 0,
-      "tns": 0,
-      "max_cell_delay": 0,
-      "mean_cell_delay": 0
+      "area_um2": 0,
+      "delay_ns": 0,
+      "static_power_nw": 0
     },
     "target_nonpositive_counts": {
-      "total_power": 0,
       "cell_count": 0,
-      "max_at": 0,
-      "wns": 1998,
-      "tns": 1999,
-      "max_cell_delay": 0,
-      "mean_cell_delay": 0
+      "area_um2": 0,
+      "delay_ns": 0,
+      "static_power_nw": 0
     },
     "audit_reason_counts": {
-      "ok": 1780,
-      "contains_unsupported_sv_constructs": 141,
-      "exact_duplicate_rtl": 73,
-      "rtl_syntax_error": 5
+      "ok": 24029,
+      "contains_unsupported_sv_or_macro_constructs": 794,
+      "near_duplicate_normalized_rtl": 748,
+      "degenerate_single_cell_synthesis": 281,
+      "rtl_syntax_error": 16
     },
-    "outlier_stats": {
-      "total_power": {
-        "evaluated": true,
-        "count_valid": 1999,
-        "count_outliers": 166,
-        "q1": 2.75226,
-        "q3": 11.001415,
-        "iqr": 8.249154,
-        "lower_fence": -21.995203,
-        "upper_fence": 35.748878,
-        "min": 0.242431,
-        "median": 4.865139,
-        "max": 179.755523,
-        "method": "IQR*3.0"
-      },
+    "outlier_stats_validated": {
       "cell_count": {
         "evaluated": true,
-        "count_valid": 1999,
-        "count_outliers": 167,
-        "q1": 260.5,
-        "q3": 1122.5,
-        "iqr": 862.0,
-        "lower_fence": -2325.5,
-        "upper_fence": 3708.5,
-        "min": 107.0,
-        "median": 492.0,
-        "max": 14076.0,
+        "count_valid": 24029,
+        "count_outliers": 2496,
+        "q1": 6.0,
+        "q3": 154.0,
+        "iqr": 148.0,
+        "lower_fence": -438.0,
+        "upper_fence": 598.0,
+        "min": 1.0,
+        "median": 28.0,
+        "max": 346797.0,
         "method": "IQR*3.0"
       },
-      "max_at": {
+      "area_um2": {
         "evaluated": true,
-        "count_valid": 1999,
-        "count_outliers": 49,
-        "q1": 0.615,
-        "q3": 1.461,
-        "iqr": 0.846,
-        "lower_fence": -1.923,
-        "upper_fence": 3.999,
-        "min": 0.202,
-        "median": 0.908,
-        "max": 52.979,
+        "count_valid": 24029,
+        "count_outliers": 2505,
+        "q1": 60.06,
+        "q3": 1455.22,
+        "iqr": 1395.16,
+        "lower_fence": -4125.42,
+        "upper_fence": 5640.7,
+        "min": 3.75,
+        "median": 258.97,
+        "max": 4978792.11,
         "method": "IQR*3.0"
       },
-      "wns": {
+      "delay_ns": {
         "evaluated": true,
-        "count_valid": 1999,
-        "count_outliers": 64,
-        "q1": -0.9975,
-        "q3": -0.294,
-        "iqr": 0.7035,
-        "lower_fence": -3.108,
-        "upper_fence": 1.8165,
-        "min": -49.083,
-        "median": -0.542,
-        "max": 0.016,
+        "count_valid": 24029,
+        "count_outliers": 1690,
+        "q1": 0.33,
+        "q3": 2.05,
+        "iqr": 1.72,
+        "lower_fence": -4.83,
+        "upper_fence": 7.21,
+        "min": 0.02,
+        "median": 0.79,
+        "max": 58229.33,
         "method": "IQR*3.0"
       },
-      "tns": {
+      "static_power_nw": {
         "evaluated": true,
-        "count_valid": 1999,
-        "count_outliers": 133,
-        "q1": -31.87,
-        "q3": -3.767,
-        "iqr": 28.103,
-        "lower_fence": -116.179,
-        "upper_fence": 80.542,
-        "min": -6192.325,
-        "median": -10.134,
-        "max": 0.0,
-        "method": "IQR*3.0"
-      },
-      "max_cell_delay": {
-        "evaluated": true,
-        "count_valid": 1999,
-        "count_outliers": 101,
-        "q1": 0.1536,
-        "q3": 0.19915,
-        "iqr": 0.04555,
-        "lower_fence": 0.01695,
-        "upper_fence": 0.3358,
-        "min": 0.1202,
-        "median": 0.1722,
-        "max": 0.9803,
-        "method": "IQR*3.0"
-      },
-      "mean_cell_delay": {
-        "evaluated": true,
-        "count_valid": 1999,
-        "count_outliers": 5,
-        "q1": 0.04658,
-        "q3": 0.057686,
-        "iqr": 0.011106,
-        "lower_fence": 0.013264,
-        "upper_fence": 0.091003,
-        "min": 0.028363,
-        "median": 0.051614,
-        "max": 0.099086,
+        "count_valid": 24029,
+        "count_outliers": 2527,
+        "q1": 23.74,
+        "q3": 554.2,
+        "iqr": 530.46,
+        "lower_fence": -1567.64,
+        "upper_fence": 2145.58,
+        "min": 0.42,
+        "median": 99.04,
+        "max": 1898647.79,
         "method": "IQR*3.0"
       }
     },
     "split_info": {
       "split_counts": {
-        "train": 1220,
-        "val": 253,
-        "test": 307
+        "train": 16801,
+        "val": 3648,
+        "test": 3580
       },
-      "unique_groups": 1780,
+      "unique_groups": 24029,
       "group_overlap_across_splits": 0,
       "normalized_hash_overlap_across_splits": 0
-    }
+    },
+    "elapsed_seconds": 189.1
   },
   "supported_targets": [
-    "total_power",
     "cell_count",
-    "max_at",
-    "wns",
-    "tns",
-    "max_cell_delay",
-    "mean_cell_delay"
+    "area_um2",
+    "delay_ns",
+    "static_power_nw"
   ],
   "unsupported_targets": [
-    "area"
+    "dynamic_power"
   ],
-  "disclaimer": "Predictions are ML estimates trained on CircuitNet 3.0 canonical unmutated designs using static RTL features only. They are NOT equivalent to actual logic synthesis or static timing signoff. Exact PDK, standard-cell library, clock constraints, and physical units are intentionally omitted from the CircuitNet 3.0 public release. Silicon area prediction is unavailable.",
+  "disclaimer": "Predictions are ML estimates trained on 24,029 validated Verilog modules from MetRex (pre-layout Yosys logic synthesis targeting the Skywater 130nm PDK). They estimate pre-P&R cell count, silicon area (\u00b5m\u00b2), combinational/logic delay (ns), and static leakage power (nW). Dynamic switching power, clock-tree buffers, and routing parasitics are not included; results are not equivalent to EDA signoff.",
   "targets": {
-    "total_power": {
-      "target": "total_power",
-      "meta": {
-        "display_name": "Total Power",
-        "source_file": "power_summary.txt",
-        "unit": "dataset-native power unit (unspecified in file; PDK excluded)",
-        "strictly_positive": true,
-        "allow_log_transform": true,
-        "mape_appropriate": true
-      },
-      "n_samples": 1780,
-      "selected_model": "XGBoost_log1p",
-      "selection_criterion": "max(r2, -mae) among log1p strictly-positive models",
-      "use_log1p": true,
-      "selected_cv_metrics": {
-        "target": "total_power",
-        "model": "XGBoost_log1p",
-        "n_samples": 1780,
-        "mae": 6.254979,
-        "rmse": 15.825678,
-        "r2": 0.5425,
-        "mape_pct": 56.918,
-        "use_log1p": true
-      },
-      "all_models_cv": [
-        {
-          "target": "total_power",
-          "model": "XGBoost",
-          "n_samples": 1780,
-          "mae": 7.122056,
-          "rmse": 15.187354,
-          "r2": 0.5787,
-          "mape_pct": 101.371,
-          "use_log1p": false
-        },
-        {
-          "target": "total_power",
-          "model": "HistGradientBoosting",
-          "n_samples": 1780,
-          "mae": 7.58152,
-          "rmse": 15.360012,
-          "r2": 0.5691,
-          "mape_pct": 111.079,
-          "use_log1p": false
-        },
-        {
-          "target": "total_power",
-          "model": "GradientBoosting",
-          "n_samples": 1780,
-          "mae": 7.51422,
-          "rmse": 15.804292,
-          "r2": 0.5438,
-          "mape_pct": 110.306,
-          "use_log1p": false
-        },
-        {
-          "target": "total_power",
-          "model": "XGBoost_log1p",
-          "n_samples": 1780,
-          "mae": 6.254979,
-          "rmse": 15.825678,
-          "r2": 0.5425,
-          "mape_pct": 56.918,
-          "use_log1p": true
-        },
-        {
-          "target": "total_power",
-          "model": "HistGradientBoosting_log1p",
-          "n_samples": 1780,
-          "mae": 6.420286,
-          "rmse": 15.999182,
-          "r2": 0.5325,
-          "mape_pct": 59.794,
-          "use_log1p": true
-        },
-        {
-          "target": "total_power",
-          "model": "RandomForest",
-          "n_samples": 1780,
-          "mae": 7.623354,
-          "rmse": 16.126252,
-          "r2": 0.525,
-          "mape_pct": 105.266,
-          "use_log1p": false
-        },
-        {
-          "target": "total_power",
-          "model": "GradientBoosting_log1p",
-          "n_samples": 1780,
-          "mae": 6.613304,
-          "rmse": 16.308821,
-          "r2": 0.5142,
-          "mape_pct": 61.945,
-          "use_log1p": true
-        },
-        {
-          "target": "total_power",
-          "model": "RandomForest_log1p",
-          "n_samples": 1780,
-          "mae": 6.574617,
-          "rmse": 16.422076,
-          "r2": 0.5074,
-          "mape_pct": 59.383,
-          "use_log1p": true
-        },
-        {
-          "target": "total_power",
-          "model": "MLP_Lightweight",
-          "n_samples": 1780,
-          "mae": 8.478304,
-          "rmse": 19.039589,
-          "r2": 0.3379,
-          "mape_pct": 132.22,
-          "use_log1p": false
-        },
-        {
-          "target": "total_power",
-          "model": "Dummy_Median_Baseline",
-          "n_samples": 1780,
-          "mae": 10.30434,
-          "rmse": 24.810504,
-          "r2": -0.1243,
-          "mape_pct": 85.114,
-          "use_log1p": false
-        },
-        {
-          "target": "total_power",
-          "model": "MLP_Lightweight_log1p",
-          "n_samples": 1780,
-          "mae": 2.694413832015096e+18,
-          "rmse": 1.1367744410706374e+20,
-          "r2": -2.3603394173035166e+37,
-          "mape_pct": 6.95586340578016e+18,
-          "use_log1p": true
-        }
-      ],
-      "residual_interval_p10_p90": {
-        "abs_residual_p10": -4.216119,
-        "abs_residual_p90": 11.235214,
-        "rel_residual_p10": -0.526986,
-        "rel_residual_p90": 1.004027,
-        "method": "5-fold OOF empirical residual quantiles (10th\u201390th percentile)"
-      },
-      "target_stats": {
-        "min": 0.242431,
-        "median": 4.873243,
-        "mean": 13.100356,
-        "max": 179.755523
-      },
-      "global_feature_importance": [
-        {
-          "feature": "avg_declared_width",
-          "importance": 0.277185,
-          "std": 0.063791,
-          "method": "permutation_importance (r2)",
-          "description": "Average numeric declared bit-width across signals/ports."
-        },
-        {
-          "feature": "total_declared_reg_bits",
-          "importance": 0.189881,
-          "std": 0.00432,
-          "method": "permutation_importance (r2)",
-          "description": "Sum of numeric declared bits across reg/logic signals."
-        },
-        {
-          "feature": "total_declared_port_bits",
-          "importance": 0.115353,
-          "std": 0.015692,
-          "method": "permutation_importance (r2)",
-          "description": "Sum of numeric declared bits across ports."
-        },
-        {
-          "feature": "operator_density",
-          "importance": 0.047918,
-          "std": 0.008009,
-          "method": "permutation_importance (r2)",
-          "description": "Total operators divided by code_lines."
-        },
-        {
-          "feature": "total_declared_wire_bits",
-          "importance": 0.042767,
-          "std": 0.008123,
-          "method": "permutation_importance (r2)",
-          "description": "Sum of numeric declared bits across wire signals."
-        },
-        {
-          "feature": "num_registers",
-          "importance": 0.032112,
-          "std": 0.010981,
-          "method": "permutation_importance (r2)",
-          "description": "Number of declared 'reg' signal identifiers."
-        },
-        {
-          "feature": "symbolic_width_count",
-          "importance": 0.029164,
-          "std": 0.008319,
-          "method": "permutation_importance (r2)",
-          "description": "Count of parameterized/symbolic [MSB:LSB] ranges not numerically resolved."
-        },
-        {
-          "feature": "num_else_stmts",
-          "importance": 0.028822,
-          "std": 0.02061,
-          "method": "permutation_importance (r2)",
-          "description": "Count of 'else' branches."
-        },
-        {
-          "feature": "op_concat",
-          "importance": 0.024473,
-          "std": 0.015859,
-          "method": "permutation_importance (r2)",
-          "description": "Count of vector concatenation expressions ({a, b})."
-        },
-        {
-          "feature": "structural_complexity_score",
-          "importance": -0.022358,
-          "std": 0.016966,
-          "method": "permutation_importance (r2)",
-          "description": "Transparent weighted heuristic structural complexity indicator."
-        },
-        {
-          "feature": "op_arithmetic",
-          "importance": 0.020453,
-          "std": 0.011458,
-          "method": "permutation_importance (r2)",
-          "description": "Count of arithmetic operators (+, -, *, /, %)."
-        },
-        {
-          "feature": "code_lines",
-          "importance": 0.01561,
-          "std": 0.011439,
-          "method": "permutation_importance (r2)",
-          "description": "Non-blank lines containing RTL code after stripping comments."
-        },
-        {
-          "feature": "num_if_stmts",
-          "importance": 0.014953,
-          "std": 0.003286,
-          "method": "permutation_importance (r2)",
-          "description": "Count of 'if' conditional statements."
-        },
-        {
-          "feature": "max_declared_width",
-          "importance": -0.014908,
-          "std": 0.00631,
-          "method": "permutation_importance (r2)",
-          "description": "Maximum numeric declared bit-width across signals/ports."
-        },
-        {
-          "feature": "num_nonblocking_assigns",
-          "importance": 0.011332,
-          "std": 0.008826,
-          "method": "permutation_importance (r2)",
-          "description": "Heuristic count of non-blocking '<=' assignments in procedural blocks."
-        }
-      ],
-      "selected_feature_count": 54
-    },
     "cell_count": {
       "target": "cell_count",
       "meta": {
-        "display_name": "Synthesized Cell Count",
-        "source_file": "feature.json (len)",
-        "unit": "cells (instance count)",
+        "display_name": "Pre-Synthesis Cell Count",
+        "source_file": "metrex.json (synth)",
+        "unit": "standard cells (Yosys / Skywater 130nm, pre-P&R)",
         "strictly_positive": true,
         "allow_log_transform": true,
         "mape_appropriate": true
       },
-      "n_samples": 1780,
+      "n_train": 16801,
+      "n_val": 3648,
+      "n_test": 3580,
       "selected_model": "XGBoost_log1p",
-      "selection_criterion": "max(r2, -mae) among log1p strictly-positive models",
+      "selection_criterion": "max(r2_log1p, -mape_pct, -mdae) on val split",
       "use_log1p": true,
-      "selected_cv_metrics": {
+      "selected_val_metrics": {
         "target": "cell_count",
         "model": "XGBoost_log1p",
-        "n_samples": 1780,
-        "mae": 592.675474,
-        "rmse": 1504.53933,
-        "r2": 0.5117,
-        "mape_pct": 49.86,
-        "use_log1p": true
+        "n_val": 3648,
+        "r2_log1p": 0.7733,
+        "rmsle": 1.0598,
+        "mape_pct": 234.33,
+        "mdae": 11.1941,
+        "mae": 1276.0689,
+        "rmse": 10667.122,
+        "r2_raw": 0.0364
       },
-      "all_models_cv": [
-        {
-          "target": "cell_count",
-          "model": "XGBoost",
-          "n_samples": 1780,
-          "mae": 690.379146,
-          "rmse": 1453.33391,
-          "r2": 0.5444,
-          "mape_pct": 95.64,
-          "use_log1p": false
-        },
-        {
-          "target": "cell_count",
-          "model": "HistGradientBoosting",
-          "n_samples": 1780,
-          "mae": 724.139441,
-          "rmse": 1463.803037,
-          "r2": 0.5378,
-          "mape_pct": 102.042,
-          "use_log1p": false
-        },
-        {
-          "target": "cell_count",
-          "model": "GradientBoosting",
-          "n_samples": 1780,
-          "mae": 727.536333,
-          "rmse": 1495.802528,
-          "r2": 0.5173,
-          "mape_pct": 104.416,
-          "use_log1p": false
-        },
-        {
-          "target": "cell_count",
-          "model": "XGBoost_log1p",
-          "n_samples": 1780,
-          "mae": 592.675474,
-          "rmse": 1504.53933,
-          "r2": 0.5117,
-          "mape_pct": 49.86,
-          "use_log1p": true
-        },
-        {
-          "target": "cell_count",
-          "model": "HistGradientBoosting_log1p",
-          "n_samples": 1780,
-          "mae": 610.68378,
-          "rmse": 1512.84148,
-          "r2": 0.5063,
-          "mape_pct": 51.549,
-          "use_log1p": true
-        },
-        {
-          "target": "cell_count",
-          "model": "RandomForest",
-          "n_samples": 1780,
-          "mae": 727.784903,
-          "rmse": 1514.591261,
-          "r2": 0.5051,
-          "mape_pct": 95.91,
-          "use_log1p": false
-        },
-        {
-          "target": "cell_count",
-          "model": "GradientBoosting_log1p",
-          "n_samples": 1780,
-          "mae": 633.57441,
-          "rmse": 1548.038991,
-          "r2": 0.483,
-          "mape_pct": 53.585,
-          "use_log1p": true
-        },
-        {
-          "target": "cell_count",
-          "model": "RandomForest_log1p",
-          "n_samples": 1780,
-          "mae": 614.422549,
-          "rmse": 1553.97818,
-          "r2": 0.4791,
-          "mape_pct": 51.084,
-          "use_log1p": true
-        },
-        {
-          "target": "cell_count",
-          "model": "MLP_Lightweight",
-          "n_samples": 1780,
-          "mae": 1007.210412,
-          "rmse": 1935.036265,
-          "r2": 0.1922,
-          "mape_pct": 150.325,
-          "use_log1p": false
-        },
-        {
-          "target": "cell_count",
-          "model": "Dummy_Median_Baseline",
-          "n_samples": 1780,
-          "mae": 1000.260112,
-          "rmse": 2292.256793,
-          "r2": -0.1335,
-          "mape_pct": 80.959,
-          "use_log1p": false
-        },
-        {
-          "target": "cell_count",
-          "model": "MLP_Lightweight_log1p",
-          "n_samples": 1780,
-          "mae": 2.5269897734843747e+22,
-          "rmse": 1.0661378320873159e+24,
-          "r2": -2.4520325055021928e+41,
-          "mape_pct": 6.181480687753211e+20,
-          "use_log1p": true
-        }
-      ],
-      "residual_interval_p10_p90": {
-        "abs_residual_p10": -365.334497,
-        "abs_residual_p90": 1023.686334,
-        "rel_residual_p10": -0.462808,
-        "rel_residual_p90": 0.922719,
-        "method": "5-fold OOF empirical residual quantiles (10th\u201390th percentile)"
+      "selected_test_metrics": {
+        "r2_log1p": 0.8146,
+        "rmsle": 0.9718,
+        "mape_pct": 140.74,
+        "mdae": 11.2129,
+        "mae": 1328.9286,
+        "rmse": 10797.9248,
+        "r2_raw": 0.1199
       },
-      "target_stats": {
-        "min": 108.0,
-        "median": 486.5,
-        "mean": 1270.963483,
-        "max": 14076.0
-      },
-      "global_feature_importance": [
-        {
-          "feature": "avg_declared_width",
-          "importance": 0.301916,
-          "std": 0.038569,
-          "method": "permutation_importance (r2)",
-          "description": "Average numeric declared bit-width across signals/ports."
-        },
-        {
-          "feature": "total_declared_reg_bits",
-          "importance": 0.241,
-          "std": 0.002961,
-          "method": "permutation_importance (r2)",
-          "description": "Sum of numeric declared bits across reg/logic signals."
-        },
-        {
-          "feature": "total_declared_port_bits",
-          "importance": 0.142324,
-          "std": 0.017275,
-          "method": "permutation_importance (r2)",
-          "description": "Sum of numeric declared bits across ports."
-        },
-        {
-          "feature": "operator_density",
-          "importance": 0.056796,
-          "std": 0.00659,
-          "method": "permutation_importance (r2)",
-          "description": "Total operators divided by code_lines."
-        },
-        {
-          "feature": "num_nonblocking_assigns",
-          "importance": 0.048243,
-          "std": 0.013992,
-          "method": "permutation_importance (r2)",
-          "description": "Heuristic count of non-blocking '<=' assignments in procedural blocks."
-        },
-        {
-          "feature": "op_arithmetic",
-          "importance": 0.045312,
-          "std": 0.011808,
-          "method": "permutation_importance (r2)",
-          "description": "Count of arithmetic operators (+, -, *, /, %)."
-        },
-        {
-          "feature": "op_concat",
-          "importance": 0.042204,
-          "std": 0.008363,
-          "method": "permutation_importance (r2)",
-          "description": "Count of vector concatenation expressions ({a, b})."
-        },
-        {
-          "feature": "num_else_stmts",
-          "importance": 0.036812,
-          "std": 0.011829,
-          "method": "permutation_importance (r2)",
-          "description": "Count of 'else' branches."
-        },
-        {
-          "feature": "num_registers",
-          "importance": 0.030451,
-          "std": 0.009074,
-          "method": "permutation_importance (r2)",
-          "description": "Number of declared 'reg' signal identifiers."
-        },
-        {
-          "feature": "total_declared_wire_bits",
-          "importance": 0.028352,
-          "std": 0.004527,
-          "method": "permutation_importance (r2)",
-          "description": "Sum of numeric declared bits across wire signals."
-        },
-        {
-          "feature": "symbolic_width_count",
-          "importance": 0.016708,
-          "std": 0.005701,
-          "method": "permutation_importance (r2)",
-          "description": "Count of parameterized/symbolic [MSB:LSB] ranges not numerically resolved."
-        },
-        {
-          "feature": "cyclomatic_complexity_approx",
-          "importance": 0.01472,
-          "std": 0.002399,
-          "method": "permutation_importance (r2)",
-          "description": "Approximate cyclomatic complexity (1 + if + case + casex/z + for + ternary)."
-        },
-        {
-          "feature": "num_outputs",
-          "importance": 0.01296,
-          "std": 0.006157,
-          "method": "permutation_importance (r2)",
-          "description": "Number of declared output port identifiers."
-        },
-        {
-          "feature": "code_lines",
-          "importance": 0.012686,
-          "std": 0.003737,
-          "method": "permutation_importance (r2)",
-          "description": "Non-blank lines containing RTL code after stripping comments."
-        },
-        {
-          "feature": "max_nesting_depth",
-          "importance": 0.011012,
-          "std": 0.001813,
-          "method": "permutation_importance (r2)",
-          "description": "Approximate maximum begin/case/generate nesting depth."
-        }
-      ],
-      "selected_feature_count": 54
-    },
-    "max_at": {
-      "target": "max_at",
-      "meta": {
-        "display_name": "Max Endpoint Arrival Time (AT)",
-        "source_file": "feature.json (AT)",
-        "unit": "dataset-native time unit (unspecified in file; PDK excluded)",
-        "strictly_positive": true,
-        "allow_log_transform": true,
-        "mape_appropriate": true
-      },
-      "n_samples": 1780,
-      "selected_model": "XGBoost_log1p",
-      "selection_criterion": "max(r2, -mae) among log1p strictly-positive models",
-      "use_log1p": true,
       "selected_cv_metrics": {
-        "target": "max_at",
-        "model": "XGBoost_log1p",
-        "n_samples": 1780,
-        "mae": 0.659697,
-        "rmse": 2.911009,
-        "r2": 0.1698,
-        "mape_pct": 43.047,
-        "use_log1p": true
+        "r2": 0.8146,
+        "r2_log1p": 0.8146,
+        "rmsle": 0.9718,
+        "mape_pct": 140.74,
+        "mdae": 11.2129,
+        "mae": 1328.9286,
+        "rmse": 10797.9248,
+        "r2_raw": 0.1199
       },
-      "all_models_cv": [
+      "all_models_val": [
         {
-          "target": "max_at",
+          "target": "cell_count",
           "model": "XGBoost_log1p",
-          "n_samples": 1780,
-          "mae": 0.659697,
-          "rmse": 2.911009,
-          "r2": 0.1698,
-          "mape_pct": 43.047,
-          "use_log1p": true
+          "n_val": 3648,
+          "r2_log1p": 0.7733,
+          "rmsle": 1.0598,
+          "mape_pct": 234.33,
+          "mdae": 11.1941,
+          "mae": 1276.0689,
+          "rmse": 10667.122,
+          "r2_raw": 0.0364
         },
         {
-          "target": "max_at",
-          "model": "GradientBoosting_log1p",
-          "n_samples": 1780,
-          "mae": 0.691664,
-          "rmse": 2.936345,
-          "r2": 0.1553,
-          "mape_pct": 47.088,
-          "use_log1p": true
-        },
-        {
-          "target": "max_at",
-          "model": "HistGradientBoosting",
-          "n_samples": 1780,
-          "mae": 0.941417,
-          "rmse": 2.958314,
-          "r2": 0.1426,
-          "mape_pct": 78.601,
-          "use_log1p": false
-        },
-        {
-          "target": "max_at",
-          "model": "RandomForest",
-          "n_samples": 1780,
-          "mae": 0.829621,
-          "rmse": 2.958633,
-          "r2": 0.1425,
-          "mape_pct": 72.167,
-          "use_log1p": false
-        },
-        {
-          "target": "max_at",
-          "model": "XGBoost",
-          "n_samples": 1780,
-          "mae": 0.871608,
-          "rmse": 2.962504,
-          "r2": 0.1402,
-          "mape_pct": 72.383,
-          "use_log1p": false
-        },
-        {
-          "target": "max_at",
+          "target": "cell_count",
           "model": "HistGradientBoosting_log1p",
-          "n_samples": 1780,
-          "mae": 0.677468,
-          "rmse": 2.969601,
-          "r2": 0.1361,
-          "mape_pct": 43.71,
-          "use_log1p": true
+          "n_val": 3648,
+          "r2_log1p": 0.765,
+          "rmsle": 1.079,
+          "mape_pct": 231.64,
+          "mdae": 11.1102,
+          "mae": 1265.6419,
+          "rmse": 10583.4241,
+          "r2_raw": 0.0514
         },
         {
-          "target": "max_at",
-          "model": "GradientBoosting",
-          "n_samples": 1780,
-          "mae": 0.890866,
-          "rmse": 3.012551,
-          "r2": 0.1109,
-          "mape_pct": 76.895,
-          "use_log1p": false
-        },
-        {
-          "target": "max_at",
+          "target": "cell_count",
           "model": "RandomForest_log1p",
-          "n_samples": 1780,
-          "mae": 0.667944,
-          "rmse": 3.018199,
-          "r2": 0.1076,
-          "mape_pct": 44.435,
-          "use_log1p": true
+          "n_val": 3648,
+          "r2_log1p": 0.7581,
+          "rmsle": 1.0947,
+          "mape_pct": 209.04,
+          "mdae": 10.5493,
+          "mae": 1255.5649,
+          "rmse": 10674.0284,
+          "r2_raw": 0.0351
         },
         {
-          "target": "max_at",
-          "model": "Dummy_Median_Baseline",
-          "n_samples": 1780,
-          "mae": 0.887715,
-          "rmse": 3.243505,
-          "r2": -0.0306,
-          "mape_pct": 59.27,
-          "use_log1p": false
+          "target": "cell_count",
+          "model": "GradientBoosting_log1p",
+          "n_val": 3648,
+          "r2_log1p": 0.7549,
+          "rmsle": 1.102,
+          "mape_pct": 220.83,
+          "mdae": 12.7951,
+          "mae": 1274.7386,
+          "rmse": 10698.471,
+          "r2_raw": 0.0307
         },
         {
-          "target": "max_at",
-          "model": "MLP_Lightweight",
-          "n_samples": 1780,
-          "mae": 1.010159,
-          "rmse": 3.296883,
-          "r2": -0.0648,
-          "mape_pct": 92.74,
-          "use_log1p": false
-        },
-        {
-          "target": "max_at",
+          "target": "cell_count",
           "model": "MLP_Lightweight_log1p",
-          "n_samples": 1780,
-          "mae": 7.463777,
-          "rmse": 175.81815,
-          "r2": -3027.2981,
-          "mape_pct": 1016.988,
-          "use_log1p": true
+          "n_val": 3648,
+          "r2_log1p": 0.2279,
+          "rmsle": 1.9557,
+          "mape_pct": 1.2824855750139035e+31,
+          "mdae": 15.6213,
+          "mae": 2.5175191837522922e+33,
+          "rmse": 1.5205482419958213e+35,
+          "r2_raw": -1.957985846898847e+62
+        },
+        {
+          "target": "cell_count",
+          "model": "Dummy_Median_Baseline",
+          "n_val": 3648,
+          "r2_log1p": -0.0169,
+          "rmsle": 2.2444,
+          "mape_pct": 479.64,
+          "mdae": 27.0,
+          "mae": 1393.0425,
+          "rmse": 10953.1028,
+          "r2_raw": -0.016
         }
       ],
       "residual_interval_p10_p90": {
-        "abs_residual_p10": -0.605915,
-        "abs_residual_p90": 0.679508,
-        "rel_residual_p10": -0.474298,
-        "rel_residual_p90": 0.579279,
-        "method": "5-fold OOF empirical residual quantiles (10th\u201390th percentile)"
+        "abs_residual_p10": -104.557153,
+        "abs_residual_p90": 175.151007,
+        "rel_residual_p10": -0.66982,
+        "rel_residual_p90": 1.362068,
+        "method": "Held-out val+test empirical relative residual quantiles (10th\u201390th percentile)"
       },
       "target_stats": {
-        "min": 0.202,
-        "median": 0.921,
-        "mean": 1.479735,
-        "max": 52.979
+        "min": 1.0,
+        "median": 28.0,
+        "mean": 1525.16555,
+        "max": 346797.0
       },
       "global_feature_importance": [
         {
           "feature": "op_arithmetic",
-          "importance": 0.283876,
-          "std": 0.098108,
-          "method": "permutation_importance (r2)",
+          "importance": 6.109106,
+          "std": 0.223201,
+          "method": "permutation_importance (neg_median_absolute_error)",
           "description": "Count of arithmetic operators (+, -, *, /, %)."
         },
         {
-          "feature": "avg_declared_width",
-          "importance": 0.124397,
-          "std": 0.024551,
-          "method": "permutation_importance (r2)",
-          "description": "Average numeric declared bit-width across signals/ports."
-        },
-        {
-          "feature": "operator_density",
-          "importance": 0.115622,
-          "std": 0.006569,
-          "method": "permutation_importance (r2)",
-          "description": "Total operators divided by code_lines."
-        },
-        {
-          "feature": "max_nesting_depth",
-          "importance": 0.051775,
-          "std": 0.008459,
-          "method": "permutation_importance (r2)",
-          "description": "Approximate maximum begin/case/generate nesting depth."
-        },
-        {
-          "feature": "num_nonblocking_assigns",
-          "importance": 0.046595,
-          "std": 0.011199,
-          "method": "permutation_importance (r2)",
-          "description": "Heuristic count of non-blocking '<=' assignments in procedural blocks."
-        },
-        {
-          "feature": "num_parameters",
-          "importance": 0.026379,
-          "std": 0.027981,
-          "method": "permutation_importance (r2)",
-          "description": "Count of 'parameter' declarations."
-        },
-        {
-          "feature": "cyclomatic_complexity_approx",
-          "importance": 0.025655,
-          "std": 0.019052,
-          "method": "permutation_importance (r2)",
-          "description": "Approximate cyclomatic complexity (1 + if + case + casex/z + for + ternary)."
-        },
-        {
           "feature": "total_declared_port_bits",
-          "importance": 0.023938,
-          "std": 0.03388,
-          "method": "permutation_importance (r2)",
+          "importance": 3.926267,
+          "std": 0.187391,
+          "method": "permutation_importance (neg_median_absolute_error)",
           "description": "Sum of numeric declared bits across ports."
-        },
-        {
-          "feature": "has_combinational",
-          "importance": 0.023216,
-          "std": 0.011961,
-          "method": "permutation_importance (r2)",
-          "description": "1 if continuous assign or combinational always block exists, else 0."
-        },
-        {
-          "feature": "total_lines",
-          "importance": 0.020954,
-          "std": 0.033556,
-          "method": "permutation_importance (r2)",
-          "description": "Total number of lines in the RTL file."
-        },
-        {
-          "feature": "num_outputs",
-          "importance": 0.015386,
-          "std": 0.016395,
-          "method": "permutation_importance (r2)",
-          "description": "Number of declared output port identifiers."
-        },
-        {
-          "feature": "num_case_stmts",
-          "importance": 0.012388,
-          "std": 0.000229,
-          "method": "permutation_importance (r2)",
-          "description": "Count of 'case' statements."
         },
         {
           "feature": "num_if_stmts",
-          "importance": 0.00935,
-          "std": 0.005384,
-          "method": "permutation_importance (r2)",
+          "importance": 3.338802,
+          "std": 0.510231,
+          "method": "permutation_importance (neg_median_absolute_error)",
           "description": "Count of 'if' conditional statements."
         },
         {
+          "feature": "max_declared_width",
+          "importance": 3.045268,
+          "std": 0.409429,
+          "method": "permutation_importance (neg_median_absolute_error)",
+          "description": "Maximum numeric declared bit-width across signals/ports."
+        },
+        {
+          "feature": "num_else_stmts",
+          "importance": 2.152527,
+          "std": 0.192412,
+          "method": "permutation_importance (neg_median_absolute_error)",
+          "description": "Count of 'else' branches."
+        },
+        {
+          "feature": "avg_declared_width",
+          "importance": 1.966398,
+          "std": 0.337673,
+          "method": "permutation_importance (neg_median_absolute_error)",
+          "description": "Average numeric declared bit-width across signals/ports."
+        },
+        {
+          "feature": "total_declared_reg_bits",
+          "importance": 1.844634,
+          "std": 0.193148,
+          "method": "permutation_importance (neg_median_absolute_error)",
+          "description": "Sum of numeric declared bits across reg/logic signals."
+        },
+        {
+          "feature": "symbolic_width_count",
+          "importance": 1.739522,
+          "std": 0.120584,
+          "method": "permutation_importance (neg_median_absolute_error)",
+          "description": "Count of parameterized/symbolic [MSB:LSB] ranges not numerically resolved."
+        },
+        {
+          "feature": "code_lines",
+          "importance": 1.070917,
+          "std": 0.214977,
+          "method": "permutation_importance (neg_median_absolute_error)",
+          "description": "Non-blank lines containing RTL code after stripping comments."
+        },
+        {
+          "feature": "num_modules",
+          "importance": 0.731028,
+          "std": 0.158751,
+          "method": "permutation_importance (neg_median_absolute_error)",
+          "description": "Number of module declarations in the RTL source."
+        },
+        {
+          "feature": "num_ports",
+          "importance": 0.626127,
+          "std": 0.236838,
+          "method": "permutation_importance (neg_median_absolute_error)",
+          "description": "Total declared ports (inputs + outputs + inouts)."
+        },
+        {
+          "feature": "has_sequential",
+          "importance": 0.543096,
+          "std": 0.260938,
+          "method": "permutation_importance (neg_median_absolute_error)",
+          "description": "1 if at least one clock-edge or always_ff block exists, else 0."
+        },
+        {
+          "feature": "num_inputs",
+          "importance": 0.543095,
+          "std": 0.293667,
+          "method": "permutation_importance (neg_median_absolute_error)",
+          "description": "Number of declared input port identifiers."
+        },
+        {
           "feature": "structural_complexity_score",
-          "importance": 0.009088,
-          "std": 0.02501,
-          "method": "permutation_importance (r2)",
+          "importance": 0.512334,
+          "std": 0.180606,
+          "method": "permutation_importance (neg_median_absolute_error)",
           "description": "Transparent weighted heuristic structural complexity indicator."
         },
         {
-          "feature": "num_assign_stmts",
-          "importance": 0.008194,
-          "std": 0.004018,
-          "method": "permutation_importance (r2)",
-          "description": "Count of continuous 'assign' statements."
+          "feature": "num_outputs",
+          "importance": 0.365822,
+          "std": 0.06462,
+          "method": "permutation_importance (neg_median_absolute_error)",
+          "description": "Number of declared output port identifiers."
         }
       ],
-      "selected_feature_count": 54
+      "selected_feature_count": 57
     },
-    "wns": {
-      "target": "wns",
+    "area_um2": {
+      "target": "area_um2",
       "meta": {
-        "display_name": "Worst Negative Slack (WNS)",
-        "source_file": "feature.json (min slack)",
-        "unit": "dataset-native time unit (negative = timing violation)",
-        "strictly_positive": false,
-        "allow_log_transform": false,
-        "mape_appropriate": false
+        "display_name": "Pre-Layout Silicon Area",
+        "source_file": "metrex.json (area)",
+        "unit": "\u00b5m\u00b2 (Skywater 130nm standard-cell area)",
+        "strictly_positive": true,
+        "allow_log_transform": true,
+        "mape_appropriate": true
       },
-      "n_samples": 1780,
-      "selected_model": "HistGradientBoosting",
-      "selection_criterion": "max(r2, -rmse)",
-      "use_log1p": false,
+      "n_train": 16801,
+      "n_val": 3648,
+      "n_test": 3580,
+      "selected_model": "XGBoost_log1p",
+      "selection_criterion": "max(r2_log1p, -mape_pct, -mdae) on val split",
+      "use_log1p": true,
+      "selected_val_metrics": {
+        "target": "area_um2",
+        "model": "XGBoost_log1p",
+        "n_val": 3648,
+        "r2_log1p": 0.7932,
+        "rmsle": 1.0908,
+        "mape_pct": 239.32,
+        "mdae": 94.7148,
+        "mae": 15423.9954,
+        "rmse": 134812.7969,
+        "r2_raw": 0.0425
+      },
+      "selected_test_metrics": {
+        "r2_log1p": 0.8335,
+        "rmsle": 0.9901,
+        "mape_pct": 122.09,
+        "mdae": 90.0222,
+        "mae": 16105.6621,
+        "rmse": 135410.7058,
+        "r2_raw": 0.1562
+      },
       "selected_cv_metrics": {
-        "target": "wns",
-        "model": "HistGradientBoosting",
-        "n_samples": 1780,
-        "mae": 0.937454,
-        "rmse": 2.944772,
-        "r2": 0.1233,
-        "mape_pct": null,
-        "use_log1p": false
+        "r2": 0.8335,
+        "r2_log1p": 0.8335,
+        "rmsle": 0.9901,
+        "mape_pct": 122.09,
+        "mdae": 90.0222,
+        "mae": 16105.6621,
+        "rmse": 135410.7058,
+        "r2_raw": 0.1562
       },
-      "all_models_cv": [
+      "all_models_val": [
         {
-          "target": "wns",
-          "model": "HistGradientBoosting",
-          "n_samples": 1780,
-          "mae": 0.937454,
-          "rmse": 2.944772,
-          "r2": 0.1233,
-          "mape_pct": null,
-          "use_log1p": false
+          "target": "area_um2",
+          "model": "XGBoost_log1p",
+          "n_val": 3648,
+          "r2_log1p": 0.7932,
+          "rmsle": 1.0908,
+          "mape_pct": 239.32,
+          "mdae": 94.7148,
+          "mae": 15423.9954,
+          "rmse": 134812.7969,
+          "r2_raw": 0.0425
         },
         {
-          "target": "wns",
-          "model": "RandomForest",
-          "n_samples": 1780,
-          "mae": 0.813372,
-          "rmse": 2.953706,
-          "r2": 0.118,
-          "mape_pct": null,
-          "use_log1p": false
+          "target": "area_um2",
+          "model": "HistGradientBoosting_log1p",
+          "n_val": 3648,
+          "r2_log1p": 0.7868,
+          "rmsle": 1.1076,
+          "mape_pct": 237.21,
+          "mdae": 95.4678,
+          "mae": 15494.7634,
+          "rmse": 135585.3478,
+          "r2_raw": 0.0315
         },
         {
-          "target": "wns",
-          "model": "XGBoost",
-          "n_samples": 1780,
-          "mae": 0.857819,
-          "rmse": 2.962745,
-          "r2": 0.1126,
-          "mape_pct": null,
-          "use_log1p": false
+          "target": "area_um2",
+          "model": "RandomForest_log1p",
+          "n_val": 3648,
+          "r2_log1p": 0.7783,
+          "rmsle": 1.1294,
+          "mape_pct": 225.57,
+          "mdae": 88.5557,
+          "mae": 15445.0414,
+          "rmse": 136399.0014,
+          "r2_raw": 0.0198
         },
         {
-          "target": "wns",
-          "model": "GradientBoosting",
-          "n_samples": 1780,
-          "mae": 0.857648,
-          "rmse": 3.036906,
-          "r2": 0.0676,
-          "mape_pct": null,
-          "use_log1p": false
+          "target": "area_um2",
+          "model": "GradientBoosting_log1p",
+          "n_val": 3648,
+          "r2_log1p": 0.777,
+          "rmsle": 1.1328,
+          "mape_pct": 229.22,
+          "mdae": 106.4558,
+          "mae": 15312.7219,
+          "rmse": 135951.6962,
+          "r2_raw": 0.0263
         },
         {
-          "target": "wns",
+          "target": "area_um2",
           "model": "Dummy_Median_Baseline",
-          "n_samples": 1780,
-          "mae": 0.796297,
-          "rmse": 3.191903,
-          "r2": -0.03,
-          "mape_pct": null,
-          "use_log1p": false
+          "n_val": 3648,
+          "r2_log1p": -0.0067,
+          "rmsle": 2.4069,
+          "mape_pct": 564.9,
+          "mdae": 248.98,
+          "mae": 16683.2461,
+          "rmse": 138756.9508,
+          "r2_raw": -0.0143
         },
         {
-          "target": "wns",
-          "model": "MLP_Lightweight",
-          "n_samples": 1780,
-          "mae": 1.0365,
-          "rmse": 3.364626,
-          "r2": -0.1445,
-          "mape_pct": null,
-          "use_log1p": false
+          "target": "area_um2",
+          "model": "MLP_Lightweight_log1p",
+          "n_val": 3648,
+          "r2_log1p": -2.0257,
+          "rmsle": 4.1727,
+          "mape_pct": 1.9641033750321803e+82,
+          "mdae": 131.0803,
+          "mae": 2.5220041889653458e+85,
+          "rmse": 1.5232571257398117e+87,
+          "r2_raw": -1.2224267996680033e+164
         }
       ],
       "residual_interval_p10_p90": {
-        "abs_residual_p10": -0.788465,
-        "abs_residual_p90": 1.200728,
-        "rel_residual_p10": null,
-        "rel_residual_p90": null,
-        "method": "5-fold OOF empirical residual quantiles (10th\u201390th percentile)"
+        "abs_residual_p10": -993.835023,
+        "abs_residual_p90": 1458.393206,
+        "rel_residual_p10": -0.644823,
+        "rel_residual_p90": 1.286809,
+        "method": "Held-out val+test empirical relative residual quantiles (10th\u201390th percentile)"
       },
       "target_stats": {
-        "min": -49.083,
-        "median": -0.5455,
-        "mean": -1.088069,
-        "max": 0.016
+        "min": 3.75,
+        "median": 258.97,
+        "mean": 19033.367236,
+        "max": 4978792.11
       },
       "global_feature_importance": [
         {
           "feature": "op_arithmetic",
-          "importance": 0.628856,
-          "std": 0.153068,
-          "method": "permutation_importance (r2)",
+          "importance": 53.339845,
+          "std": 1.940497,
+          "method": "permutation_importance (neg_median_absolute_error)",
           "description": "Count of arithmetic operators (+, -, *, /, %)."
         },
         {
-          "feature": "avg_declared_width",
-          "importance": 0.283425,
-          "std": 0.054746,
-          "method": "permutation_importance (r2)",
-          "description": "Average numeric declared bit-width across signals/ports."
-        },
-        {
-          "feature": "total_lines",
-          "importance": 0.176821,
-          "std": 0.015949,
-          "method": "permutation_importance (r2)",
-          "description": "Total number of lines in the RTL file."
-        },
-        {
-          "feature": "total_declared_port_bits",
-          "importance": 0.131936,
-          "std": 0.081845,
-          "method": "permutation_importance (r2)",
-          "description": "Sum of numeric declared bits across ports."
-        },
-        {
-          "feature": "op_bitwise",
-          "importance": 0.130222,
-          "std": 0.059989,
-          "method": "permutation_importance (r2)",
-          "description": "Count of bitwise/reduction operators (&, |, ^, ~, ^~, ~^)."
-        },
-        {
-          "feature": "operator_density",
-          "importance": 0.116337,
-          "std": 0.023375,
-          "method": "permutation_importance (r2)",
-          "description": "Total operators divided by code_lines."
-        },
-        {
-          "feature": "has_counter_pattern",
-          "importance": 0.086852,
-          "std": 0.017113,
-          "method": "permutation_importance (r2)",
-          "description": "Heuristic indicator for counter/pointer increment/decrement registers."
-        },
-        {
-          "feature": "num_case_stmts",
-          "importance": 0.085658,
-          "std": 0.011374,
-          "method": "permutation_importance (r2)",
-          "description": "Count of 'case' statements."
-        },
-        {
-          "feature": "num_ports",
-          "importance": 0.06915,
-          "std": 0.01022,
-          "method": "permutation_importance (r2)",
-          "description": "Total declared ports (inputs + outputs + inouts)."
-        },
-        {
-          "feature": "num_nonblocking_assigns",
-          "importance": 0.064471,
-          "std": 0.007675,
-          "method": "permutation_importance (r2)",
-          "description": "Heuristic count of non-blocking '<=' assignments in procedural blocks."
-        },
-        {
           "feature": "max_declared_width",
-          "importance": 0.05875,
-          "std": 0.009024,
-          "method": "permutation_importance (r2)",
+          "importance": 42.572148,
+          "std": 2.820132,
+          "method": "permutation_importance (neg_median_absolute_error)",
           "description": "Maximum numeric declared bit-width across signals/ports."
         },
         {
-          "feature": "structural_complexity_score",
-          "importance": 0.056523,
-          "std": 0.015349,
-          "method": "permutation_importance (r2)",
-          "description": "Transparent weighted heuristic structural complexity indicator."
+          "feature": "avg_declared_width",
+          "importance": 38.64093,
+          "std": 4.507864,
+          "method": "permutation_importance (neg_median_absolute_error)",
+          "description": "Average numeric declared bit-width across signals/ports."
         },
         {
-          "feature": "num_registers",
-          "importance": 0.048329,
-          "std": 0.013252,
-          "method": "permutation_importance (r2)",
-          "description": "Number of declared 'reg' signal identifiers."
+          "feature": "has_sequential",
+          "importance": 33.663676,
+          "std": 3.787222,
+          "method": "permutation_importance (neg_median_absolute_error)",
+          "description": "1 if at least one clock-edge or always_ff block exists, else 0."
+        },
+        {
+          "feature": "num_else_stmts",
+          "importance": 32.639088,
+          "std": 2.172282,
+          "method": "permutation_importance (neg_median_absolute_error)",
+          "description": "Count of 'else' branches."
+        },
+        {
+          "feature": "num_if_stmts",
+          "importance": 30.996372,
+          "std": 1.151317,
+          "method": "permutation_importance (neg_median_absolute_error)",
+          "description": "Count of 'if' conditional statements."
+        },
+        {
+          "feature": "total_declared_port_bits",
+          "importance": 30.218787,
+          "std": 4.245828,
+          "method": "permutation_importance (neg_median_absolute_error)",
+          "description": "Sum of numeric declared bits across ports."
         },
         {
           "feature": "total_declared_reg_bits",
-          "importance": -0.042574,
-          "std": 0.017704,
-          "method": "permutation_importance (r2)",
+          "importance": 29.586885,
+          "std": 3.261293,
+          "method": "permutation_importance (neg_median_absolute_error)",
           "description": "Sum of numeric declared bits across reg/logic signals."
         },
         {
-          "feature": "has_combinational",
-          "importance": 0.039507,
-          "std": 0.026938,
-          "method": "permutation_importance (r2)",
-          "description": "1 if continuous assign or combinational always block exists, else 0."
+          "feature": "symbolic_width_count",
+          "importance": 20.301163,
+          "std": 2.619605,
+          "method": "permutation_importance (neg_median_absolute_error)",
+          "description": "Count of parameterized/symbolic [MSB:LSB] ranges not numerically resolved."
+        },
+        {
+          "feature": "num_modules",
+          "importance": 11.645401,
+          "std": 1.741551,
+          "method": "permutation_importance (neg_median_absolute_error)",
+          "description": "Number of module declarations in the RTL source."
+        },
+        {
+          "feature": "num_inputs",
+          "importance": 10.275634,
+          "std": 1.191274,
+          "method": "permutation_importance (neg_median_absolute_error)",
+          "description": "Number of declared input port identifiers."
+        },
+        {
+          "feature": "structural_complexity_score",
+          "importance": 7.384985,
+          "std": 2.10956,
+          "method": "permutation_importance (neg_median_absolute_error)",
+          "description": "Transparent weighted heuristic structural complexity indicator."
+        },
+        {
+          "feature": "nonblocking_ratio",
+          "importance": 7.325273,
+          "std": 3.154448,
+          "method": "permutation_importance (neg_median_absolute_error)",
+          "description": "Non-blocking assignments divided by max(1, total procedural assignments)."
+        },
+        {
+          "feature": "code_lines",
+          "importance": 7.053554,
+          "std": 1.730145,
+          "method": "permutation_importance (neg_median_absolute_error)",
+          "description": "Non-blank lines containing RTL code after stripping comments."
+        },
+        {
+          "feature": "op_bitwise",
+          "importance": 6.571997,
+          "std": 0.887281,
+          "method": "permutation_importance (neg_median_absolute_error)",
+          "description": "Count of bitwise/reduction operators (&, |, ^, ~, ^~, ~^)."
         }
       ],
-      "selected_feature_count": 54
+      "selected_feature_count": 57
     },
-    "tns": {
-      "target": "tns",
+    "delay_ns": {
+      "target": "delay_ns",
       "meta": {
-        "display_name": "Total Negative Slack (TNS)",
-        "source_file": "feature.json (sum negative slack)",
-        "unit": "dataset-native time unit (negative = cumulative violation)",
-        "strictly_positive": false,
-        "allow_log_transform": false,
-        "mape_appropriate": false
+        "display_name": "Critical Path Delay",
+        "source_file": "metrex.json (delay)",
+        "unit": "ns (Skywater 130nm pre-layout logic delay)",
+        "strictly_positive": true,
+        "allow_log_transform": true,
+        "mape_appropriate": true
       },
-      "n_samples": 1780,
-      "selected_model": "MLP_Lightweight",
-      "selection_criterion": "max(r2, -rmse)",
-      "use_log1p": false,
+      "n_train": 16801,
+      "n_val": 3648,
+      "n_test": 3580,
+      "selected_model": "XGBoost_log1p",
+      "selection_criterion": "max(r2_log1p, -mape_pct, -mdae) on val split",
+      "use_log1p": true,
+      "selected_val_metrics": {
+        "target": "delay_ns",
+        "model": "XGBoost_log1p",
+        "n_val": 3648,
+        "r2_log1p": 0.505,
+        "rmsle": 0.6459,
+        "mape_pct": 130.38,
+        "mdae": 0.2961,
+        "mae": 28.4482,
+        "rmse": 973.0344,
+        "r2_raw": -0.0006
+      },
+      "selected_test_metrics": {
+        "r2_log1p": 0.5878,
+        "rmsle": 0.5486,
+        "mape_pct": 121.71,
+        "mdae": 0.2766,
+        "mae": 14.309,
+        "rmse": 486.9384,
+        "r2_raw": 0.0006
+      },
       "selected_cv_metrics": {
-        "target": "tns",
-        "model": "MLP_Lightweight",
-        "n_samples": 1780,
-        "mae": 47.459687,
-        "rmse": 229.474241,
-        "r2": 0.1006,
-        "mape_pct": null,
-        "use_log1p": false
+        "r2": 0.5878,
+        "r2_log1p": 0.5878,
+        "rmsle": 0.5486,
+        "mape_pct": 121.71,
+        "mdae": 0.2766,
+        "mae": 14.309,
+        "rmse": 486.9384,
+        "r2_raw": 0.0006
       },
-      "all_models_cv": [
+      "all_models_val": [
         {
-          "target": "tns",
-          "model": "MLP_Lightweight",
-          "n_samples": 1780,
-          "mae": 47.459687,
-          "rmse": 229.474241,
-          "r2": 0.1006,
-          "mape_pct": null,
-          "use_log1p": false
+          "target": "delay_ns",
+          "model": "XGBoost_log1p",
+          "n_val": 3648,
+          "r2_log1p": 0.505,
+          "rmsle": 0.6459,
+          "mape_pct": 130.38,
+          "mdae": 0.2961,
+          "mae": 28.4482,
+          "rmse": 973.0344,
+          "r2_raw": -0.0006
         },
         {
-          "target": "tns",
-          "model": "XGBoost",
-          "n_samples": 1780,
-          "mae": 41.430132,
-          "rmse": 235.426857,
-          "r2": 0.0533,
-          "mape_pct": null,
-          "use_log1p": false
+          "target": "delay_ns",
+          "model": "HistGradientBoosting_log1p",
+          "n_val": 3648,
+          "r2_log1p": 0.485,
+          "rmsle": 0.6588,
+          "mape_pct": 138.31,
+          "mdae": 0.3103,
+          "mae": 28.5334,
+          "rmse": 973.0366,
+          "r2_raw": -0.0006
         },
         {
-          "target": "tns",
-          "model": "RandomForest",
-          "n_samples": 1780,
-          "mae": 42.050968,
-          "rmse": 241.62954,
-          "r2": 0.0028,
-          "mape_pct": null,
-          "use_log1p": false
+          "target": "delay_ns",
+          "model": "RandomForest_log1p",
+          "n_val": 3648,
+          "r2_log1p": 0.4846,
+          "rmsle": 0.6591,
+          "mape_pct": 124.47,
+          "mdae": 0.2647,
+          "mae": 28.4618,
+          "rmse": 973.0761,
+          "r2_raw": -0.0007
         },
         {
-          "target": "tns",
+          "target": "delay_ns",
+          "model": "GradientBoosting_log1p",
+          "n_val": 3648,
+          "r2_log1p": 0.4624,
+          "rmsle": 0.6731,
+          "mape_pct": 145.27,
+          "mdae": 0.3307,
+          "mae": 28.6604,
+          "rmse": 973.0798,
+          "r2_raw": -0.0007
+        },
+        {
+          "target": "delay_ns",
+          "model": "MLP_Lightweight_log1p",
+          "n_val": 3648,
+          "r2_log1p": 0.1984,
+          "rmsle": 0.822,
+          "mape_pct": 51670.98,
+          "mdae": 0.4289,
+          "mae": 138046.9124,
+          "rmse": 8333701.0671,
+          "r2_raw": -73398306.5178
+        },
+        {
+          "target": "delay_ns",
           "model": "Dummy_Median_Baseline",
-          "n_samples": 1780,
-          "mae": 40.464767,
-          "rmse": 244.403004,
-          "r2": -0.0202,
-          "mape_pct": null,
-          "use_log1p": false
-        },
-        {
-          "target": "tns",
-          "model": "HistGradientBoosting",
-          "n_samples": 1780,
-          "mae": 52.92041,
-          "rmse": 246.459147,
-          "r2": -0.0375,
-          "mape_pct": null,
-          "use_log1p": false
-        },
-        {
-          "target": "tns",
-          "model": "GradientBoosting",
-          "n_samples": 1780,
-          "mae": 43.439867,
-          "rmse": 251.305361,
-          "r2": -0.0787,
-          "mape_pct": null,
-          "use_log1p": false
+          "n_val": 3648,
+          "r2_log1p": -0.0867,
+          "rmsle": 0.957,
+          "mape_pct": 200.51,
+          "mdae": 0.58,
+          "mae": 29.1216,
+          "rmse": 973.1585,
+          "r2_raw": -0.0009
         }
       ],
       "residual_interval_p10_p90": {
-        "abs_residual_p10": -50.795377,
-        "abs_residual_p90": 37.075153,
-        "rel_residual_p10": null,
-        "rel_residual_p90": null,
-        "method": "5-fold OOF empirical residual quantiles (10th\u201390th percentile)"
+        "abs_residual_p10": -1.374704,
+        "abs_residual_p90": 1.285031,
+        "rel_residual_p10": -0.7031,
+        "rel_residual_p90": 0.862805,
+        "method": "Held-out val+test empirical relative residual quantiles (10th\u201390th percentile)"
       },
       "target_stats": {
-        "min": -6192.325,
-        "median": -10.349,
-        "mean": -44.782298,
-        "max": 0.0
+        "min": 0.02,
+        "median": 0.79,
+        "mean": 19.571929,
+        "max": 58229.33
       },
       "global_feature_importance": [
         {
-          "feature": "total_declared_wire_bits",
-          "importance": 0.176439,
-          "std": 0.03416,
-          "method": "permutation_importance (r2)",
-          "description": "Sum of numeric declared bits across wire signals."
+          "feature": "op_arithmetic",
+          "importance": 0.231029,
+          "std": 0.007179,
+          "method": "permutation_importance (neg_median_absolute_error)",
+          "description": "Count of arithmetic operators (+, -, *, /, %)."
         },
         {
-          "feature": "op_ternary_mux",
-          "importance": 0.087241,
-          "std": 0.003756,
-          "method": "permutation_importance (r2)",
-          "description": "Count of ternary conditional/mux operators (?:)."
+          "feature": "num_if_stmts",
+          "importance": 0.158104,
+          "std": 0.005582,
+          "method": "permutation_importance (neg_median_absolute_error)",
+          "description": "Count of 'if' conditional statements."
         },
         {
-          "feature": "cyclomatic_complexity_approx",
-          "importance": 0.065807,
-          "std": 0.008503,
-          "method": "permutation_importance (r2)",
-          "description": "Approximate cyclomatic complexity (1 + if + case + casex/z + for + ternary)."
+          "feature": "total_declared_port_bits",
+          "importance": 0.130122,
+          "std": 0.009995,
+          "method": "permutation_importance (neg_median_absolute_error)",
+          "description": "Sum of numeric declared bits across ports."
         },
         {
-          "feature": "operator_density",
-          "importance": 0.040255,
-          "std": 0.010864,
-          "method": "permutation_importance (r2)",
-          "description": "Total operators divided by code_lines."
+          "feature": "max_declared_width",
+          "importance": 0.079253,
+          "std": 0.006841,
+          "method": "permutation_importance (neg_median_absolute_error)",
+          "description": "Maximum numeric declared bit-width across signals/ports."
         },
         {
-          "feature": "pattern_blocking_in_seq",
-          "importance": -0.039561,
-          "std": 0.006468,
-          "method": "permutation_importance (r2)",
-          "description": "Heuristic count of '=' inside sequential blocks (review hint, NOT confirmed bug)."
+          "feature": "total_declared_reg_bits",
+          "importance": 0.064973,
+          "std": 0.003809,
+          "method": "permutation_importance (neg_median_absolute_error)",
+          "description": "Sum of numeric declared bits across reg/logic signals."
         },
         {
-          "feature": "num_blocking_assigns",
-          "importance": -0.029035,
-          "std": 0.016075,
-          "method": "permutation_importance (r2)",
-          "description": "Heuristic count of blocking '=' assignments in procedural blocks."
+          "feature": "num_else_stmts",
+          "importance": 0.060961,
+          "std": 0.00332,
+          "method": "permutation_importance (neg_median_absolute_error)",
+          "description": "Count of 'else' branches."
+        },
+        {
+          "feature": "avg_declared_width",
+          "importance": 0.051428,
+          "std": 0.006134,
+          "method": "permutation_importance (neg_median_absolute_error)",
+          "description": "Average numeric declared bit-width across signals/ports."
+        },
+        {
+          "feature": "reg_to_port_ratio",
+          "importance": 0.021669,
+          "std": 0.002306,
+          "method": "permutation_importance (neg_median_absolute_error)",
+          "description": "(reg + logic count) divided by max(1, port count)."
         },
         {
           "feature": "symbolic_width_count",
-          "importance": 0.023308,
-          "std": 0.006727,
-          "method": "permutation_importance (r2)",
+          "importance": 0.020436,
+          "std": 0.00391,
+          "method": "permutation_importance (neg_median_absolute_error)",
           "description": "Count of parameterized/symbolic [MSB:LSB] ranges not numerically resolved."
         },
         {
           "feature": "structural_complexity_score",
-          "importance": -0.015709,
-          "std": 0.005786,
-          "method": "permutation_importance (r2)",
+          "importance": 0.020261,
+          "std": 0.002828,
+          "method": "permutation_importance (neg_median_absolute_error)",
           "description": "Transparent weighted heuristic structural complexity indicator."
         },
         {
-          "feature": "op_arithmetic",
-          "importance": 0.014665,
-          "std": 0.003838,
-          "method": "permutation_importance (r2)",
-          "description": "Count of arithmetic operators (+, -, *, /, %)."
+          "feature": "has_sequential",
+          "importance": 0.016254,
+          "std": 0.001976,
+          "method": "permutation_importance (neg_median_absolute_error)",
+          "description": "1 if at least one clock-edge or always_ff block exists, else 0."
         },
         {
-          "feature": "num_assign_stmts",
-          "importance": -0.012096,
-          "std": 0.004909,
-          "method": "permutation_importance (r2)",
-          "description": "Count of continuous 'assign' statements."
-        },
-        {
-          "feature": "reg_to_port_ratio",
-          "importance": 0.010066,
-          "std": 0.004743,
-          "method": "permutation_importance (r2)",
-          "description": "(reg + logic count) divided by max(1, port count)."
-        },
-        {
-          "feature": "op_concat",
-          "importance": 0.009418,
-          "std": 0.005306,
-          "method": "permutation_importance (r2)",
-          "description": "Count of vector concatenation expressions ({a, b})."
-        },
-        {
-          "feature": "num_wires",
-          "importance": 0.009202,
-          "std": 0.005352,
-          "method": "permutation_importance (r2)",
-          "description": "Number of declared 'wire' net identifiers."
+          "feature": "total_lines",
+          "importance": 0.015097,
+          "std": 0.003562,
+          "method": "permutation_importance (neg_median_absolute_error)",
+          "description": "Total number of lines in the RTL file."
         },
         {
           "feature": "num_instances",
-          "importance": -0.009073,
-          "std": 0.003125,
-          "method": "permutation_importance (r2)",
+          "importance": 0.014403,
+          "std": 0.002247,
+          "method": "permutation_importance (neg_median_absolute_error)",
           "description": "Heuristic count of submodule instantiations."
         },
         {
           "feature": "code_lines",
-          "importance": 0.009064,
-          "std": 0.003888,
-          "method": "permutation_importance (r2)",
-          "description": "Non-blank lines containing RTL code after stripping comments."
-        }
-      ],
-      "selected_feature_count": 54
-    },
-    "max_cell_delay": {
-      "target": "max_cell_delay",
-      "meta": {
-        "display_name": "Max Single-Cell Arc Delay",
-        "source_file": "feature.json (Delay)",
-        "unit": "dataset-native time unit (single-cell arc, NOT path delay)",
-        "strictly_positive": true,
-        "allow_log_transform": false,
-        "mape_appropriate": true
-      },
-      "n_samples": 1780,
-      "selected_model": "XGBoost",
-      "selection_criterion": "max(r2, -rmse)",
-      "use_log1p": false,
-      "selected_cv_metrics": {
-        "target": "max_cell_delay",
-        "model": "XGBoost",
-        "n_samples": 1780,
-        "mae": 0.03494,
-        "rmse": 0.078466,
-        "r2": 0.578,
-        "mape_pct": 15.43,
-        "use_log1p": false
-      },
-      "all_models_cv": [
-        {
-          "target": "max_cell_delay",
-          "model": "XGBoost",
-          "n_samples": 1780,
-          "mae": 0.03494,
-          "rmse": 0.078466,
-          "r2": 0.578,
-          "mape_pct": 15.43,
-          "use_log1p": false
-        },
-        {
-          "target": "max_cell_delay",
-          "model": "GradientBoosting",
-          "n_samples": 1780,
-          "mae": 0.037374,
-          "rmse": 0.081307,
-          "r2": 0.5469,
-          "mape_pct": 16.618,
-          "use_log1p": false
-        },
-        {
-          "target": "max_cell_delay",
-          "model": "RandomForest",
-          "n_samples": 1780,
-          "mae": 0.038348,
-          "rmse": 0.084149,
-          "r2": 0.5147,
-          "mape_pct": 16.821,
-          "use_log1p": false
-        },
-        {
-          "target": "max_cell_delay",
-          "model": "HistGradientBoosting",
-          "n_samples": 1780,
-          "mae": 0.040576,
-          "rmse": 0.084487,
-          "r2": 0.5108,
-          "mape_pct": 18.45,
-          "use_log1p": false
-        },
-        {
-          "target": "max_cell_delay",
-          "model": "Dummy_Median_Baseline",
-          "n_samples": 1780,
-          "mae": 0.048435,
-          "rmse": 0.124087,
-          "r2": -0.0553,
-          "mape_pct": 16.719,
-          "use_log1p": false
-        },
-        {
-          "target": "max_cell_delay",
-          "model": "MLP_Lightweight",
-          "n_samples": 1780,
-          "mae": 0.167129,
-          "rmse": 0.456132,
-          "r2": -13.2597,
-          "mape_pct": 83.354,
-          "use_log1p": false
-        }
-      ],
-      "residual_interval_p10_p90": {
-        "abs_residual_p10": -0.041566,
-        "abs_residual_p90": 0.031911,
-        "rel_residual_p10": -0.21055,
-        "rel_residual_p90": 0.166958,
-        "method": "5-fold OOF empirical residual quantiles (10th\u201390th percentile)"
-      },
-      "target_stats": {
-        "min": 0.1202,
-        "median": 0.17255,
-        "mean": 0.201112,
-        "max": 0.9803
-      },
-      "global_feature_importance": [
-        {
-          "feature": "avg_declared_width",
-          "importance": 0.187804,
-          "std": 0.019706,
-          "method": "permutation_importance (r2)",
-          "description": "Average numeric declared bit-width across signals/ports."
-        },
-        {
-          "feature": "pattern_nonblocking_in_comb",
-          "importance": 0.094841,
-          "std": 0.029113,
-          "method": "permutation_importance (r2)",
-          "description": "Heuristic count of '<=' inside combinational blocks (review hint, NOT confirmed bug)."
-        },
-        {
-          "feature": "op_concat",
-          "importance": 0.048741,
-          "std": 0.013786,
-          "method": "permutation_importance (r2)",
-          "description": "Count of vector concatenation expressions ({a, b})."
-        },
-        {
-          "feature": "total_declared_port_bits",
-          "importance": 0.048351,
-          "std": 0.010763,
-          "method": "permutation_importance (r2)",
-          "description": "Sum of numeric declared bits across ports."
-        },
-        {
-          "feature": "num_assign_stmts",
-          "importance": 0.041508,
-          "std": 0.02219,
-          "method": "permutation_importance (r2)",
-          "description": "Count of continuous 'assign' statements."
-        },
-        {
-          "feature": "op_arithmetic",
-          "importance": 0.037676,
-          "std": 0.007092,
-          "method": "permutation_importance (r2)",
-          "description": "Count of arithmetic operators (+, -, *, /, %)."
-        },
-        {
-          "feature": "code_lines",
-          "importance": -0.037327,
-          "std": 0.013355,
-          "method": "permutation_importance (r2)",
+          "importance": 0.013828,
+          "std": 0.008215,
+          "method": "permutation_importance (neg_median_absolute_error)",
           "description": "Non-blank lines containing RTL code after stripping comments."
         },
         {
-          "feature": "num_inputs",
-          "importance": 0.032566,
-          "std": 0.004871,
-          "method": "permutation_importance (r2)",
-          "description": "Number of declared input port identifiers."
-        },
-        {
-          "feature": "operator_density",
-          "importance": 0.029384,
-          "std": 0.009743,
-          "method": "permutation_importance (r2)",
-          "description": "Total operators divided by code_lines."
-        },
-        {
-          "feature": "num_registers",
-          "importance": 0.028803,
-          "std": 0.01645,
-          "method": "permutation_importance (r2)",
-          "description": "Number of declared 'reg' signal identifiers."
-        },
-        {
-          "feature": "assign_to_always_ratio",
-          "importance": 0.02371,
-          "std": 0.008663,
-          "method": "permutation_importance (r2)",
-          "description": "Continuous assign count divided by max(1, always block count)."
-        },
-        {
-          "feature": "num_ports",
-          "importance": 0.020377,
-          "std": 0.002461,
-          "method": "permutation_importance (r2)",
-          "description": "Total declared ports (inputs + outputs + inouts)."
-        },
-        {
-          "feature": "num_nonblocking_assigns",
-          "importance": 0.019285,
-          "std": 0.042932,
-          "method": "permutation_importance (r2)",
-          "description": "Heuristic count of non-blocking '<=' assignments in procedural blocks."
-        },
-        {
-          "feature": "total_declared_wire_bits",
-          "importance": 0.019136,
-          "std": 0.00794,
-          "method": "permutation_importance (r2)",
-          "description": "Sum of numeric declared bits across wire signals."
-        },
-        {
-          "feature": "structural_complexity_score",
-          "importance": 0.01742,
-          "std": 0.012094,
-          "method": "permutation_importance (r2)",
-          "description": "Transparent weighted heuristic structural complexity indicator."
+          "feature": "num_modules",
+          "importance": 0.012886,
+          "std": 0.005431,
+          "method": "permutation_importance (neg_median_absolute_error)",
+          "description": "Number of module declarations in the RTL source."
         }
       ],
-      "selected_feature_count": 54
+      "selected_feature_count": 57
     },
-    "mean_cell_delay": {
-      "target": "mean_cell_delay",
+    "static_power_nw": {
+      "target": "static_power_nw",
       "meta": {
-        "display_name": "Mean Single-Cell Arc Delay",
-        "source_file": "feature.json (Delay)",
-        "unit": "dataset-native time unit (single-cell arc, NOT path delay)",
+        "display_name": "Static Leakage Power",
+        "source_file": "metrex.json (static_power)",
+        "unit": "nW (Skywater 130nm leakage power)",
         "strictly_positive": true,
-        "allow_log_transform": false,
+        "allow_log_transform": true,
         "mape_appropriate": true
       },
-      "n_samples": 1780,
-      "selected_model": "XGBoost",
-      "selection_criterion": "max(r2, -rmse)",
-      "use_log1p": false,
-      "selected_cv_metrics": {
-        "target": "mean_cell_delay",
-        "model": "XGBoost",
-        "n_samples": 1780,
-        "mae": 0.004628,
-        "rmse": 0.00647,
-        "r2": 0.5382,
-        "mape_pct": 8.896,
-        "use_log1p": false
+      "n_train": 16801,
+      "n_val": 3648,
+      "n_test": 3580,
+      "selected_model": "XGBoost_log1p",
+      "selection_criterion": "max(r2_log1p, -mape_pct, -mdae) on val split",
+      "use_log1p": true,
+      "selected_val_metrics": {
+        "target": "static_power_nw",
+        "model": "XGBoost_log1p",
+        "n_val": 3648,
+        "r2_log1p": 0.7951,
+        "rmsle": 1.0816,
+        "mape_pct": 211.77,
+        "mdae": 35.7583,
+        "mae": 5929.8962,
+        "rmse": 51178.3716,
+        "r2_raw": 0.0442
       },
-      "all_models_cv": [
+      "selected_test_metrics": {
+        "r2_log1p": 0.8302,
+        "rmsle": 0.9963,
+        "mape_pct": 127.0,
+        "mdae": 34.2873,
+        "mae": 6238.532,
+        "rmse": 51903.2568,
+        "r2_raw": 0.1391
+      },
+      "selected_cv_metrics": {
+        "r2": 0.8302,
+        "r2_log1p": 0.8302,
+        "rmsle": 0.9963,
+        "mape_pct": 127.0,
+        "mdae": 34.2873,
+        "mae": 6238.532,
+        "rmse": 51903.2568,
+        "r2_raw": 0.1391
+      },
+      "all_models_val": [
         {
-          "target": "mean_cell_delay",
-          "model": "XGBoost",
-          "n_samples": 1780,
-          "mae": 0.004628,
-          "rmse": 0.00647,
-          "r2": 0.5382,
-          "mape_pct": 8.896,
-          "use_log1p": false
+          "target": "static_power_nw",
+          "model": "XGBoost_log1p",
+          "n_val": 3648,
+          "r2_log1p": 0.7951,
+          "rmsle": 1.0816,
+          "mape_pct": 211.77,
+          "mdae": 35.7583,
+          "mae": 5929.8962,
+          "rmse": 51178.3716,
+          "r2_raw": 0.0442
         },
         {
-          "target": "mean_cell_delay",
-          "model": "RandomForest",
-          "n_samples": 1780,
-          "mae": 0.004681,
-          "rmse": 0.006597,
-          "r2": 0.5199,
-          "mape_pct": 9.001,
-          "use_log1p": false
+          "target": "static_power_nw",
+          "model": "HistGradientBoosting_log1p",
+          "n_val": 3648,
+          "r2_log1p": 0.7875,
+          "rmsle": 1.1013,
+          "mape_pct": 240.73,
+          "mdae": 35.4361,
+          "mae": 5957.8011,
+          "rmse": 51271.6323,
+          "r2_raw": 0.0408
         },
         {
-          "target": "mean_cell_delay",
-          "model": "GradientBoosting",
-          "n_samples": 1780,
-          "mae": 0.004856,
-          "rmse": 0.006668,
-          "r2": 0.5095,
-          "mape_pct": 9.317,
-          "use_log1p": false
+          "target": "static_power_nw",
+          "model": "RandomForest_log1p",
+          "n_val": 3648,
+          "r2_log1p": 0.7802,
+          "rmsle": 1.12,
+          "mape_pct": 212.19,
+          "mdae": 33.3763,
+          "mae": 5881.4535,
+          "rmse": 51768.4406,
+          "r2_raw": 0.0221
         },
         {
-          "target": "mean_cell_delay",
-          "model": "HistGradientBoosting",
-          "n_samples": 1780,
-          "mae": 0.004801,
-          "rmse": 0.006687,
-          "r2": 0.5067,
-          "mape_pct": 9.226,
-          "use_log1p": false
+          "target": "static_power_nw",
+          "model": "GradientBoosting_log1p",
+          "n_val": 3648,
+          "r2_log1p": 0.7791,
+          "rmsle": 1.1229,
+          "mape_pct": 227.13,
+          "mdae": 39.3896,
+          "mae": 5878.2935,
+          "rmse": 51626.5765,
+          "r2_raw": 0.0274
         },
         {
-          "target": "mean_cell_delay",
+          "target": "static_power_nw",
+          "model": "MLP_Lightweight_log1p",
+          "n_val": 3648,
+          "r2_log1p": 0.1681,
+          "rmsle": 2.1791,
+          "mape_pct": 3.633186577801401e+30,
+          "mdae": 51.9097,
+          "mae": 2.50051014340455e+33,
+          "rmse": 1.5102750069135523e+35,
+          "r2_raw": -8.323080845566304e+60
+        },
+        {
+          "target": "static_power_nw",
           "model": "Dummy_Median_Baseline",
-          "n_samples": 1780,
-          "mae": 0.006993,
-          "rmse": 0.009638,
-          "r2": -0.0248,
-          "mape_pct": 12.932,
-          "use_log1p": false
-        },
-        {
-          "target": "mean_cell_delay",
-          "model": "MLP_Lightweight",
-          "n_samples": 1780,
-          "mae": 0.119126,
-          "rmse": 0.640477,
-          "r2": -4524.4946,
-          "mape_pct": 228.323,
-          "use_log1p": false
+          "n_val": 3648,
+          "r2_log1p": -0.0072,
+          "rmsle": 2.3977,
+          "mape_pct": 764.65,
+          "mdae": 94.01,
+          "mae": 6359.7554,
+          "rmse": 52726.1803,
+          "r2_raw": -0.0144
         }
       ],
       "residual_interval_p10_p90": {
-        "abs_residual_p10": -0.007673,
-        "abs_residual_p90": 0.007407,
-        "rel_residual_p10": -0.142362,
-        "rel_residual_p90": 0.141276,
-        "method": "5-fold OOF empirical residual quantiles (10th\u201390th percentile)"
+        "abs_residual_p10": -388.295266,
+        "abs_residual_p90": 567.350974,
+        "rel_residual_p10": -0.667172,
+        "rel_residual_p90": 1.48655,
+        "method": "Held-out val+test empirical relative residual quantiles (10th\u201390th percentile)"
       },
       "target_stats": {
-        "min": 0.028363,
-        "median": 0.051642,
-        "mean": 0.053058,
-        "max": 0.093346
+        "min": 0.42,
+        "median": 99.04,
+        "mean": 7248.08402,
+        "max": 1898647.79
       },
       "global_feature_importance": [
         {
           "feature": "op_arithmetic",
-          "importance": 0.228725,
-          "std": 0.039756,
-          "method": "permutation_importance (r2)",
+          "importance": 17.939766,
+          "std": 1.204884,
+          "method": "permutation_importance (neg_median_absolute_error)",
           "description": "Count of arithmetic operators (+, -, *, /, %)."
         },
         {
-          "feature": "num_if_stmts",
-          "importance": 0.090688,
-          "std": 0.034326,
-          "method": "permutation_importance (r2)",
-          "description": "Count of 'if' conditional statements."
-        },
-        {
-          "feature": "num_nonblocking_assigns",
-          "importance": 0.036143,
-          "std": 0.01645,
-          "method": "permutation_importance (r2)",
-          "description": "Heuristic count of non-blocking '<=' assignments in procedural blocks."
-        },
-        {
-          "feature": "num_inputs",
-          "importance": 0.023584,
-          "std": 0.005962,
-          "method": "permutation_importance (r2)",
-          "description": "Number of declared input port identifiers."
-        },
-        {
-          "feature": "operator_density",
-          "importance": 0.022604,
-          "std": 0.006165,
-          "method": "permutation_importance (r2)",
-          "description": "Total operators divided by code_lines."
-        },
-        {
-          "feature": "total_declared_port_bits",
-          "importance": 0.021777,
-          "std": 0.005947,
-          "method": "permutation_importance (r2)",
-          "description": "Sum of numeric declared bits across ports."
-        },
-        {
-          "feature": "num_assign_stmts",
-          "importance": 0.021478,
-          "std": 0.008878,
-          "method": "permutation_importance (r2)",
-          "description": "Count of continuous 'assign' statements."
-        },
-        {
-          "feature": "cyclomatic_complexity_approx",
-          "importance": 0.02025,
-          "std": 0.010053,
-          "method": "permutation_importance (r2)",
-          "description": "Approximate cyclomatic complexity (1 + if + case + casex/z + for + ternary)."
-        },
-        {
-          "feature": "structural_complexity_score",
-          "importance": 0.020245,
-          "std": 0.00618,
-          "method": "permutation_importance (r2)",
-          "description": "Transparent weighted heuristic structural complexity indicator."
-        },
-        {
-          "feature": "avg_declared_width",
-          "importance": 0.020171,
-          "std": 0.020146,
-          "method": "permutation_importance (r2)",
-          "description": "Average numeric declared bit-width across signals/ports."
+          "feature": "has_sequential",
+          "importance": 13.487965,
+          "std": 0.494656,
+          "method": "permutation_importance (neg_median_absolute_error)",
+          "description": "1 if at least one clock-edge or always_ff block exists, else 0."
         },
         {
           "feature": "total_declared_reg_bits",
-          "importance": 0.018823,
-          "std": 0.006181,
-          "method": "permutation_importance (r2)",
+          "importance": 10.830733,
+          "std": 0.583005,
+          "method": "permutation_importance (neg_median_absolute_error)",
           "description": "Sum of numeric declared bits across reg/logic signals."
         },
         {
-          "feature": "reg_to_port_ratio",
-          "importance": 0.017285,
-          "std": 0.003558,
-          "method": "permutation_importance (r2)",
-          "description": "(reg + logic count) divided by max(1, port count)."
-        },
-        {
-          "feature": "op_bitwise",
-          "importance": 0.013647,
-          "std": 0.00416,
-          "method": "permutation_importance (r2)",
-          "description": "Count of bitwise/reduction operators (&, |, ^, ~, ^~, ~^)."
-        },
-        {
-          "feature": "nonblocking_ratio",
-          "importance": 0.010264,
-          "std": 0.00543,
-          "method": "permutation_importance (r2)",
-          "description": "Non-blocking assignments divided by max(1, total procedural assignments)."
-        },
-        {
           "feature": "max_declared_width",
-          "importance": 0.008307,
-          "std": 0.005313,
-          "method": "permutation_importance (r2)",
+          "importance": 10.583227,
+          "std": 1.792618,
+          "method": "permutation_importance (neg_median_absolute_error)",
           "description": "Maximum numeric declared bit-width across signals/ports."
+        },
+        {
+          "feature": "avg_declared_width",
+          "importance": 10.487217,
+          "std": 1.439164,
+          "method": "permutation_importance (neg_median_absolute_error)",
+          "description": "Average numeric declared bit-width across signals/ports."
+        },
+        {
+          "feature": "num_if_stmts",
+          "importance": 9.842669,
+          "std": 0.894544,
+          "method": "permutation_importance (neg_median_absolute_error)",
+          "description": "Count of 'if' conditional statements."
+        },
+        {
+          "feature": "total_declared_port_bits",
+          "importance": 9.102373,
+          "std": 1.179373,
+          "method": "permutation_importance (neg_median_absolute_error)",
+          "description": "Sum of numeric declared bits across ports."
+        },
+        {
+          "feature": "num_else_stmts",
+          "importance": 9.051325,
+          "std": 0.976037,
+          "method": "permutation_importance (neg_median_absolute_error)",
+          "description": "Count of 'else' branches."
+        },
+        {
+          "feature": "symbolic_width_count",
+          "importance": 6.735131,
+          "std": 1.060528,
+          "method": "permutation_importance (neg_median_absolute_error)",
+          "description": "Count of parameterized/symbolic [MSB:LSB] ranges not numerically resolved."
+        },
+        {
+          "feature": "structural_complexity_score",
+          "importance": 2.539924,
+          "std": 1.152523,
+          "method": "permutation_importance (neg_median_absolute_error)",
+          "description": "Transparent weighted heuristic structural complexity indicator."
+        },
+        {
+          "feature": "total_lines",
+          "importance": 1.810327,
+          "std": 0.364811,
+          "method": "permutation_importance (neg_median_absolute_error)",
+          "description": "Total number of lines in the RTL file."
+        },
+        {
+          "feature": "code_lines",
+          "importance": 1.620927,
+          "std": 1.098834,
+          "method": "permutation_importance (neg_median_absolute_error)",
+          "description": "Non-blank lines containing RTL code after stripping comments."
+        },
+        {
+          "feature": "num_modules",
+          "importance": 1.494998,
+          "std": 0.743582,
+          "method": "permutation_importance (neg_median_absolute_error)",
+          "description": "Number of module declarations in the RTL source."
+        },
+        {
+          "feature": "num_blocking_assigns",
+          "importance": 1.142301,
+          "std": 0.501651,
+          "method": "permutation_importance (neg_median_absolute_error)",
+          "description": "Heuristic count of blocking '=' assignments in procedural blocks."
+        },
+        {
+          "feature": "num_nonblocking_assigns",
+          "importance": 1.041026,
+          "std": 0.435937,
+          "method": "permutation_importance (neg_median_absolute_error)",
+          "description": "Heuristic count of non-blocking '<=' assignments in procedural blocks."
         }
       ],
-      "selected_feature_count": 54
+      "selected_feature_count": 57
     }
   }
 }

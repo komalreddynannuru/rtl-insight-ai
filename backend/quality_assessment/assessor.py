@@ -287,11 +287,11 @@ def assess_rtl_quality(
             points += 1
             risk_drivers.append("Contains unsupported SystemVerilog constructs.")
         if synthesis_result and synthesis_result.get("status") == "ok":
-            wns_p = synthesis_result.get("predictions", {}).get("wns", {})
-            if wns_p and wns_p.get("predicted_value", 0) < -1.5:
+            d_p = synthesis_result.get("predictions", {}).get("delay_ns", {})
+            if d_p and d_p.get("predicted_value", 0) > 10.0:
                 points += 1
                 risk_drivers.append(
-                    f"Model predicts notable negative WNS ({wns_p['predicted_value']:.3f} dataset-native units; low R² proxy)."
+                    f"Model estimates elevated pre-layout combinational delay ({d_p['predicted_value']:.2f} ns in Sky130)."
                 )
         if points >= 5:
             risk_priority = "High Review Priority"

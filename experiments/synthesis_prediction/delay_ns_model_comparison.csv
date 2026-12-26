@@ -1,0 +1,7 @@
+target,model,n_val,r2_log1p,rmsle,mape_pct,mdae,mae,rmse,r2_raw
+delay_ns,XGBoost_log1p,3648,0.505,0.6459,130.38,0.2961,28.4482,973.0344,-0.0006
+delay_ns,HistGradientBoosting_log1p,3648,0.485,0.6588,138.31,0.3103,28.5334,973.0366,-0.0006
+delay_ns,RandomForest_log1p,3648,0.4846,0.6591,124.47,0.2647,28.4618,973.0761,-0.0007
+delay_ns,GradientBoosting_log1p,3648,0.4624,0.6731,145.27,0.3307,28.6604,973.0798,-0.0007
+delay_ns,MLP_Lightweight_log1p,3648,0.1984,0.822,51670.98,0.4289,138046.9124,8333701.0671,-73398306.5178
+delay_ns,Dummy_Median_Baseline,3648,-0.0867,0.957,200.51,0.58,29.1216,973.1585,-0.0009
