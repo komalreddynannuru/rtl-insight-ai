@@ -1,0 +1,77 @@
+# RTL Insight AI — Development Log
+
+## 2026-12-26 — Phase 0 (Inspection & Planning) & Phase 1 (Dataset Audit)
+
+- Inspected workspace (`c:\Users\komal\Downloads\PPA Optimization`, initially empty), Python `3.13.14`, RAM (16 GB total / ~3.6 GB free), free disk (`8.59 GB` initial, `7.66 GB` post-audit), installed packages, and CLI tools (only `git` present; no `iverilog`/`verilator`/`yosys`/`docker`).
+- Researched and probed all 6 candidate datasets via official GitHub/Hugging Face APIs and documentation:
+  - **Defect Detection:** VeriBugBench v1.0 (shallow-cloned ~51 MB + audited authoritative `metadata/instances.csv`), HWE-bench v1.1 (downloaded 14.73 MB JSONL metadata), VeriMM (remote README/API inspection only; 735 MB repo not cloned).
+  - **Synthesis Prediction:** CircuitNet 3.0 (HTTP Range ZIP Central Directory probe of all 47,661 files + selective 40-design extraction, 9.26 MB), DeepCircuitX (remote GitBook/`cure-lab/LCM-Dataset` probe), TRACE (web verification).
+- Built initial safe pure-Python Verilog/SystemVerilog parser & 62-feature extractor (`src/rtl_parser/parser.py`, schema `1.0.0`) and reproducible data-quality pipeline (`src/data_pipeline/pipeline.py`).
+- Fixed 2 regex bugs in `src/rtl_parser/parser.py` caught by unit tests (`has_counter_pattern` sized literal `8'd1`, whitespace-normalized hash).
+- Caught and resolved 2 real dataset issues during auditing:
+  1. CircuitNet 3.0 filename convention (`<id>.<mod>.<clk>.v` ↔ `<id>_<mod>`), yielding `2,004 / 2,004` exact canonical pairs while excluding `8,301` `.eN` mutated dirs lacking mutated RTL files. Confirmed `total_power`, `cell_count`, `max_at`, `wns`, `tns`, `max_cell_delay`, `mean_cell_delay` exist, while `area` and explicit unit strings are absent.
+  2. VeriBugBench naive `buggy_versions/` scan caught 265 exact duplicates and 13 conflicting labels; switched to authoritative `metadata/instances.csv` (`2,608` rows → `2,518` validated, `2` unverified conflicting hash pair, `15` exact duplicates, `165` missing mutant paths with `len <= 242`).
+- Received Sections 9–18 of the master prompt (originally truncated at Section 9). Created Phase 0 directory skeleton (`app/`, `backend/`, `models/`, `experiments/`), `docs/architecture_and_plan.md`, `docs/development_log.md`, `requirements.txt`, and `README.md` without overwriting working `src/` code, without training models, and without building the dashboard.
+- Verified `12 / 12` unit tests pass (`python -m unittest discover -s tests -v`).
+- **Status:** Stopped at Phase 0 / Phase 1 Approval Gate awaiting user approval to proceed.
+
+## 2026-12-26 — Phase 2 (Upload Validation, Parser Hardening & Backend Migration)
+
+- Built `backend/rtl_parser/upload_validator.py` (strict `.v`/`.sv` allowlist, 5 MB cap, empty/whitespace/NUL-byte checks, UTF-8/Latin-1 decoding, filename path-traversal sanitization).
+- Migrated and enhanced parser into `backend/rtl_parser/parser.py` (added per-module `module_summaries`, source-line `snippet` & `source="rule_based_heuristic"` on suspicious findings, fixed ANSI port qualifier double-counting like `(input wire` / `output reg`).
+- Created single-source-of-truth `backend/feature_extraction/` (`schema.py` with 62 feature descriptions + `extractor.py` with `validate_feature_vector()` and `extract_features_batch()`). Fixed circular import between `rtl_parser` and `feature_extraction`.
+- Migrated data cleaning/validation pipeline into `backend/data_validation/pipeline.py` and added thin compatibility shims in `src/`.
+- Added leakage-safe train-only `backend/preprocessing/preprocessor.py` (`TabularPreprocessor`).
+- Expanded unit tests to **28 tests** across 4 test modules (`test_upload_validator.py`, `test_rtl_parser.py`, `test_data_pipeline.py`, `test_preprocessing.py`).
+- Benchmarked on real RTL files: CircuitNet 3.0 sample (40 files: `0.46s`, `11.51 ms/file`, `0.37 MB` peak RAM) and VeriBugBench (200 files: `0.77s`, `3.86 ms/file`, `0.06 MB` peak RAM), `0` invalid feature vectors.
+- **Status:** Stopped at end of Phase 2 awaiting user approval for Phase 3 (Defect Detection Engine) & Phase 4 (Synthesis Prediction Engine).
+
+## 2026-12-26 — Phase 3 (Engine 1: RTL Defect Detection)
+
+- Installed `shap 0.54.1` and `xgboost 3.5.0` (binary wheels; free disk now `7.48 GB`). Note: initial standalone `xgboost` import hit Windows Application Control `WinError 4551`, then loaded successfully during `train.py` and unit tests — documented as environment quirk with `HistGradientBoosting`/`RandomForest` fallback.
+- Built reusable `backend/explainability/` (SHAP `TreeExplainer` + fallback) and `backend/uncertainty/` (`FeatureOODDetector` + tree-ensemble quantiles).
+- Built independent Engine 1 (`backend/defect_detection/`: `config.py`, `train.py`, `predictor.py`).
+- Rebuilt VeriBugBench v1.0 with Phase 2 parser (`2,518` validated, `45` projects) and trained both tasks with 5-fold `StratifiedGroupKFold` CV (`random_seed=42`):
+  - Binary (`clean` vs `synthetic_mutant`, 26.7:1 imbalance): Best = `HistGradientBoosting` (`bal_acc=0.5539`, `macro-F1=0.5286`, `ROC-AUC=0.5858`; Dummy baseline `acc=0.9639`, `macro-F1=0.4908`, `clean F1=0.0000`).
+  - Multi-class (6 fault families, 2,427 mutants): Best = `XGBoost` (`acc=0.4211`, `bal_acc=0.2727`, `macro-F1=0.2420`).
+- Generated evaluation charts, comparison CSVs, saved models/preprocessors/OOD detectors, and [engine1_evaluation_report.md](engine1_evaluation_report.md).
+- Tests: **33 / 33 passed** (`python -m unittest discover -s tests -v`).
+- **Status:** Stopped at end of Phase 3 awaiting approval for **Phase 4 (Engine 2: Synthesis Performance Prediction)**.
+
+## 2026-12-26 — Phase 4 (Engine 2: Synthesis Performance Prediction)
+
+- Built disk-safe HTTP Range selective fetcher (`backend/synthesis_prediction/fetch_dataset.py`) pulling `600/600` canonical unmutated CircuitNet 3.0 pairs in `95.9s` (`err=0`, only `2.23 MB` on disk; `final_netlist.v` & `.eN` mutated dirs skipped; `feature.json` parsed in memory & discarded).
+- Built independent Engine 2 (`config.py`, `train.py`, `predictor.py`) supporting ONLY verified targets (`total_power`, `cell_count`, `max_at`, `wns`, `tns`, `max_cell_delay`, `mean_cell_delay`; `area` explicitly excluded).
+- Audited `600` designs: `542` Validated, `46` Unverified, `12` Excluded (`7` exact dupes, `5` syntax errors), `0` missing target values, `100%` RTL-to-report match.
+- Trained per-target regressors with 5-fold `GroupKFold` CV (`random_seed=42`, train-only preprocessing):
+  - `mean_cell_delay` (`XGBoost`): `R²=+0.4088`, `MAPE=10.6%`
+  - `total_power` (`XGBoost_log1p`): `R²=+0.3595`, `MAPE=72.2%`
+  - `cell_count` (`HistGradientBoosting`): `R²=+0.3231`, `MAPE=153.8%`
+  - `max_cell_delay` (`XGBoost`): `R²=+0.2911`, `MAPE=19.2%`
+  - `max_at` (`XGBoost_log1p`): `R²=+0.2250`, `MAPE=52.5%`
+  - `wns` (`XGBoost`): `R²=+0.1796` (MAPE N/A)
+  - `tns` (`GradientBoosting`): `R²=+0.0871` (MAPE N/A)
+- Saved [engine2_evaluation_report.md](engine2_evaluation_report.md), models, residual intervals, OOD detector, CSV tables, and 15 plots.
+- Tests: **37 / 37 passed** (`python -m unittest discover -s tests -v`).
+- **Status:** Stopped at end of Phase 4 awaiting approval for **Phase 5 (Streamlit Dashboard)** & **Phase 6 (Advanced Features & Reports)**.
+
+## 2026-12-26 — Phase 5 (8-Page Streamlit Dashboard) & Phase 6 (Advanced Intelligence Features)
+
+- Installed `streamlit 1.69.0`, `plotly 7.3.0`, and `reportlab 5.2.0` (binary wheels; free disk `7.17 GB`).
+- Built Phase 6 backend modules:
+  - `backend/quality_assessment/` — transparent 100-pt rubric (90 rule-based + 10 ML OOD), rule-based Improvement Assistant (never overwrites RTL), interpretable Review-Priority Risk Analysis.
+  - `backend/design_comparison/` — multi-design comparator with explicit model/dataset/parse compatibility warnings.
+  - `backend/report_generation/` — SQLite `AnalysisHistoryStore` (zero raw RTL source stored; supports delete/clear), ReportLab PDF (individual & comparison), CSV, and JSON exporters.
+- Built 8-page Streamlit dashboard (`app/main.py`, `app/components/{state,ui}.py`, `app/pages/1–7_*.py`) with graceful missing-model states, interactive Plotly charts, SHAP/fallback bars, OOD banners, and downloadable reports.
+- Fixed Windows SQLite `ResourceWarning`/lock in `AnalysisHistoryStore` using `contextlib.closing()`.
+- Migrated all pages from deprecated `use_container_width=True` to `width="stretch"`.
+- **Status:** Stopped after Phase 5/6 verification awaiting final approval for Phase 7 polish/demo sign-off.
+
+## 2026-12-26 — Phase 7 (Final Integration, Full Canonical Scale-Up & Verification)
+
+- Replaced deprecated `SVC(probability=True)` with `CalibratedClassifierCV(SVC(...), ensemble=False)` in `backend/defect_detection/train.py`.
+- Added 4 realistic demo RTL examples in `examples/` (`counter8.v`, `style_review.v`, `broken_syntax.v`, `alu_slice.sv`) and `docs/demo_guide.md`.
+- Scaled CircuitNet 3.0 canonical unmutated extraction to **`1,999 / 2,004` (`99.75%`)** (`err=5`, `7.13 MB` RTL disk usage; skipped `final_netlist.v` & `.eN` mutated dirs).
+- Retrained Engine 2 on **`1,780` validated canonical designs** (`141` unverified, `78` excluded): RMSE & MAE improved across all 7/7 targets; `total_power` R²=`+0.5787`, `max_cell_delay` R²=`+0.5780`, `cell_count` R²=`+0.5444`, `mean_cell_delay` R²=`+0.5382` (MAPE `8.9%`).
+- Updated `docs/engine2_evaluation_report.md` and `README.md`.
+- Switched Engine 2 selection criterion on strictly positive heavy-tail targets (`total_power`, `cell_count`, `max_at`) to prefer `log1p`-transformed models + scale-aware relative `p10–p90` intervals (`predictor.py`), cutting `total_power` MAPE `101.4% → 56.9%` (`R²=+0.5425`) and `cell_count` MAPE `95.6% → 49.9%` (`R²=+0.5117`) while preventing negative extrapolation to `0.0`.

@@ -1,0 +1,95 @@
+{
+  "dataset_name": "VeriBugBench v1.0 (authoritative instances.csv)",
+  "schema_version": "1.0.0",
+  "original_record_count": 2535,
+  "validated_count": 2518,
+  "unverified_count": 2,
+  "excluded_count": 15,
+  "corrupted_unreadable_rtl_count": 0,
+  "exact_duplicate_count": 15,
+  "near_duplicate_count": 0,
+  "conflicting_label_hash_count": 1,
+  "parse_status_counts": {
+    "ok": 2535
+  },
+  "rtl_parse_success_rate": 1.0,
+  "label_distribution": {
+    "1": 2443,
+    "0": 92
+  },
+  "origin_distribution": {
+    "generated_mutation": 2443,
+    "clean_reference": 92
+  },
+  "audit_reason_counts": {
+    "validated_synthetic_mutation": 2427,
+    "ok": 91,
+    "exact_duplicate": 15,
+    "conflicting_label_same_normalized_rtl": 2
+  },
+  "missing_values_summary": {
+    "label": 0,
+    "line_number": 92,
+    "project_id": 0
+  },
+  "outlier_stats": {
+    "code_lines": {
+      "evaluated": true,
+      "count_valid": 2535,
+      "count_outliers": 218,
+      "q1": 33.0,
+      "q3": 250.0,
+      "iqr": 217.0,
+      "lower_fence": -618.0,
+      "upper_fence": 901.0,
+      "min": 12.0,
+      "median": 67.0,
+      "max": 2164.0,
+      "method": "IQR*3.0"
+    }
+  },
+  "split_info": {
+    "split_counts": {
+      "train": 2049,
+      "val": 283,
+      "test": 186
+    },
+    "unique_groups": 45,
+    "group_overlap_across_splits": 0,
+    "normalized_hash_overlap_across_splits": 0
+  },
+  "instances_csv_row_count": 2608,
+  "project_count": 45,
+  "source_group_instance_distribution": {
+    "CirFix": 810,
+    "Native": 905,
+    "RTLLM": 893
+  },
+  "missing_mutant_files": 165,
+  "missing_origin_files": 0,
+  "unique_clean_origin_files_added": 92,
+  "mutant_files_added": 2443,
+  "operator_distribution": {
+    "ExprDelete": 285,
+    "NSubInsert": 280,
+    "NSubDelete": 261,
+    "PointerInsert": 239,
+    "ExprInsert": 219,
+    "NSubUpdate": 216,
+    "ExprUpdate": 212,
+    "NSubMove": 212,
+    "PointerUpdate": 136,
+    "EdgeFlip": 126,
+    "PointerDelete": 89,
+    "PartselectDelete": 61,
+    "PartselectUpdate": 60,
+    "AssignN2B": 58,
+    "IOFlip": 52,
+    "EdgeDelete": 45,
+    "EdgeInsert": 42,
+    "PartselectInsert": 8,
+    "AssignB2N": 7
+  },
+  "real_world_bug_count": 0,
+  "generated_mutation_count": 2443
+}

@@ -1,0 +1,6 @@
+model,cv_scheme,accuracy,balanced_accuracy,f1_macro,f1_weighted,precision_macro,recall_macro
+RandomForest,5-fold StratifiedGroupKFold (project-grouped),0.4059,0.294,0.2395,0.3712,0.2848,0.294
+HistGradientBoosting,5-fold StratifiedGroupKFold (project-grouped),0.4083,0.2609,0.2216,0.3455,0.2529,0.2609
+SVM_RBF,5-fold StratifiedGroupKFold (project-grouped),0.2126,0.2325,0.1852,0.2394,0.2609,0.2325
+MLP_Lightweight,5-fold StratifiedGroupKFold (project-grouped),0.4059,0.2092,0.1834,0.3439,0.1805,0.2092
+XGBoost,5-fold StratifiedGroupKFold (project-grouped),0.4211,0.2727,0.242,0.372,0.3162,0.2727

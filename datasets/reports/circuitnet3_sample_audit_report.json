@@ -1,0 +1,152 @@
+{
+  "dataset_name": "CircuitNet 3.0 (40-design representative sample)",
+  "schema_version": "1.0.0",
+  "original_record_count": 40,
+  "validated_count": 38,
+  "unverified_count": 2,
+  "excluded_count": 0,
+  "corrupted_unreadable_rtl_count": 0,
+  "exact_duplicate_count": 0,
+  "rtl_to_report_match_rate": 1.0,
+  "parse_status_counts": {
+    "ok": 38,
+    "partial_unsupported": 2
+  },
+  "rtl_parse_success_rate": 1.0,
+  "target_missing_counts": {
+    "total_power": 0,
+    "cell_count": 18,
+    "max_at": 18,
+    "wns": 18,
+    "tns": 18,
+    "max_cell_delay": 18,
+    "mean_cell_delay": 18
+  },
+  "target_nonpositive_counts": {
+    "total_power": 0,
+    "cell_count": 0,
+    "max_at": 0,
+    "wns": 22,
+    "tns": 22,
+    "max_cell_delay": 0,
+    "mean_cell_delay": 0
+  },
+  "audit_reason_counts": {
+    "ok": 38,
+    "contains_unsupported_sv_constructs": 2
+  },
+  "outlier_stats": {
+    "total_power": {
+      "evaluated": true,
+      "count_valid": 40,
+      "count_outliers": 6,
+      "q1": 3.168648,
+      "q3": 14.89033,
+      "iqr": 11.721682,
+      "lower_fence": -31.9964,
+      "upper_fence": 50.055378,
+      "min": 1.444295,
+      "median": 5.708221,
+      "max": 129.112806,
+      "method": "IQR*3.0"
+    },
+    "cell_count": {
+      "evaluated": true,
+      "count_valid": 22,
+      "count_outliers": 0,
+      "q1": 260.0,
+      "q3": 470.25,
+      "iqr": 210.25,
+      "lower_fence": -370.75,
+      "upper_fence": 1101.0,
+      "min": 156.0,
+      "median": 340.0,
+      "max": 675.0,
+      "method": "IQR*3.0"
+    },
+    "max_at": {
+      "evaluated": true,
+      "count_valid": 22,
+      "count_outliers": 1,
+      "q1": 0.7065,
+      "q3": 1.369,
+      "iqr": 0.6625,
+      "lower_fence": -1.281,
+      "upper_fence": 3.3565,
+      "min": 0.522,
+      "median": 1.0255,
+      "max": 3.549,
+      "method": "IQR*3.0"
+    },
+    "wns": {
+      "evaluated": true,
+      "count_valid": 22,
+      "count_outliers": 1,
+      "q1": -0.96325,
+      "q3": -0.40575,
+      "iqr": 0.5575,
+      "lower_fence": -2.63575,
+      "upper_fence": 1.26675,
+      "min": -3.138,
+      "median": -0.617,
+      "max": -0.167,
+      "method": "IQR*3.0"
+    },
+    "tns": {
+      "evaluated": true,
+      "count_valid": 22,
+      "count_outliers": 2,
+      "q1": -15.65875,
+      "q3": -5.11675,
+      "iqr": 10.542,
+      "lower_fence": -47.28475,
+      "upper_fence": 26.50925,
+      "min": -49.551,
+      "median": -10.594,
+      "max": -0.568,
+      "method": "IQR*3.0"
+    },
+    "max_cell_delay": {
+      "evaluated": true,
+      "count_valid": 22,
+      "count_outliers": 0,
+      "q1": 0.163475,
+      "q3": 0.183025,
+      "iqr": 0.01955,
+      "lower_fence": 0.104825,
+      "upper_fence": 0.241675,
+      "min": 0.1208,
+      "median": 0.1725,
+      "max": 0.2041,
+      "method": "IQR*3.0"
+    },
+    "mean_cell_delay": {
+      "evaluated": true,
+      "count_valid": 22,
+      "count_outliers": 0,
+      "q1": 0.048859,
+      "q3": 0.05457,
+      "iqr": 0.005711,
+      "lower_fence": 0.031726,
+      "upper_fence": 0.071703,
+      "min": 0.03458,
+      "median": 0.051308,
+      "max": 0.060219,
+      "method": "IQR*3.0"
+    }
+  },
+  "split_info": {
+    "split_counts": {
+      "train": 27,
+      "val": 7,
+      "test": 4
+    },
+    "unique_groups": 38,
+    "group_overlap_across_splits": 0,
+    "normalized_hash_overlap_across_splits": 0
+  },
+  "feature_json_parsed_count": 22,
+  "feature_json_skipped_or_error_count": 18,
+  "any_area_field_found": false,
+  "any_wns_tns_at_field_found": true
+}

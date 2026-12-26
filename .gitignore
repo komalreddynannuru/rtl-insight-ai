@@ -1,0 +1,24 @@
+# Python & IDE caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+
+# Raw & intermediate datasets (large / contain nested .git from VeriBugBench)
+datasets/raw/
+datasets/inspected/
+datasets/cleaned/
+datasets/processed/
+datasets/rejected/
+# NOTE: datasets/reports/ is intentionally KEPT so Page 7 (Dataset Quality Dashboard) works when deployed!
+
+# Local runtime SQLite history & user-exported reports
+experiments/analysis_history.db
+*.db
+*.sqlite
+style_report.*
+comparison.*
+*.log

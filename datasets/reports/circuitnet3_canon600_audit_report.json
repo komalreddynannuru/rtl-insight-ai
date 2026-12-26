@@ -1,0 +1,151 @@
+{
+  "dataset_name": "CircuitNet 3.0 (canonical unmutated subset)",
+  "schema_version": "1.0.0",
+  "original_record_count": 1999,
+  "validated_count": 1780,
+  "unverified_count": 141,
+  "excluded_count": 78,
+  "corrupted_unreadable_rtl_count": 0,
+  "exact_duplicate_count": 73,
+  "rtl_to_report_match_rate": 1.0,
+  "parse_status_counts": {
+    "ok": 1843,
+    "partial_unsupported": 151,
+    "syntax_error": 5
+  },
+  "rtl_parse_success_rate": 0.9975,
+  "target_missing_counts": {
+    "total_power": 0,
+    "cell_count": 0,
+    "max_at": 0,
+    "wns": 0,
+    "tns": 0,
+    "max_cell_delay": 0,
+    "mean_cell_delay": 0
+  },
+  "target_nonpositive_counts": {
+    "total_power": 0,
+    "cell_count": 0,
+    "max_at": 0,
+    "wns": 1998,
+    "tns": 1999,
+    "max_cell_delay": 0,
+    "mean_cell_delay": 0
+  },
+  "audit_reason_counts": {
+    "ok": 1780,
+    "contains_unsupported_sv_constructs": 141,
+    "exact_duplicate_rtl": 73,
+    "rtl_syntax_error": 5
+  },
+  "outlier_stats": {
+    "total_power": {
+      "evaluated": true,
+      "count_valid": 1999,
+      "count_outliers": 166,
+      "q1": 2.75226,
+      "q3": 11.001415,
+      "iqr": 8.249154,
+      "lower_fence": -21.995203,
+      "upper_fence": 35.748878,
+      "min": 0.242431,
+      "median": 4.865139,
+      "max": 179.755523,
+      "method": "IQR*3.0"
+    },
+    "cell_count": {
+      "evaluated": true,
+      "count_valid": 1999,
+      "count_outliers": 167,
+      "q1": 260.5,
+      "q3": 1122.5,
+      "iqr": 862.0,
+      "lower_fence": -2325.5,
+      "upper_fence": 3708.5,
+      "min": 107.0,
+      "median": 492.0,
+      "max": 14076.0,
+      "method": "IQR*3.0"
+    },
+    "max_at": {
+      "evaluated": true,
+      "count_valid": 1999,
+      "count_outliers": 49,
+      "q1": 0.615,
+      "q3": 1.461,
+      "iqr": 0.846,
+      "lower_fence": -1.923,
+      "upper_fence": 3.999,
+      "min": 0.202,
+      "median": 0.908,
+      "max": 52.979,
+      "method": "IQR*3.0"
+    },
+    "wns": {
+      "evaluated": true,
+      "count_valid": 1999,
+      "count_outliers": 64,
+      "q1": -0.9975,
+      "q3": -0.294,
+      "iqr": 0.7035,
+      "lower_fence": -3.108,
+      "upper_fence": 1.8165,
+      "min": -49.083,
+      "median": -0.542,
+      "max": 0.016,
+      "method": "IQR*3.0"
+    },
+    "tns": {
+      "evaluated": true,
+      "count_valid": 1999,
+      "count_outliers": 133,
+      "q1": -31.87,
+      "q3": -3.767,
+      "iqr": 28.103,
+      "lower_fence": -116.179,
+      "upper_fence": 80.542,
+      "min": -6192.325,
+      "median": -10.134,
+      "max": 0.0,
+      "method": "IQR*3.0"
+    },
+    "max_cell_delay": {
+      "evaluated": true,
+      "count_valid": 1999,
+      "count_outliers": 101,
+      "q1": 0.1536,
+      "q3": 0.19915,
+      "iqr": 0.04555,
+      "lower_fence": 0.01695,
+      "upper_fence": 0.3358,
+      "min": 0.1202,
+      "median": 0.1722,
+      "max": 0.9803,
+      "method": "IQR*3.0"
+    },
+    "mean_cell_delay": {
+      "evaluated": true,
+      "count_valid": 1999,
+      "count_outliers": 5,
+      "q1": 0.04658,
+      "q3": 0.057686,
+      "iqr": 0.011106,
+      "lower_fence": 0.013264,
+      "upper_fence": 0.091003,
+      "min": 0.028363,
+      "median": 0.051614,
+      "max": 0.099086,
+      "method": "IQR*3.0"
+    }
+  },
+  "split_info": {
+    "split_counts": {
+      "train": 1220,
+      "val": 253,
+      "test": 307
+    },
+    "unique_groups": 1780,
+    "group_overlap_across_splits": 0,
+    "normalized_hash_overlap_across_splits": 0
+  }
+}

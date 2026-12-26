@@ -1,0 +1,7 @@
+model,cv_scheme,accuracy,balanced_accuracy,precision_mutant,recall_mutant,f1_mutant,f1_clean,f1_macro,roc_auc,pr_auc_mutant,pr_auc_clean
+RandomForest,5-fold StratifiedGroupKFold (project-grouped),0.882,0.521,0.9655,0.9102,0.937,0.0748,0.5059,0.6031,0.9704,0.0587
+HistGradientBoosting,5-fold StratifiedGroupKFold (project-grouped),0.8944,0.5539,0.968,0.9209,0.9438,0.1133,0.5286,0.5858,0.9694,0.0552
+SVM_RBF,5-fold StratifiedGroupKFold (project-grouped),0.5346,0.5364,0.9686,0.5344,0.6888,0.0772,0.383,0.428,0.9569,0.0298
+MLP_Lightweight,5-fold StratifiedGroupKFold (project-grouped),0.9639,0.5,0.9639,1.0,0.9816,0.0,0.4908,0.4412,0.9556,0.031
+XGBoost,5-fold StratifiedGroupKFold (project-grouped),0.867,0.5343,0.9665,0.8929,0.9283,0.0872,0.5077,0.5353,0.9636,0.0485
+Dummy_Majority_Baseline,5-fold StratifiedGroupKFold (project-grouped),0.9639,0.5,0.9639,1.0,0.9816,0.0,0.4908,0.5,0.9639,0.0361

@@ -1,0 +1,7 @@
+target,model,n_samples,mae,rmse,r2,mape_pct,use_log1p
+mean_cell_delay,XGBoost,1780,0.004628,0.00647,0.5382,8.896,False
+mean_cell_delay,RandomForest,1780,0.004681,0.006597,0.5199,9.001,False
+mean_cell_delay,GradientBoosting,1780,0.004856,0.006668,0.5095,9.317,False
+mean_cell_delay,HistGradientBoosting,1780,0.004801,0.006687,0.5067,9.226,False
+mean_cell_delay,Dummy_Median_Baseline,1780,0.006993,0.009638,-0.0248,12.932,False
+mean_cell_delay,MLP_Lightweight,1780,0.119126,0.640477,-4524.4946,228.323,False

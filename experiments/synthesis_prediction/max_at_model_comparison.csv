@@ -1,0 +1,12 @@
+target,model,n_samples,mae,rmse,r2,mape_pct,use_log1p
+max_at,XGBoost_log1p,1780,0.659697,2.911009,0.1698,43.047,True
+max_at,GradientBoosting_log1p,1780,0.691664,2.936345,0.1553,47.088,True
+max_at,HistGradientBoosting,1780,0.941417,2.958314,0.1426,78.601,False
+max_at,RandomForest,1780,0.829621,2.958633,0.1425,72.167,False
+max_at,XGBoost,1780,0.871608,2.962504,0.1402,72.383,False
+max_at,HistGradientBoosting_log1p,1780,0.677468,2.969601,0.1361,43.71,True
+max_at,GradientBoosting,1780,0.890866,3.012551,0.1109,76.895,False
+max_at,RandomForest_log1p,1780,0.667944,3.018199,0.1076,44.435,True
+max_at,Dummy_Median_Baseline,1780,0.887715,3.243505,-0.0306,59.27,False
+max_at,MLP_Lightweight,1780,1.010159,3.296883,-0.0648,92.74,False
+max_at,MLP_Lightweight_log1p,1780,7.463777,175.81815,-3027.2981,1016.988,True

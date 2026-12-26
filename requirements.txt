@@ -1,0 +1,19 @@
+# RTL Insight AI — Lightweight Open-Source Dependencies (Phase 6 Verified)
+numpy>=2.0
+pandas>=2.2
+scipy>=1.14
+joblib>=1.4
+scikit-learn>=1.5
+xgboost>=2.1
+shap>=0.46
+matplotlib>=3.9
+seaborn>=0.13
+streamlit>=1.40
+plotly>=5.24
+reportlab>=4.2
+requests>=2.32
+
+# Optional (not required for current platform):
+# pytest>=8.3
+# pyverilog>=1.3   # requires external iverilog binary
+# torch>=2.5       # only if lightweight DL models are justified later
