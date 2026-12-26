@@ -1,5 +1,5 @@
 target,best_model,n_train,n_val,n_test,test_r2_log1p,test_rmsle,test_mdae,test_mae,test_mape_pct
-cell_count,XGBoost_log1p,16801,3648,3580,0.8146,0.9718,11.2129,1328.9286,140.74
-area_um2,XGBoost_log1p,16801,3648,3580,0.8335,0.9901,90.0222,16105.6621,122.09
-delay_ns,XGBoost_log1p,16801,3648,3580,0.5878,0.5486,0.2766,14.309,121.71
+cell_count,XGBoost_log1p,18014,3805,3784,0.8055,0.987,10.5926,1286.0232,380.95
+area_um2,XGBoost_log1p,18014,3805,3784,0.8345,0.9816,89.0398,15683.6638,119.1
+delay_ns,XGBoost_log1p,17057,3687,3644,0.5849,0.5498,0.2833,14.1034,125.23
 static_power_nw,XGBoost_log1p,16801,3648,3580,0.8302,0.9963,34.2873,6238.532,127.0

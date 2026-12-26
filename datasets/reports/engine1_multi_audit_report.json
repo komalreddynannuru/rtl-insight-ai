@@ -104,5 +104,17 @@
     },
     "rows_with_explicit_bug_comments": 2253,
     "decision": "Excluded from training (high syntax_error rate + explicit '// Bug:' comments leak comment_lines)"
+  },
+  "original_record_count": 10142,
+  "validated_count": 6687,
+  "unverified_count": 0,
+  "excluded_count": 3455,
+  "exact_duplicate_count": 245,
+  "rtl_parse_success_rate": 0.8203,
+  "audit_reason_counts": {
+    "validated": 6687,
+    "excluded_dpo_syntax_and_comment_leak": 2774,
+    "excluded_syntax_error": 351,
+    "excluded_duplicate_or_conflict": 322
   }
 }

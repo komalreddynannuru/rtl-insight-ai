@@ -95,3 +95,15 @@
 - Generated compact train-split-only replay anchors (`models/*/replay_anchor.joblib`, `27 KB` Engine 2 / `23.5 KB` Engine 1) and automatic `backup_base/` snapshots so fast XGBoost warm-start and balanced gradient-boosted adaptation run smoothly in `< 3s` both locally and on Streamlit Cloud, alongside 1-click Reset to Base Pretrained Models.
 - Added upload-page training feedback (`app/pages/1_RTL_Upload_and_Validation.py`), dedicated page `app/pages/8_Train_and_Improve_Models.py`, and automatic Streamlit engine cache reload (`reload_engines_and_refresh_active()`).
 - Added unit tests in `tests/test_online_training.py`; verified `45 / 45` tests and `9 / 9` Streamlit `AppTest` pages cleanly.
+
+## 2026-12-27 — Multi-Dataset Expansion (Both Engines, Strictly Pre-Synthesis for Engine 2)
+
+- **Engine 1 Multi-Dataset Pool (`6,687` validated rows across 10 sources, `2,342` unique design groups):**
+  - Combined `VeriBugBench v1.0` (`2,518`) + `HWE-bench v1.1` real-world GitHub bug/fix RTL commits fetched & patched cleanly via GitHub Raw (`1,376`: `706` bugs + `670` fixes) + `CatIIIIIIII/VeriDebug` (`719`: `369` bugs + `350` fixes) + `CirFix_Repair` (`101`, deduped) + verified clean RTL baselines (`Pluto_Train_Clean` `1,000`, `PyraNet_Clean` sample `500`, `Pluto_Clean` `232`, `VerilogEval_v2` `155`, `RTLLM` `45`, `a015kh/rtl-ppa` `41`).
+  - Audited and **excluded** `matthewdelorenzo/dpo_verilog_buggy` (`2,774` rows) due to `53.1%` syntax failures and `81.2%` explicit `// Bug:` comment leakage.
+  - 5-fold design-grouped CV (`XGBoost`): **`ROC-AUC = 0.8719`**, **`Macro F1 = 0.7564`**, **`Clean F1 = 0.7700`**.
+- **Engine 2 Multi-Dataset Pre-Synthesis Pool (`25,603` validated Yosys + Skywater 130nm rows; 0 post-P&R data):**
+  - Installed pure-Python `yowasp-yosys` (`0.72.0`) and official Skywater 130nm Liberty (`sky130_fd_sc_hd__tt_025C_1v80.lib`), calibrated against `MetRex` & `Pluto` (`area_um2` matched to 4 decimals).
+  - Synthesized `1,574` additional validated pre-layout designs (`Pluto_train` `704`, `Pluto yosys-sky130` `359`, `PyraNet-Clean` `251`, `VerilogEval-v2` `127`, `VeriBugBench` clean origins `53`, `RTLLM` `42`, `a015kh/rtl-ppa` `38`) strictly excluding `209` MetRex `val`/`test` hash collisions (`0` split overlap).
+  - `XGBoost_log1p` held-out test results: `area_um2` `R²(log1p)=+0.8345` (`MdAE=89.04 µm²`), `cell_count` `R²(log1p)=+0.8055` (`MdAE=10.59` cells), `delay_ns` `R²(log1p)=+0.5849` (`MdAE=0.2833 ns`), `static_power_nw` `R²(log1p)=+0.8302` (`MdAE=34.29 nW`).
+  - Rebuilt train-only replay anchors (`replay_anchor.joblib`) from expanded datasets and documented per-source audits under `docs/data_quality_reports/`.

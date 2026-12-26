@@ -1,54 +1,40 @@
-# Engine 1 Evaluation Report — RTL Defect Detection (Phase 3)
+# Engine 1 Evaluation Report — Multi-Dataset RTL Defect Detection (`2.0.0-multidataset`)
 
-- **Version:** `1.0.0` (Random Seed: `42`, Feature Schema: `1.0.0` — 62 extracted, 53 non-constant retained)
-- **Dataset:** VeriBugBench v1.0 (MIT) — rebuilt with Phase 2 parser: **2,518 validated** (`2,427` synthetic single-fault mutants + `91` deduplicated clean baselines) across **45 projects** (`165` manifest paths absent from checkout; `2` unverified conflicting hash pair; `15` exact duplicates excluded).
-- **Important Disclosure:** Training data contains **0 real-world commit bugs**. All positive samples are generated inverse mutations. Model outputs are **NOT confirmed functional hardware bugs**.
-- **Evaluation Protocol:** 5-fold `StratifiedGroupKFold` grouped by `project_id` (zero project overlap between train/validation folds; `TabularPreprocessor` fitted strictly inside each training fold).
+- **Version:** `2.0.0-multidataset` (Random Seed: `42`, Feature Schema: `1.0.0`)
+- **Dataset:** **Engine 1 Multi-Dataset Validated Pool (`6,687` rows across `2,342` unique design groups; `3,126` clean `0` vs. `3,561` defective/buggy `1`)** combining:
+  - `VeriBugBench v1.0` (`2,518`: `2,427` synthetic mutants + `91` clean origins)
+  - `HWE-bench v1.1` (`1,376`: **`706` real-world open-source commit bugs + `670` real-world verified fixes** across OpenTitan, Ibex, CVA6, Caliptra, Rocket-Chip)
+  - `VeriDebug` (`719`: `369` curated bugs + `350` fixes)
+  - `CirFix_Benchmarks` (`101`: `59` buggy + `42` clean reference, deduped against VeriBugBench)
+  - Verified Clean Reference Baselines (`1,973`: `Pluto_Train_Clean` `1,000`, `PyraNet_Clean` sample `500`, `Pluto_Clean` `232`, `VerilogEval_v2` `155`, `RTLLM_Clean` `45`, `RTL_PPA_Clean` `41`)
+  - `matthewdelorenzo/dpo_verilog_buggy` (`2,774` rows): audited and **excluded** (`53.1%` syntax errors + `81.2%` explicit `// Bug:` comments).
+- **Important Disclosure:** Flags similarity to real-world commit bugs, curated bugs, and synthetic mutations; predictions are **NOT confirmed functional hardware bugs** without simulation or formal verification.
+- **Evaluation Protocol:** 5-fold `StratifiedGroupKFold` grouped by `group_id` (`2,342` design families — zero cross-fold leakage; train-only `TabularPreprocessor` inside every fold).
 
-## 1. Binary Task: Clean Baseline (0) vs. Synthetic Mutant (1)
+## 1. Binary Task: Clean Reference (0) vs. Defect / Bug / Mutant (1) (`n = 6,687`)
 
-Class balance: `91` clean vs. `2,427` synthetic mutants (**26.7 : 1** imbalance).
-
-| Model | Accuracy | Balanced Acc | Prec (Mutant) | Rec (Mutant) | F1 (Mutant) | F1 (Clean) | Macro F1 | ROC-AUC | PR-AUC (Clean) |
+| Model | Accuracy | Balanced Acc | Prec (Bug) | Rec (Bug) | F1 (Bug) | F1 (Clean) | **Macro F1** | **ROC-AUC** | PR-AUC (Clean) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **HistGradientBoosting (Selected)** | 0.8944 | **0.5539** | 0.9680 | 0.9209 | 0.9438 | **0.1133** | **0.5286** | 0.5858 | 0.0552 |
-| XGBoost | 0.8670 | 0.5343 | 0.9665 | 0.8929 | 0.9283 | 0.0872 | 0.5077 | 0.5353 | 0.0485 |
-| RandomForest | 0.8820 | 0.5210 | 0.9655 | 0.9102 | 0.9370 | 0.0748 | 0.5059 | **0.6031** | **0.0587** |
-| MLP_Lightweight | 0.9639 | 0.5000 | 0.9639 | 1.0000 | 0.9816 | 0.0000 | 0.4908 | 0.4412 | 0.0310 |
-| Dummy_Majority_Baseline | 0.9639 | 0.5000 | 0.9639 | 1.0000 | 0.9816 | 0.0000 | 0.4908 | 0.5000 | 0.0361 |
-| SVM_RBF | 0.5346 | 0.5364 | 0.9686 | 0.5344 | 0.6888 | 0.0772 | 0.3830 | 0.4280 | 0.0298 |
+| **XGBoost (Selected)** | **0.7571** | **0.7640** | 0.8521 | 0.6582 | **0.7427** | **0.7700** | **0.7564** | **0.8719** | **0.8762** |
+| HistGradientBoosting | 0.7462 | 0.7545 | 0.8579 | 0.6274 | 0.7247 | 0.7646 | 0.7447 | 0.8705 | 0.8724 |
+| MLP_Lightweight | 0.6783 | 0.6855 | 0.7619 | 0.5760 | 0.6560 | 0.6979 | 0.6770 | 0.7854 | 0.7441 |
+| RandomForest | 0.6732 | 0.6889 | 0.8784 | 0.4485 | 0.5938 | 0.7267 | 0.6602 | 0.8383 | 0.8565 |
+| Dummy_Majority_Baseline | 0.5325 | 0.5000 | 0.5325 | 1.0000 | 0.6950 | 0.0000 | 0.3475 | 0.5000 | 0.4675 |
+| SVM_RBF | 0.4800 | 0.4521 | 0.5068 | 0.8812 | 0.6435 | 0.0398 | 0.3416 | 0.4888 | 0.4470 |
 
-*Key finding:* Raw accuracy (`96.39%` for dummy baseline) is completely misleading due to 26.7:1 imbalance. File-level static features yield only **weak discriminative signal** (`ROC-AUC 0.586–0.603`, `clean F1 0.113`) because single-line mutations rarely alter aggregate file counts substantially.
+*Key finding vs. `1.0.0` (VeriBugBench-only `2,518`):* Expanding to real-world commit bug-fixes and verified clean RTL lifted 5-fold group-CV **`ROC-AUC` from `0.5858` → `0.8719` (`+0.286`)**, **`Macro F1` from `0.5286` → `0.7564` (`+0.228`)**, and **Clean-class F1 from `0.1133` → `0.7700` (`+0.657`)**.
 
-## 2. Multi-Class Task: 6 Grouped Fault Families (2,427 Mutants)
+## 2. Multi-Class Task: 6 Fault Families (`2,796` Fault-Labeled Defects)
 
-| Model | Accuracy | Balanced Acc | Macro F1 | Weighted F1 | Macro Prec | Macro Recall |
+| Model | Accuracy | Balanced Acc | **Macro F1** | Weighted F1 | Macro Prec | Macro Recall |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **XGBoost (Selected)** | **0.4211** | 0.2727 | **0.2420** | **0.3720** | **0.3162** | 0.2727 |
-| RandomForest | 0.4059 | **0.2940** | 0.2395 | 0.3712 | 0.2848 | **0.2940** |
-| HistGradientBoosting | 0.4083 | 0.2609 | 0.2216 | 0.3455 | 0.2529 | 0.2609 |
-| SVM_RBF | 0.2126 | 0.2325 | 0.1852 | 0.2394 | 0.2609 | 0.2325 |
-| MLP_Lightweight | 0.4059 | 0.2092 | 0.1834 | 0.3439 | 0.1805 | 0.2092 |
+| **XGBoost (Selected)** | **0.4503** | 0.2669 | **0.2542** | **0.4045** | **0.3497** | 0.2669 |
+| RandomForest | 0.4417 | **0.2862** | 0.2472 | 0.4008 | 0.3178 | **0.2862** |
+| HistGradientBoosting | 0.4388 | 0.2462 | 0.2300 | 0.3906 | 0.3279 | 0.2462 |
+| MLP_Lightweight | 0.4235 | 0.2269 | 0.2138 | 0.3765 | 0.2560 | 0.2269 |
+| SVM_RBF | 0.2743 | 0.1343 | 0.1085 | 0.2217 | 0.0912 | 0.1343 |
 
-**Per-class OOF performance (`XGBoost`):**
-- `statement_branch` (n=897): Precision 0.451, Recall 0.624, **F1 0.524**
-- `expression` (n=688): Precision 0.409, Recall 0.551, **F1 0.469**
-- `assign_io` (n=103): Precision 0.211, Recall 0.350, **F1 0.263**
-- `pointer_index` (n=433): Precision 0.793, Recall 0.106, **F1 0.187**
-- `clock_edge` (n=198): Precision 0.033, Recall 0.005, **F1 0.009**
-- `partselect_slice` (n=108): Precision 0.000, Recall 0.000, **F1 0.000**
-
-## 3. Environment & Explainability Notes
-
-- `shap 0.54.1` is installed and active (`TreeExplainer` for tree models; transparent fallback if incompatible).
-- `xgboost 3.5.0`: initial standalone import probe hit Windows Application Control (`WinError 4551`), yet succeeded during `train.py` and test inference. Keep `HistGradientBoosting` / `RandomForest` documented as deterministic fallback if policy changes across sessions.
-- Saved plots in `experiments/defect_detection/`:
-  - `binary_confusion_matrix.png`, `binary_roc_pr_curves.png`, `binary_feature_importance.png`
-  - `multiclass_confusion_matrix.png`, `multiclass_model_comparison.png`, `multiclass_feature_importance.png`
-- Note on holdout permutation importance: `holdout_test_info` contains only `3` clean samples in the single project-grouped split, so holdout importance is noisy (negative values observed). Global model comparisons rely on **5-fold StratifiedGroupKFold**.
-
-## 4. Scientific Limitations & Future Improvements
-
-1. Aggregate static features cannot see exact token/line edits (`ExprUpdate`, `EdgeFlip`). Line-level AST/diff or lightweight code-sequence representations would be required for stronger defect detection (future Phase 4+/research extension).
-2. Class imbalance (`26.7:1`) and synthetic-only positives limit real-world generalization.
-3. Engine 1 predictions must ALWAYS be presented alongside rule-based suspicious patterns, OOD warnings, and the explicit synthetic-mutation disclaimer.
+## 3. Artifacts & Explainability
+- Saved models & preprocessors: `models/defect_detection/`
+- Saved CSVs & plots: `experiments/defect_detection/`
+- Includes `FeatureOODDetector`, SHAP `TreeExplainer` (behavior-not-causation), and train-only replay anchor (`replay_anchor.joblib`).

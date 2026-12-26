@@ -1,0 +1,91 @@
+{
+  "dataset_name": "Engine 2 Multi-Dataset Pre-Synthesis Pool (MetRex + Pluto + Yosys-Sky130 Clean Benchmarks)",
+  "total_validated_rows": 25603,
+  "metrex_rows": 24029,
+  "added_validated_rows": 1574,
+  "split_counts_total": {
+    "train": 18014,
+    "val": 3805,
+    "test": 3784
+  },
+  "target_nonnull_counts": {
+    "cell_count": 25603,
+    "area_um2": 25603,
+    "delay_ns": 24388,
+    "static_power_nw": 24029
+  },
+  "source_breakdown": {
+    "Pluto_yosys_sky130": {
+      "raw": 464,
+      "excluded": 102,
+      "validated": 359,
+      "degenerate": 2,
+      "yosys_failed": 1
+    },
+    "Pluto_train_Yosys": {
+      "raw": 1500,
+      "excluded": 697,
+      "validated": 704,
+      "degenerate": 43,
+      "yosys_failed": 56
+    },
+    "VerilogEval_v2_Yosys": {
+      "raw": 156,
+      "excluded": 1,
+      "yosys_failed": 18,
+      "validated": 127,
+      "degenerate": 10
+    },
+    "RTLLM_Yosys": {
+      "raw": 50,
+      "validated": 42,
+      "yosys_failed": 6,
+      "degenerate": 2
+    },
+    "RTL_PPA_Reviewed_Yosys": {
+      "raw": 41,
+      "validated": 38,
+      "yosys_failed": 3
+    },
+    "VeriBugBench_CleanOrigins_Yosys": {
+      "raw": 91,
+      "excluded": 6,
+      "validated": 53,
+      "yosys_failed": 31,
+      "degenerate": 1
+    },
+    "PyraNet_Clean_Sample_Yosys": {
+      "raw": 500,
+      "excluded": 128,
+      "yosys_failed": 78,
+      "validated": 251,
+      "degenerate": 43
+    }
+  },
+  "audit_counts": {
+    "excluded_duplicate_normalized_rtl": 710,
+    "excluded_metrex_heldout_overlap": 209,
+    "parse_partial_unsupported": 15,
+    "validated_synthesized": 1574,
+    "degenerate_single_cell": 101,
+    "yosys_synth_failed_or_zero_cell": 193
+  },
+  "hash_overlap_across_splits": 0,
+  "original_record_count": 28670,
+  "validated_count": 25603,
+  "unverified_count": 1369,
+  "excluded_count": 1698,
+  "exact_duplicate_count": 1458,
+  "rtl_parse_success_rate": 0.9994,
+  "label_distribution": {
+    "cell_count": 25603,
+    "area_um2": 25603,
+    "delay_ns": 24388,
+    "static_power_nw": 24029
+  },
+  "audit_reason_counts": {
+    "validated": 25603,
+    "unverified_sv_or_yosys_failed_or_degenerate": 1369,
+    "excluded_duplicate_or_metrex_overlap_or_syntax": 1698
+  }
+}

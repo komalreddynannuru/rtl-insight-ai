@@ -52,6 +52,8 @@ from backend.synthesis_prediction.config import (
 
 ROOT = Path(__file__).resolve().parents[2]
 VERIBUGBENCH_PROCESSED_CSV = ROOT / "datasets" / "processed" / "veribugbench_v1_phase3_validated_training_eligible.csv"
+ENGINE1_MULTI_CSV = ROOT / "datasets" / "processed" / "engine1_multidataset_validated.csv"
+ENGINE2_MULTI_CSV = ROOT / "datasets" / "processed" / "engine2_multidataset_validated.csv"
 E1_REPLAY_FILE = "replay_anchor.joblib"
 E2_REPLAY_FILE = "replay_anchor.joblib"
 BACKUP_DIRNAME = "backup_base"
@@ -100,9 +102,10 @@ def build_replay_anchors(n_e2: int = 450, n_e1: int = 450) -> dict[str, Any]:
     """Create compact train-split-only numeric replay anchors (< 80 KB each, 0 raw RTL)."""
     res: dict[str, Any] = {}
 
-    if METREX_PROCESSED_CSV.exists():
-        df_m = pd.read_csv(METREX_PROCESSED_CSV)
-        df_tr = df_m[df_m["split"] == "train"].copy()
+    e2_src = ENGINE2_MULTI_CSV if ENGINE2_MULTI_CSV.exists() else METREX_PROCESSED_CSV
+    if e2_src.exists():
+        df_m = pd.read_csv(e2_src)
+        df_tr = df_m[(df_m["split"] == "train") & df_m[VERIFIED_TARGETS].notna().all(axis=1)].copy()
         if len(df_tr) > n_e2:
             # Quantile-stratified sample on log1p(cell_count) so tiny and huge circuits are represented
             df_tr["_q"] = pd.qcut(np.log1p(df_tr["cell_count"]), q=10, labels=False, duplicates="drop")
@@ -119,16 +122,18 @@ def build_replay_anchors(n_e2: int = 450, n_e1: int = 450) -> dict[str, Any]:
         res["engine2_anchor_rows"] = len(anc_e2)
         res["engine2_anchor_bytes"] = out_e2.stat().st_size
 
-    if VERIBUGBENCH_PROCESSED_CSV.exists():
-        df_v = pd.read_csv(VERIBUGBENCH_PROCESSED_CSV)
+    e1_src = ENGINE1_MULTI_CSV if ENGINE1_MULTI_CSV.exists() else VERIBUGBENCH_PROCESSED_CSV
+    if e1_src.exists():
+        df_v = pd.read_csv(e1_src)
         if "split" in df_v.columns and (df_v["split"] == "train").any():
             df_v = df_v[df_v["split"] == "train"].copy()
         if "fault_family" not in df_v.columns and "label_type" in df_v.columns:
             df_v["fault_family"] = df_v["label_type"].map(FAULT_FAMILY_MAP)
         clean_df = df_v[df_v["label"] == 0]
         mut_df = df_v[df_v["label"] == 1]
-        # Keep clean rows + balanced fault-family sample up to n_e1 total
-        n_mut = max(100, n_e1 - len(clean_df))
+        n_clean = min(len(clean_df), n_e1 // 2)
+        clean_sample = clean_df.sample(n=n_clean, random_state=E1_SEED) if len(clean_df) > n_clean else clean_df
+        n_mut = max(100, n_e1 - len(clean_sample))
         if len(mut_df) > n_mut:
             parts = []
             fams = sorted(mut_df["fault_family"].dropna().unique())
@@ -136,10 +141,14 @@ def build_replay_anchors(n_e2: int = 450, n_e1: int = 450) -> dict[str, Any]:
             for fam in fams:
                 sub = mut_df[mut_df["fault_family"] == fam]
                 parts.append(sub.sample(n=min(len(sub), per_fam), random_state=E1_SEED))
+            # Also sample non-fault-family bugs (e.g., HWE-bench real bugs) if any
+            other_mut = mut_df[mut_df["fault_family"].isna()]
+            if not other_mut.empty:
+                parts.append(other_mut.sample(n=min(len(other_mut), per_fam), random_state=E1_SEED))
             mut_sample = pd.concat(parts, ignore_index=True)
         else:
             mut_sample = mut_df
-        anc_e1 = pd.concat([clean_df, mut_sample], ignore_index=True)
+        anc_e1 = pd.concat([clean_sample, mut_sample], ignore_index=True)
         keep_cols = FEATURE_COLUMNS + ["label", "fault_family"]
         anc_e1_save = anc_e1[keep_cols].copy()
         for c in FEATURE_COLUMNS:
@@ -203,10 +212,11 @@ def train_engine2_incremental(
 
     replay_path = model_dir / E2_REPLAY_FILE
     df_anchor = joblib.load(replay_path) if (not use_full and replay_path.exists()) else None
+    e2_csv = ENGINE2_MULTI_CSV if ENGINE2_MULTI_CSV.exists() else METREX_PROCESSED_CSV
     df_test_eval = None
     df_train_full = None
-    if METREX_PROCESSED_CSV.exists():
-        df_m = pd.read_csv(METREX_PROCESSED_CSV)
+    if e2_csv.exists():
+        df_m = pd.read_csv(e2_csv)
         df_test_eval = df_m[df_m["split"] == "test"]
         if use_full:
             df_train_full = df_m[df_m["split"] == "train"]
@@ -238,14 +248,16 @@ def train_engine2_incremental(
         before_contrib = _safe_eval_e2(wrapped_model, X_c_prep, y_c)
 
         before_test = None
-        if df_test_eval is not None:
-            X_te_prep = prep.transform(df_test_eval[FEATURE_COLUMNS])
-            y_te = df_test_eval[target].astype(float).to_numpy()
+        df_te_t = df_test_eval[df_test_eval[target].notna()] if df_test_eval is not None else None
+        if df_te_t is not None and not df_te_t.empty:
+            X_te_prep = prep.transform(df_te_t[FEATURE_COLUMNS])
+            y_te = df_te_t[target].astype(float).to_numpy()
             before_test = _safe_eval_e2(wrapped_model, X_te_prep, y_te)
 
         if use_full and df_train_full is not None:
-            X_base_prep = prep.transform(df_train_full[FEATURE_COLUMNS])
-            y_base = df_train_full[target].astype(float).to_numpy()
+            df_tr_t = df_train_full[df_train_full[target].notna()]
+            X_base_prep = prep.transform(df_tr_t[FEATURE_COLUMNS])
+            y_base = df_tr_t[target].astype(float).to_numpy()
             X_mix = pd.concat([X_base_prep, X_c_prep], ignore_index=True)
             y_log_mix = np.concatenate([np.log1p(y_base), np.log1p(y_c)])
             w_mix = np.concatenate([np.ones(len(X_base_prep)), np.full(len(X_c_prep), weight)])
@@ -293,7 +305,7 @@ def train_engine2_incremental(
             strategy_used = f"fast_xgb_warmstart (+{n_rounds} trees; anchor={anc_n} + contrib={len(X_c_prep)})"
 
         after_contrib = _safe_eval_e2(wrapped_model, X_c_prep, y_c)
-        after_test = _safe_eval_e2(wrapped_model, X_te_prep, y_te) if df_test_eval is not None else None
+        after_test = _safe_eval_e2(wrapped_model, X_te_prep, y_te) if (df_te_t is not None and not df_te_t.empty) else None
 
         joblib.dump(wrapped_model, model_path, compress=3)
         updated_targets.append(target)
@@ -366,12 +378,13 @@ def train_engine1_incremental(
     _ensure_base_backup(model_dir)
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
 
+    e1_csv = ENGINE1_MULTI_CSV if ENGINE1_MULTI_CSV.exists() else VERIBUGBENCH_PROCESSED_CSV
     use_full = False
     if mode == "full_merge":
-        if not VERIBUGBENCH_PROCESSED_CSV.exists():
-            return {"ok": False, "message": "Full Merge mode requires local VeriBugBench CSV; use Fast Incremental instead."}
+        if not e1_csv.exists():
+            return {"ok": False, "message": "Full Merge mode requires local Engine 1 CSV; use Fast Incremental instead."}
         use_full = True
-    elif mode == "auto" and VERIBUGBENCH_PROCESSED_CSV.exists() and len(rows) >= 15:
+    elif mode == "auto" and e1_csv.exists() and len(rows) >= 15:
         use_full = True
 
     df_c = pd.DataFrame([r["features"] for r in rows])[FEATURE_COLUMNS].astype(float)
@@ -380,8 +393,8 @@ def train_engine1_incremental(
 
     replay_path = model_dir / E1_REPLAY_FILE
     df_anchor = joblib.load(replay_path) if (not use_full and replay_path.exists()) else None
-    if use_full and VERIBUGBENCH_PROCESSED_CSV.exists():
-        df_base_all = pd.read_csv(VERIBUGBENCH_PROCESSED_CSV)
+    if use_full and e1_csv.exists():
+        df_base_all = pd.read_csv(e1_csv)
         if "fault_family" not in df_base_all.columns and "label_type" in df_base_all.columns:
             df_base_all["fault_family"] = df_base_all["label_type"].map(FAULT_FAMILY_MAP)
         df_base = df_base_all[df_base_all["split"] == "train"].copy() if "split" in df_base_all.columns else df_base_all
