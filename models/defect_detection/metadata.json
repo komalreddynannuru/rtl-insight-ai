@@ -1,7 +1,7 @@
 {
   "engine": "defect_detection",
   "version": "2.0.0-multidataset",
-  "trained_at_utc": "2026-12-26T20:49:55.142930+00:00",
+  "trained_at_utc": "2026-12-27T08:15:07.596571+00:00",
   "random_seed": 42,
   "feature_schema_version": "1.0.0",
   "feature_columns": [
@@ -68,32 +68,32 @@
     "pattern_case_no_default",
     "pattern_width_mismatch_hint"
   ],
-  "dataset": "Multi-Dataset RTL Defect Pool (6,687 validated: VeriBugBench v1.0 + HWE-bench real-world commit bugs/fixes + VeriDebug + CirFix + Clean Reference RTL)",
+  "dataset": "Multi-Dataset RTL Defect Pool (16,322 validated: VeriBugBench v1.0 + HWE-bench real-world commit bugs/fixes + VeriDebug + CirFix + Clean Reference RTL)",
   "dataset_audit_summary": {
     "dataset_name": "Engine 1 Multi-Dataset Defect Detection Pool",
-    "total_validated_rows": 6687,
+    "total_validated_rows": 16322,
     "label_distribution": {
-      "clean_0": 3126,
-      "defect_or_bug_1": 3561
+      "clean_0": 8565,
+      "defect_or_bug_1": 7757
     },
     "origin_distribution": {
+      "clean_reference": 5628,
+      "curated_verilog_bug": 4565,
       "generated_mutation": 2427,
-      "clean_reference": 2106,
+      "curated_verilog_fix": 2267,
       "real_world_commit_bug": 706,
       "real_world_verified_fix": 670,
-      "curated_verilog_bug": 369,
-      "curated_verilog_fix": 350,
       "benchmark_student_bug": 59
     },
     "fault_family_distribution": {
-      "expression": 968,
-      "statement_branch": 939,
+      "statement_branch": 1091,
+      "expression": 1024,
       "pointer_index": 433,
-      "clock_edge": 198,
-      "assign_io": 134,
-      "partselect_slice": 124
+      "clock_edge": 201,
+      "partselect_slice": 185,
+      "assign_io": 162
     },
-    "unique_groups": 2342,
+    "unique_groups": 6278,
     "source_breakdown": {
       "VeriBugBench_v1": {
         "raw": 2518,
@@ -118,6 +118,25 @@
         "validated_label_0": 350,
         "excluded_duplicate": 19,
         "excluded_syntax_error": 4
+      },
+      "BuggyVerilog_Train": {
+        "raw": 11108,
+        "validated": 5813,
+        "validated_label_1": 3896,
+        "validated_label_0": 1917,
+        "excluded_duplicate": 4886,
+        "excluded_syntax_error": 400,
+        "excluded_conflicting_label": 9
+      },
+      "RTL_Augmented_v3": {
+        "raw": 528,
+        "validated": 506,
+        "validated_label_0": 206,
+        "excluded_syntax_error": 9,
+        "excluded_duplicate": 8,
+        "excluded_empty_or_unreadable": 2,
+        "validated_label_1": 300,
+        "excluded_conflicting_label": 3
       },
       "CirFix_Benchmarks": {
         "raw": 114,
@@ -151,16 +170,17 @@
         "validated_label_0": 232
       },
       "Pluto_Train_Clean": {
-        "raw": 1021,
-        "validated": 1000,
-        "validated_label_0": 1000,
-        "excluded_duplicate": 21
+        "raw": 2479,
+        "validated": 2316,
+        "validated_label_0": 2316,
+        "excluded_duplicate": 163
       },
       "PyraNet_Clean": {
-        "raw": 640,
-        "validated": 500,
-        "validated_label_0": 500,
-        "excluded_duplicate": 140
+        "raw": 3019,
+        "validated": 2500,
+        "validated_label_0": 2500,
+        "excluded_duplicate": 518,
+        "excluded_syntax_error": 1
       }
     },
     "excluded_external_dataset_audit": {
@@ -201,223 +221,209 @@
   "disclaimer": "Predictions reflect similarity to real-world commit bug-fix patterns (HWE-bench), curated RTL bugs (VeriDebug/CirFix), synthetic mutations (VeriBugBench v1.0), and verified clean RTL baselines. A flagged pattern is NOT a confirmed functional hardware bug unless independently verified via simulation or formal checking.",
   "binary_task": {
     "task": "binary_mutant_vs_clean",
-    "selected_model": "XGBoost",
+    "selected_model": "HistGradientBoosting",
     "selected_cv_metrics": {
-      "model": "XGBoost",
+      "model": "HistGradientBoosting",
       "cv_scheme": "5-fold StratifiedGroupKFold (project-grouped)",
-      "accuracy": 0.7571,
-      "balanced_accuracy": 0.764,
-      "precision_mutant": 0.8521,
-      "recall_mutant": 0.6582,
-      "f1_mutant": 0.7427,
-      "f1_clean": 0.77,
-      "f1_macro": 0.7564,
-      "roc_auc": 0.8719,
-      "pr_auc_mutant": 0.872,
-      "pr_auc_clean": 0.8762
+      "accuracy": 0.7373,
+      "balanced_accuracy": 0.7428,
+      "precision_mutant": 0.6779,
+      "recall_mutant": 0.8523,
+      "f1_mutant": 0.7552,
+      "f1_clean": 0.7167,
+      "f1_macro": 0.736,
+      "roc_auc": 0.8188,
+      "pr_auc_mutant": 0.7694,
+      "pr_auc_clean": 0.8669
     },
     "class_counts": {
-      "clean_0": 3126,
-      "synthetic_mutant_1": 3561
+      "clean_0": 8565,
+      "synthetic_mutant_1": 7757
     },
     "all_models_cv": [
       {
         "model": "RandomForest",
         "cv_scheme": "5-fold StratifiedGroupKFold (project-grouped)",
-        "accuracy": 0.6732,
-        "balanced_accuracy": 0.6889,
-        "precision_mutant": 0.8784,
-        "recall_mutant": 0.4485,
-        "f1_mutant": 0.5938,
-        "f1_clean": 0.7267,
-        "f1_macro": 0.6602,
-        "roc_auc": 0.8383,
-        "pr_auc_mutant": 0.8381,
-        "pr_auc_clean": 0.8565
+        "accuracy": 0.6992,
+        "balanced_accuracy": 0.6989,
+        "precision_mutant": 0.6801,
+        "recall_mutant": 0.6931,
+        "f1_mutant": 0.6865,
+        "f1_clean": 0.7109,
+        "f1_macro": 0.6987,
+        "roc_auc": 0.7778,
+        "pr_auc_mutant": 0.6738,
+        "pr_auc_clean": 0.8461
       },
       {
         "model": "HistGradientBoosting",
         "cv_scheme": "5-fold StratifiedGroupKFold (project-grouped)",
-        "accuracy": 0.7462,
-        "balanced_accuracy": 0.7545,
-        "precision_mutant": 0.8579,
-        "recall_mutant": 0.6274,
-        "f1_mutant": 0.7247,
-        "f1_clean": 0.7646,
-        "f1_macro": 0.7447,
-        "roc_auc": 0.8705,
-        "pr_auc_mutant": 0.8731,
-        "pr_auc_clean": 0.8724
-      },
-      {
-        "model": "SVM_RBF",
-        "cv_scheme": "5-fold StratifiedGroupKFold (project-grouped)",
-        "accuracy": 0.48,
-        "balanced_accuracy": 0.4521,
-        "precision_mutant": 0.5068,
-        "recall_mutant": 0.8812,
-        "f1_mutant": 0.6435,
-        "f1_clean": 0.0398,
-        "f1_macro": 0.3416,
-        "roc_auc": 0.4888,
-        "pr_auc_mutant": 0.5212,
-        "pr_auc_clean": 0.447
+        "accuracy": 0.7373,
+        "balanced_accuracy": 0.7428,
+        "precision_mutant": 0.6779,
+        "recall_mutant": 0.8523,
+        "f1_mutant": 0.7552,
+        "f1_clean": 0.7167,
+        "f1_macro": 0.736,
+        "roc_auc": 0.8188,
+        "pr_auc_mutant": 0.7694,
+        "pr_auc_clean": 0.8669
       },
       {
         "model": "MLP_Lightweight",
         "cv_scheme": "5-fold StratifiedGroupKFold (project-grouped)",
-        "accuracy": 0.6783,
-        "balanced_accuracy": 0.6855,
-        "precision_mutant": 0.7619,
-        "recall_mutant": 0.576,
-        "f1_mutant": 0.656,
-        "f1_clean": 0.6979,
-        "f1_macro": 0.677,
-        "roc_auc": 0.7854,
-        "pr_auc_mutant": 0.8044,
-        "pr_auc_clean": 0.7441
+        "accuracy": 0.6923,
+        "balanced_accuracy": 0.6935,
+        "precision_mutant": 0.6625,
+        "recall_mutant": 0.7186,
+        "f1_mutant": 0.6894,
+        "f1_clean": 0.6951,
+        "f1_macro": 0.6922,
+        "roc_auc": 0.7635,
+        "pr_auc_mutant": 0.7149,
+        "pr_auc_clean": 0.7735
       },
       {
         "model": "XGBoost",
         "cv_scheme": "5-fold StratifiedGroupKFold (project-grouped)",
-        "accuracy": 0.7571,
-        "balanced_accuracy": 0.764,
-        "precision_mutant": 0.8521,
-        "recall_mutant": 0.6582,
-        "f1_mutant": 0.7427,
-        "f1_clean": 0.77,
-        "f1_macro": 0.7564,
-        "roc_auc": 0.8719,
-        "pr_auc_mutant": 0.872,
-        "pr_auc_clean": 0.8762
+        "accuracy": 0.7366,
+        "balanced_accuracy": 0.7406,
+        "precision_mutant": 0.6858,
+        "recall_mutant": 0.8224,
+        "f1_mutant": 0.7479,
+        "f1_clean": 0.7241,
+        "f1_macro": 0.736,
+        "roc_auc": 0.8183,
+        "pr_auc_mutant": 0.7677,
+        "pr_auc_clean": 0.8658
       },
       {
         "model": "Dummy_Majority_Baseline",
         "cv_scheme": "5-fold StratifiedGroupKFold (project-grouped)",
-        "accuracy": 0.5325,
+        "accuracy": 0.5248,
         "balanced_accuracy": 0.5,
-        "precision_mutant": 0.5325,
-        "recall_mutant": 1.0,
-        "f1_mutant": 0.695,
-        "f1_clean": 0.0,
-        "f1_macro": 0.3475,
+        "precision_mutant": 0.0,
+        "recall_mutant": 0.0,
+        "f1_mutant": 0.0,
+        "f1_clean": 0.6883,
+        "f1_macro": 0.3442,
         "roc_auc": 0.5,
-        "pr_auc_mutant": 0.5325,
-        "pr_auc_clean": 0.4675
+        "pr_auc_mutant": 0.4752,
+        "pr_auc_clean": 0.5248
       }
     ],
     "holdout_test_info": {
-      "test_samples": 1337,
-      "test_clean": 625,
-      "test_mutant": 712,
-      "f1_macro": 0.7621,
+      "test_samples": 3264,
+      "test_clean": 1713,
+      "test_mutant": 1551,
+      "f1_macro": 0.748,
       "note": "Small minority count in single project holdout; rely primarily on 5-fold StratifiedGroupKFold CV."
     },
     "global_feature_importance": [
       {
         "feature": "blank_lines",
-        "importance": 0.095192,
-        "std": 0.006832,
+        "importance": 0.059989,
+        "std": 0.003133,
         "method": "permutation_importance (f1_macro)",
         "description": "Lines containing only whitespace."
       },
       {
-        "feature": "comment_lines",
-        "importance": 0.039473,
-        "std": 0.007162,
-        "method": "permutation_importance (f1_macro)",
-        "description": "Lines containing single-line or multi-line comments."
-      },
-      {
-        "feature": "total_lines",
-        "importance": 0.036554,
-        "std": 0.004321,
-        "method": "permutation_importance (f1_macro)",
-        "description": "Total number of lines in the RTL file."
-      },
-      {
-        "feature": "op_comparison",
-        "importance": 0.026433,
-        "std": 0.003586,
-        "method": "permutation_importance (f1_macro)",
-        "description": "Count of comparison operators (==, !=, ===, !==, <, <=, >, >=)."
-      },
-      {
-        "feature": "op_ternary_mux",
-        "importance": 0.022783,
-        "std": 0.004326,
-        "method": "permutation_importance (f1_macro)",
-        "description": "Count of ternary conditional/mux operators (?:)."
-      },
-      {
-        "feature": "num_always_comb",
-        "importance": 0.020228,
-        "std": 0.002912,
-        "method": "permutation_importance (f1_macro)",
-        "description": "Count of SystemVerilog 'always_comb' blocks."
-      },
-      {
-        "feature": "op_logical",
-        "importance": 0.0202,
-        "std": 0.003607,
-        "method": "permutation_importance (f1_macro)",
-        "description": "Count of logical operators (&&, ||, !)."
-      },
-      {
-        "feature": "avg_declared_width",
-        "importance": 0.020137,
-        "std": 0.006389,
-        "method": "permutation_importance (f1_macro)",
-        "description": "Average numeric declared bit-width across signals/ports."
-      },
-      {
-        "feature": "max_nesting_depth",
-        "importance": 0.01861,
-        "std": 0.003426,
-        "method": "permutation_importance (f1_macro)",
-        "description": "Approximate maximum begin/case/generate nesting depth."
-      },
-      {
         "feature": "code_lines",
-        "importance": 0.018119,
-        "std": 0.004704,
+        "importance": 0.022936,
+        "std": 0.002796,
         "method": "permutation_importance (f1_macro)",
         "description": "Non-blank lines containing RTL code after stripping comments."
       },
       {
+        "feature": "total_lines",
+        "importance": 0.016712,
+        "std": 0.004035,
+        "method": "permutation_importance (f1_macro)",
+        "description": "Total number of lines in the RTL file."
+      },
+      {
+        "feature": "comment_lines",
+        "importance": 0.014279,
+        "std": 0.00279,
+        "method": "permutation_importance (f1_macro)",
+        "description": "Lines containing single-line or multi-line comments."
+      },
+      {
+        "feature": "num_assign_stmts",
+        "importance": 0.011598,
+        "std": 0.001067,
+        "method": "permutation_importance (f1_macro)",
+        "description": "Count of continuous 'assign' statements."
+      },
+      {
+        "feature": "num_modules",
+        "importance": 0.006246,
+        "std": 0.00126,
+        "method": "permutation_importance (f1_macro)",
+        "description": "Number of module declarations in the RTL source."
+      },
+      {
+        "feature": "op_bitwise",
+        "importance": 0.004648,
+        "std": 0.002514,
+        "method": "permutation_importance (f1_macro)",
+        "description": "Count of bitwise/reduction operators (&, |, ^, ~, ^~, ~^)."
+      },
+      {
+        "feature": "op_logical",
+        "importance": 0.003509,
+        "std": 0.001196,
+        "method": "permutation_importance (f1_macro)",
+        "description": "Count of logical operators (&&, ||, !)."
+      },
+      {
         "feature": "num_registers",
-        "importance": 0.016017,
-        "std": 0.004777,
+        "importance": 0.002773,
+        "std": 0.001646,
         "method": "permutation_importance (f1_macro)",
         "description": "Number of declared 'reg' signal identifiers."
       },
       {
-        "feature": "assign_to_always_ratio",
-        "importance": 0.014925,
-        "std": 0.002018,
+        "feature": "num_if_stmts",
+        "importance": 0.0024,
+        "std": 0.000981,
         "method": "permutation_importance (f1_macro)",
-        "description": "Continuous assign count divided by max(1, always block count)."
+        "description": "Count of 'if' conditional statements."
       },
       {
-        "feature": "reg_to_port_ratio",
-        "importance": 0.013271,
-        "std": 0.004987,
+        "feature": "num_wires",
+        "importance": 0.002281,
+        "std": 0.000487,
         "method": "permutation_importance (f1_macro)",
-        "description": "(reg + logic count) divided by max(1, port count)."
+        "description": "Number of declared 'wire' net identifiers."
       },
       {
-        "feature": "total_declared_port_bits",
-        "importance": 0.0122,
-        "std": 0.002593,
+        "feature": "structural_complexity_score",
+        "importance": 0.002167,
+        "std": 0.003367,
         "method": "permutation_importance (f1_macro)",
-        "description": "Sum of numeric declared bits across ports."
+        "description": "Transparent weighted heuristic structural complexity indicator."
       },
       {
-        "feature": "num_blocking_assigns",
-        "importance": 0.011816,
-        "std": 0.003987,
+        "feature": "has_sequential",
+        "importance": 0.002122,
+        "std": 0.002315,
         "method": "permutation_importance (f1_macro)",
-        "description": "Heuristic count of blocking '=' assignments in procedural blocks."
+        "description": "1 if at least one clock-edge or always_ff block exists, else 0."
+      },
+      {
+        "feature": "cyclomatic_complexity_approx",
+        "importance": -0.002026,
+        "std": 0.000934,
+        "method": "permutation_importance (f1_macro)",
+        "description": "Approximate cyclomatic complexity (1 + if + case + casex/z + for + ternary)."
+      },
+      {
+        "feature": "op_concat",
+        "importance": 0.001794,
+        "std": 0.00213,
+        "method": "permutation_importance (f1_macro)",
+        "description": "Count of vector concatenation expressions ({a, b})."
       }
     ],
     "selected_feature_count": 61,
@@ -431,12 +437,12 @@
     "selected_cv_metrics": {
       "model": "XGBoost",
       "cv_scheme": "5-fold StratifiedGroupKFold (project-grouped)",
-      "accuracy": 0.4503,
-      "balanced_accuracy": 0.2669,
-      "f1_macro": 0.2542,
-      "f1_weighted": 0.4045,
-      "precision_macro": 0.3497,
-      "recall_macro": 0.2669
+      "accuracy": 0.4406,
+      "balanced_accuracy": 0.2679,
+      "f1_macro": 0.2636,
+      "f1_weighted": 0.403,
+      "precision_macro": 0.3612,
+      "recall_macro": 0.2679
     },
     "classes": [
       "assign_io",
@@ -447,230 +453,226 @@
       "statement_branch"
     ],
     "class_counts": {
-      "expression": 968,
-      "assign_io": 134,
-      "clock_edge": 198,
-      "statement_branch": 939,
+      "expression": 1024,
+      "assign_io": 162,
+      "clock_edge": 201,
+      "statement_branch": 1091,
       "pointer_index": 433,
-      "partselect_slice": 124
+      "partselect_slice": 185
     },
     "all_models_cv": [
       {
         "model": "RandomForest",
         "cv_scheme": "5-fold StratifiedGroupKFold (project-grouped)",
-        "accuracy": 0.4417,
-        "balanced_accuracy": 0.2862,
-        "f1_macro": 0.2472,
-        "f1_weighted": 0.4008,
-        "precision_macro": 0.3178,
-        "recall_macro": 0.2862
+        "accuracy": 0.4276,
+        "balanced_accuracy": 0.2723,
+        "f1_macro": 0.2393,
+        "f1_weighted": 0.3835,
+        "precision_macro": 0.2833,
+        "recall_macro": 0.2723
       },
       {
         "model": "HistGradientBoosting",
         "cv_scheme": "5-fold StratifiedGroupKFold (project-grouped)",
-        "accuracy": 0.4388,
-        "balanced_accuracy": 0.2462,
-        "f1_macro": 0.23,
-        "f1_weighted": 0.3906,
-        "precision_macro": 0.3279,
-        "recall_macro": 0.2462
+        "accuracy": 0.4247,
+        "balanced_accuracy": 0.2642,
+        "f1_macro": 0.2543,
+        "f1_weighted": 0.3877,
+        "precision_macro": 0.3605,
+        "recall_macro": 0.2642
       },
       {
         "model": "SVM_RBF",
         "cv_scheme": "5-fold StratifiedGroupKFold (project-grouped)",
-        "accuracy": 0.2743,
-        "balanced_accuracy": 0.1343,
-        "f1_macro": 0.1085,
-        "f1_weighted": 0.2217,
-        "precision_macro": 0.0912,
-        "recall_macro": 0.1343
+        "accuracy": 0.3178,
+        "balanced_accuracy": 0.1529,
+        "f1_macro": 0.1183,
+        "f1_weighted": 0.2446,
+        "precision_macro": 0.1007,
+        "recall_macro": 0.1529
       },
       {
         "model": "MLP_Lightweight",
         "cv_scheme": "5-fold StratifiedGroupKFold (project-grouped)",
-        "accuracy": 0.4235,
-        "balanced_accuracy": 0.2269,
-        "f1_macro": 0.2138,
-        "f1_weighted": 0.3765,
-        "precision_macro": 0.256,
-        "recall_macro": 0.2269
+        "accuracy": 0.4154,
+        "balanced_accuracy": 0.2212,
+        "f1_macro": 0.2053,
+        "f1_weighted": 0.369,
+        "precision_macro": 0.217,
+        "recall_macro": 0.2212
       },
       {
         "model": "XGBoost",
         "cv_scheme": "5-fold StratifiedGroupKFold (project-grouped)",
-        "accuracy": 0.4503,
-        "balanced_accuracy": 0.2669,
-        "f1_macro": 0.2542,
-        "f1_weighted": 0.4045,
-        "precision_macro": 0.3497,
-        "recall_macro": 0.2669
+        "accuracy": 0.4406,
+        "balanced_accuracy": 0.2679,
+        "f1_macro": 0.2636,
+        "f1_weighted": 0.403,
+        "precision_macro": 0.3612,
+        "recall_macro": 0.2679
       }
     ],
     "per_class_report_oof": {
       "assign_io": {
-        "precision": 0.25396825396825395,
-        "recall": 0.23880597014925373,
-        "f1-score": 0.24615384615384617,
-        "support": 134.0
+        "precision": 0.18681318681318682,
+        "recall": 0.20987654320987653,
+        "f1-score": 0.19767441860465115,
+        "support": 162.0
       },
       "clock_edge": {
-        "precision": 0.06578947368421052,
-        "recall": 0.025252525252525252,
-        "f1-score": 0.0364963503649635,
-        "support": 198.0
+        "precision": 0.08163265306122448,
+        "recall": 0.01990049751243781,
+        "f1-score": 0.032,
+        "support": 201.0
       },
       "expression": {
-        "precision": 0.49246231155778897,
-        "recall": 0.6074380165289256,
-        "f1-score": 0.543940795559667,
-        "support": 968.0
+        "precision": 0.48006644518272423,
+        "recall": 0.564453125,
+        "f1-score": 0.518850987432675,
+        "support": 1024.0
       },
       "partselect_slice": {
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1-score": 0.0,
-        "support": 124.0
+        "precision": 0.2391304347826087,
+        "recall": 0.05945945945945946,
+        "f1-score": 0.09523809523809523,
+        "support": 185.0
       },
       "pointer_index": {
-        "precision": 0.8461538461538461,
-        "recall": 0.10161662817551963,
-        "f1-score": 0.18144329896907216,
+        "precision": 0.7368421052631579,
+        "recall": 0.12933025404157045,
+        "f1-score": 0.2200392927308448,
         "support": 433.0
       },
       "statement_branch": {
-        "precision": 0.4396423248882265,
-        "recall": 0.6283280085197018,
-        "f1-score": 0.5173169662428759,
-        "support": 939.0
+        "precision": 0.442495126705653,
+        "recall": 0.6241979835013749,
+        "f1-score": 0.5178707224334601,
+        "support": 1091.0
       },
-      "accuracy": 0.45028612303290416,
+      "accuracy": 0.4405684754521964,
       "macro avg": {
-        "precision": 0.3496693683753877,
-        "recall": 0.266906858104321,
-        "f1-score": 0.2542252095484041,
-        "support": 2796.0
+        "precision": 0.36116332530142586,
+        "recall": 0.2678696437874532,
+        "f1-score": 0.2636122527399544,
+        "support": 3096.0
       },
       "weighted avg": {
-        "precision": 0.4660122810671743,
-        "recall": 0.45028612303290416,
-        "f1-score": 0.4045318893470331,
-        "support": 2796.0
+        "precision": 0.44712980770211547,
+        "recall": 0.4405684754521964,
+        "f1-score": 0.4029882708305624,
+        "support": 3096.0
       }
     },
     "global_feature_importance": [
       {
-        "feature": "pattern_blocking_in_seq",
-        "importance": 0.04014,
-        "std": 0.004541,
-        "method": "permutation_importance (f1_macro)",
-        "description": "Heuristic count of '=' inside sequential blocks (review hint, NOT confirmed bug)."
-      },
-      {
         "feature": "blank_lines",
-        "importance": 0.029932,
-        "std": 0.004156,
+        "importance": 0.019451,
+        "std": 0.005657,
         "method": "permutation_importance (f1_macro)",
         "description": "Lines containing only whitespace."
       },
       {
-        "feature": "max_nesting_depth",
-        "importance": 0.029678,
-        "std": 0.005389,
-        "method": "permutation_importance (f1_macro)",
-        "description": "Approximate maximum begin/case/generate nesting depth."
-      },
-      {
-        "feature": "reg_to_port_ratio",
-        "importance": 0.023632,
-        "std": 0.003047,
-        "method": "permutation_importance (f1_macro)",
-        "description": "(reg + logic count) divided by max(1, port count)."
-      },
-      {
         "feature": "comment_lines",
-        "importance": 0.019938,
-        "std": 0.001295,
+        "importance": 0.019222,
+        "std": 0.007087,
         "method": "permutation_importance (f1_macro)",
         "description": "Lines containing single-line or multi-line comments."
       },
       {
-        "feature": "num_inputs",
-        "importance": -0.019224,
-        "std": 0.00481,
+        "feature": "max_nesting_depth",
+        "importance": 0.018265,
+        "std": 0.006618,
         "method": "permutation_importance (f1_macro)",
-        "description": "Number of declared input port identifiers."
-      },
-      {
-        "feature": "avg_declared_width",
-        "importance": 0.017713,
-        "std": 0.003134,
-        "method": "permutation_importance (f1_macro)",
-        "description": "Average numeric declared bit-width across signals/ports."
-      },
-      {
-        "feature": "structural_complexity_score",
-        "importance": 0.015816,
-        "std": 0.007001,
-        "method": "permutation_importance (f1_macro)",
-        "description": "Transparent weighted heuristic structural complexity indicator."
-      },
-      {
-        "feature": "code_lines",
-        "importance": 0.015629,
-        "std": 0.002374,
-        "method": "permutation_importance (f1_macro)",
-        "description": "Non-blank lines containing RTL code after stripping comments."
+        "description": "Approximate maximum begin/case/generate nesting depth."
       },
       {
         "feature": "total_lines",
-        "importance": 0.014976,
-        "std": 0.006875,
+        "importance": 0.015395,
+        "std": 0.005174,
         "method": "permutation_importance (f1_macro)",
         "description": "Total number of lines in the RTL file."
       },
       {
-        "feature": "has_sequential",
-        "importance": 0.014894,
-        "std": 0.003895,
+        "feature": "num_ports",
+        "importance": 0.011847,
+        "std": 0.008658,
         "method": "permutation_importance (f1_macro)",
-        "description": "1 if at least one clock-edge or always_ff block exists, else 0."
+        "description": "Total declared ports (inputs + outputs + inouts)."
       },
       {
-        "feature": "num_instances",
-        "importance": 0.013958,
-        "std": 0.001823,
+        "feature": "code_lines",
+        "importance": 0.011801,
+        "std": 0.003499,
         "method": "permutation_importance (f1_macro)",
-        "description": "Heuristic count of submodule instantiations."
+        "description": "Non-blank lines containing RTL code after stripping comments."
+      },
+      {
+        "feature": "num_wires",
+        "importance": 0.011559,
+        "std": 0.004117,
+        "method": "permutation_importance (f1_macro)",
+        "description": "Number of declared 'wire' net identifiers."
+      },
+      {
+        "feature": "cyclomatic_complexity_approx",
+        "importance": 0.01141,
+        "std": 0.00355,
+        "method": "permutation_importance (f1_macro)",
+        "description": "Approximate cyclomatic complexity (1 + if + case + casex/z + for + ternary)."
+      },
+      {
+        "feature": "total_declared_reg_bits",
+        "importance": 0.010695,
+        "std": 0.00115,
+        "method": "permutation_importance (f1_macro)",
+        "description": "Sum of numeric declared bits across reg/logic signals."
+      },
+      {
+        "feature": "assign_to_always_ratio",
+        "importance": 0.010226,
+        "std": 0.001778,
+        "method": "permutation_importance (f1_macro)",
+        "description": "Continuous assign count divided by max(1, always block count)."
+      },
+      {
+        "feature": "num_if_stmts",
+        "importance": 0.009664,
+        "std": 0.005654,
+        "method": "permutation_importance (f1_macro)",
+        "description": "Count of 'if' conditional statements."
+      },
+      {
+        "feature": "structural_complexity_score",
+        "importance": 0.009642,
+        "std": 0.008855,
+        "method": "permutation_importance (f1_macro)",
+        "description": "Transparent weighted heuristic structural complexity indicator."
       },
       {
         "feature": "op_bitwise",
-        "importance": -0.012225,
-        "std": 0.004787,
+        "importance": 0.009063,
+        "std": 0.004665,
         "method": "permutation_importance (f1_macro)",
         "description": "Count of bitwise/reduction operators (&, |, ^, ~, ^~, ~^)."
       },
       {
         "feature": "num_nonblocking_assigns",
-        "importance": 0.011705,
-        "std": 0.005429,
+        "importance": 0.008633,
+        "std": 0.002991,
         "method": "permutation_importance (f1_macro)",
         "description": "Heuristic count of non-blocking '<=' assignments in procedural blocks."
       },
       {
-        "feature": "num_outputs",
-        "importance": 0.010178,
-        "std": 0.004242,
+        "feature": "num_assign_stmts",
+        "importance": 0.007971,
+        "std": 0.00475,
         "method": "permutation_importance (f1_macro)",
-        "description": "Number of declared output port identifiers."
+        "description": "Count of continuous 'assign' statements."
       }
     ],
-    "selected_feature_count": 57,
+    "selected_feature_count": 61,
     "dropped_constant_features": [
-      "num_logic_vars",
-      "num_always_ff",
-      "num_always_comb",
-      "num_always_latch",
-      "pattern_width_mismatch_hint"
+      "num_always_latch"
     ]
   }
 }

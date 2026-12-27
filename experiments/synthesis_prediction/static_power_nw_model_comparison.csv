@@ -1,4 +1,5 @@
 target,model,n_val,r2_log1p,rmsle,mape_pct,mdae,mae,rmse,r2_raw
+static_power_nw,XGBoost_Deep_log1p,3648,0.8038,1.0581,238.79,32.7552,5912.9408,51090.5847,0.0475
 static_power_nw,XGBoost_log1p,3648,0.7951,1.0816,211.77,35.7583,5929.8962,51178.3716,0.0442
 static_power_nw,HistGradientBoosting_log1p,3648,0.7875,1.1013,240.73,35.4361,5957.8011,51271.6323,0.0408
 static_power_nw,RandomForest_log1p,3648,0.7802,1.12,212.19,33.3763,5881.4535,51768.4406,0.0221

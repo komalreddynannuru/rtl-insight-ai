@@ -124,6 +124,18 @@ def _build_regressors() -> dict[str, Any]:
                 n_jobs=2,
             )
         )
+        models["XGBoost_Deep_log1p"] = wrap(
+            xgb.XGBRegressor(
+                n_estimators=420,
+                max_depth=7,
+                learning_rate=0.05,
+                subsample=0.85,
+                colsample_bytree=0.85,
+                reg_lambda=2.0,
+                random_state=RANDOM_SEED,
+                n_jobs=2,
+            )
+        )
     except Exception:
         pass
     return models

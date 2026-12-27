@@ -252,6 +252,8 @@ def _evaluate_binary(
     X_train_raw, y_train = X_all.iloc[first_tr], y_all[first_tr]
     X_test_raw, y_test = X_all.iloc[first_te], y_all[first_te]
     models_proto = _build_models("binary", 2)
+    if len(X_all) > 8000 and "SVM_RBF" in models_proto:
+        models_proto.pop("SVM_RBF")  # O(n^3) kernel SVM is impractical above 8k rows on 16 GB laptop
     results_table: list[dict[str, Any]] = []
     oof_probs: dict[str, np.ndarray] = {}
     oof_preds: dict[str, np.ndarray] = {}

@@ -1,91 +1,108 @@
 {
   "dataset_name": "Engine 2 Multi-Dataset Pre-Synthesis Pool (MetRex + Pluto + Yosys-Sky130 Clean Benchmarks)",
-  "total_validated_rows": 25603,
+  "total_validated_rows": 26968,
   "metrex_rows": 24029,
-  "added_validated_rows": 1574,
+  "added_validated_rows": 2939,
   "split_counts_total": {
-    "train": 18014,
-    "val": 3805,
-    "test": 3784
+    "train": 19108,
+    "val": 3938,
+    "test": 3922
   },
   "target_nonnull_counts": {
-    "cell_count": 25603,
-    "area_um2": 25603,
-    "delay_ns": 24388,
+    "cell_count": 26968,
+    "area_um2": 26968,
+    "delay_ns": 24288,
     "static_power_nw": 24029
   },
   "source_breakdown": {
     "Pluto_yosys_sky130": {
       "raw": 464,
-      "excluded": 102,
-      "validated": 359,
+      "excluded": 202,
+      "validated": 259,
       "degenerate": 2,
       "yosys_failed": 1
     },
     "Pluto_train_Yosys": {
-      "raw": 1500,
-      "excluded": 697,
-      "validated": 704,
-      "degenerate": 43,
-      "yosys_failed": 56
+      "raw": 3200,
+      "excluded": 1152,
+      "validated": 1672,
+      "yosys_failed": 292,
+      "degenerate": 84
     },
     "VerilogEval_v2_Yosys": {
       "raw": 156,
-      "excluded": 1,
-      "yosys_failed": 18,
-      "validated": 127,
+      "excluded": 15,
+      "yosys_failed": 17,
+      "validated": 114,
       "degenerate": 10
     },
     "RTLLM_Yosys": {
       "raw": 50,
-      "validated": 42,
-      "yosys_failed": 6,
-      "degenerate": 2
+      "excluded": 14,
+      "validated": 31,
+      "yosys_failed": 5
     },
     "RTL_PPA_Reviewed_Yosys": {
       "raw": 41,
-      "validated": 38,
-      "yosys_failed": 3
+      "excluded": 7,
+      "validated": 33,
+      "yosys_failed": 1
     },
     "VeriBugBench_CleanOrigins_Yosys": {
       "raw": 91,
-      "excluded": 6,
-      "validated": 53,
-      "yosys_failed": 31,
-      "degenerate": 1
+      "excluded": 60,
+      "validated": 29,
+      "yosys_failed": 2
     },
     "PyraNet_Clean_Sample_Yosys": {
-      "raw": 500,
-      "excluded": 128,
-      "yosys_failed": 78,
-      "validated": 251,
-      "degenerate": 43
+      "raw": 1200,
+      "excluded": 324,
+      "yosys_failed": 209,
+      "validated": 587,
+      "degenerate": 80
+    },
+    "BuggyVerilog_Fixed_Yosys": {
+      "raw": 1200,
+      "excluded": 955,
+      "validated": 187,
+      "yosys_failed": 54,
+      "degenerate": 4
+    },
+    "RTL_Augmented_v3_Yosys": {
+      "raw": 213,
+      "excluded": 110,
+      "validated": 27,
+      "yosys_failed": 75,
+      "degenerate": 1
     }
   },
   "audit_counts": {
-    "excluded_duplicate_normalized_rtl": 710,
-    "excluded_metrex_heldout_overlap": 209,
-    "parse_partial_unsupported": 15,
-    "validated_synthesized": 1574,
-    "degenerate_single_cell": 101,
-    "yosys_synth_failed_or_zero_cell": 193
+    "excluded_duplicate_normalized_rtl": 1408,
+    "excluded_large_for_batch_yosys": 805,
+    "excluded_metrex_heldout_overlap": 412,
+    "parse_partial_unsupported": 159,
+    "parse_syntax_error": 53,
+    "parse_empty_or_unreadable": 2,
+    "validated_synthesized": 2939,
+    "degenerate_single_cell": 181,
+    "yosys_synth_failed_or_zero_cell": 656
   },
   "hash_overlap_across_splits": 0,
-  "original_record_count": 28670,
-  "validated_count": 25603,
-  "unverified_count": 1369,
-  "excluded_count": 1698,
-  "exact_duplicate_count": 1458,
-  "rtl_parse_success_rate": 0.9994,
+  "original_record_count": 32483,
+  "validated_count": 26968,
+  "unverified_count": 1912,
+  "excluded_count": 3603,
+  "exact_duplicate_count": 2156,
+  "rtl_parse_success_rate": 0.9979,
   "label_distribution": {
-    "cell_count": 25603,
-    "area_um2": 25603,
-    "delay_ns": 24388,
+    "cell_count": 26968,
+    "area_um2": 26968,
+    "delay_ns": 24288,
     "static_power_nw": 24029
   },
   "audit_reason_counts": {
-    "validated": 25603,
-    "unverified_sv_or_yosys_failed_or_degenerate": 1369,
-    "excluded_duplicate_or_metrex_overlap_or_syntax": 1698
+    "validated": 26968,
+    "unverified_sv_or_yosys_failed_or_degenerate": 1912,
+    "excluded_duplicate_or_metrex_overlap_or_syntax": 3603
   }
 }

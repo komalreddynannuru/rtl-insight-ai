@@ -1,28 +1,28 @@
 {
   "dataset_name": "Engine 1 Multi-Dataset Defect Detection Pool",
-  "total_validated_rows": 6687,
+  "total_validated_rows": 16322,
   "label_distribution": {
-    "clean_0": 3126,
-    "defect_or_bug_1": 3561
+    "clean_0": 8565,
+    "defect_or_bug_1": 7757
   },
   "origin_distribution": {
+    "clean_reference": 5628,
+    "curated_verilog_bug": 4565,
     "generated_mutation": 2427,
-    "clean_reference": 2106,
+    "curated_verilog_fix": 2267,
     "real_world_commit_bug": 706,
     "real_world_verified_fix": 670,
-    "curated_verilog_bug": 369,
-    "curated_verilog_fix": 350,
     "benchmark_student_bug": 59
   },
   "fault_family_distribution": {
-    "expression": 968,
-    "statement_branch": 939,
+    "statement_branch": 1091,
+    "expression": 1024,
     "pointer_index": 433,
-    "clock_edge": 198,
-    "assign_io": 134,
-    "partselect_slice": 124
+    "clock_edge": 201,
+    "partselect_slice": 185,
+    "assign_io": 162
   },
-  "unique_groups": 2342,
+  "unique_groups": 6278,
   "source_breakdown": {
     "VeriBugBench_v1": {
       "raw": 2518,
@@ -47,6 +47,25 @@
       "validated_label_0": 350,
       "excluded_duplicate": 19,
       "excluded_syntax_error": 4
+    },
+    "BuggyVerilog_Train": {
+      "raw": 11108,
+      "validated": 5813,
+      "validated_label_1": 3896,
+      "validated_label_0": 1917,
+      "excluded_duplicate": 4886,
+      "excluded_syntax_error": 400,
+      "excluded_conflicting_label": 9
+    },
+    "RTL_Augmented_v3": {
+      "raw": 528,
+      "validated": 506,
+      "validated_label_0": 206,
+      "excluded_syntax_error": 9,
+      "excluded_duplicate": 8,
+      "excluded_empty_or_unreadable": 2,
+      "validated_label_1": 300,
+      "excluded_conflicting_label": 3
     },
     "CirFix_Benchmarks": {
       "raw": 114,
@@ -80,16 +99,17 @@
       "validated_label_0": 232
     },
     "Pluto_Train_Clean": {
-      "raw": 1021,
-      "validated": 1000,
-      "validated_label_0": 1000,
-      "excluded_duplicate": 21
+      "raw": 2479,
+      "validated": 2316,
+      "validated_label_0": 2316,
+      "excluded_duplicate": 163
     },
     "PyraNet_Clean": {
-      "raw": 640,
-      "validated": 500,
-      "validated_label_0": 500,
-      "excluded_duplicate": 140
+      "raw": 3019,
+      "validated": 2500,
+      "validated_label_0": 2500,
+      "excluded_duplicate": 518,
+      "excluded_syntax_error": 1
     }
   },
   "excluded_external_dataset_audit": {
@@ -105,16 +125,16 @@
     "rows_with_explicit_bug_comments": 2253,
     "decision": "Excluded from training (high syntax_error rate + explicit '// Bug:' comments leak comment_lines)"
   },
-  "original_record_count": 10142,
-  "validated_count": 6687,
+  "original_record_count": 25615,
+  "validated_count": 16322,
   "unverified_count": 0,
-  "excluded_count": 3455,
-  "exact_duplicate_count": 245,
-  "rtl_parse_success_rate": 0.8203,
+  "excluded_count": 9293,
+  "exact_duplicate_count": 5659,
+  "rtl_parse_success_rate": 0.9128,
   "audit_reason_counts": {
-    "validated": 6687,
+    "validated": 16322,
     "excluded_dpo_syntax_and_comment_leak": 2774,
-    "excluded_syntax_error": 351,
-    "excluded_duplicate_or_conflict": 322
+    "excluded_syntax_error": 761,
+    "excluded_duplicate_or_conflict": 5748
   }
 }

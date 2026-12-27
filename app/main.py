@@ -123,7 +123,7 @@ with c1:
         <div class="soft-card soft-card-accent">
           <strong>Code Health & Pattern Check (Engine 1)</strong> &nbsp; {pill_d}<br/>
           <small>
-            Combines rule-based Verilog checks with AI classification trained on 6,687 validated designs across 10 audited datasets (real-world HWE-bench bugs, VeriDebug, VeriBugBench, CirFix &amp; clean baselines).<br/>
+            Combines rule-based Verilog checks with AI classification trained on 16,322 validated designs across 12 audited datasets (BuggyVerilog, HWE-bench real bugs, RTL-Augmented-v3, VeriDebug, VeriBugBench &amp; clean baselines).<br/>
             Explains key structural signals with SHAP visualizations.
           </small>
         </div>
@@ -140,7 +140,7 @@ with c2:
         <div class="soft-card soft-card-blue">
           <strong>Pre-Synthesis Estimator (Engine 2)</strong> &nbsp; {pill_s}<br/>
           <small>
-            Estimates {n_tgts} strictly pre-synthesis logic metrics (standard-cell count, silicon area in µm², critical delay in ns, and static power in nW) trained on 25,603 validated Yosys + Sky130 designs (zero post-P&amp;R data).
+            Estimates {n_tgts} strictly pre-synthesis logic metrics (standard-cell count, silicon area in µm², critical delay in ns, and static power in nW) trained on 26,968 validated Yosys + Sky130 designs across 10 audited pre-P&amp;R pools (zero post-P&amp;R data).
           </small>
         </div>
         """,
@@ -197,8 +197,8 @@ with st.expander("Methodology, Scientific Scope & Technical Notes"):
     st.markdown(
         """
         - **Advisory & Early-Stage Guidance:** RTL Insight AI provides static RTL analysis and early ML estimates. Predictions are **not** equivalent to formal simulation verification or commercial EDA synthesis signoff.
-        - **Engine 1 Scope:** Trained on `6,687` balanced RTL designs (`3,126` clean baselines/fixes vs `3,561` real-world HWE-bench bugs, curated VeriDebug/CirFix bugs, and VeriBugBench mutations). Flagged patterns indicate review candidates, not confirmed hardware bugs.
-        - **Engine 2 Scope:** Trained on `25,603` validated pre-layout RTL designs synthesized strictly with **Yosys + Skywater 130nm PDK** (`MetRex` + `Pluto` + `Pluto-train` + `VerilogEval` + `RTLLM` + `a015kh` + `VeriBugBench` origins + `PyraNet-Clean` via `yowasp-yosys`). Reflects pre-layout logic synthesis only (zero post-P&R data).
+        - **Engine 1 Scope:** Trained on `16,322` balanced RTL designs across 12 audited datasets (`8,565` clean baselines/fixes vs `7,757` BuggyVerilog curated bugs, real-world HWE-bench commits, RTL-Augmented-v3 bugs, VeriDebug, CirFix & VeriBugBench mutations). Flagged patterns indicate review candidates, not confirmed hardware bugs.
+        - **Engine 2 Scope:** Trained on `26,968` validated pre-layout RTL designs synthesized strictly with **Yosys + Skywater 130nm PDK** (`MetRex` + `Pluto` + `Pluto-train` + `PyraNet-Clean` + `BuggyVerilog` fixed + `VerilogEval` + `RTL_PPA_Reviewed` + `RTLLM` + `VeriBugBench` origins + `RTL-Augmented-v3` via `yowasp-yosys`). Reflects pre-layout logic synthesis only (zero post-P&R data).
         - **Privacy:** Uploaded RTL source code is analyzed in session memory only and is **not** stored in the local history database.
         """
     )

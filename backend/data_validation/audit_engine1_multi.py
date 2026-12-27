@@ -39,6 +39,24 @@ from backend.rtl_parser import parse_rtl_source
 OUT_CSV = ROOT / "datasets" / "processed" / "engine1_multidataset_validated.csv"
 AUDIT_JSON = ROOT / "datasets" / "reports" / "engine1_multi_audit_report.json"
 
+RTLAUG_TO_FAMILY: dict[str, str] = {
+    "operator_typo": "expression",
+    "off_by_one_counter": "expression",
+    "inverted_condition": "statement_branch",
+    "missing_enable": "statement_branch",
+    "missing_reset": "statement_branch",
+    "state_transition": "statement_branch",
+    "case_swap": "statement_branch",
+    "missing_else_latch": "statement_branch",
+    "wrong_bitwidth": "partselect_slice",
+    "concat_swap": "partselect_slice",
+    "width_bit_cutoff": "partselect_slice",
+    "blocking_nonblocking": "assign_io",
+    "unconnected_port": "assign_io",
+    "signal_typo": "assign_io",
+    "delayed_signal": "clock_edge",
+}
+
 VERIDEBUG_TO_FAMILY: dict[str, str] = {
     "logic": "expression",
     "comparison": "expression",
@@ -235,6 +253,90 @@ def build_engine1_multidataset() -> dict[str, Any]:
                 fault_family=None,
             )
 
+    # 3b. WANGNingroci/BuggyVerilog streamed training pairs (['text'] = [prompt_with_buggy, json_fix])
+    bv_gen_p = raw_dir / "buggyverilog" / "generative_sample.jsonl"
+    if bv_gen_p.exists():
+        for idx, line in enumerate(bv_gen_p.read_text(encoding="utf-8", errors="replace").splitlines()):
+            if not line.strip():
+                continue
+            try:
+                raw_obj = json.loads(line)
+            except Exception:
+                continue
+            bc = orig = mod = ""
+            if isinstance(raw_obj.get("text"), list) and len(raw_obj["text"]) >= 2:
+                p0 = str(raw_obj["text"][0])
+                marker = "buggy code segment:\n"
+                pos_s = p0.find(marker)
+                code_part = p0[pos_s + len(marker) :] if pos_s != -1 else p0
+                end_m = code_part.rfind("endmodule")
+                if end_m == -1:
+                    continue
+                bc = code_part[: end_m + len("endmodule")]
+                try:
+                    fix_obj = json.loads(str(raw_obj["text"][1]))
+                    mod = str(fix_obj.get("buggy_code") or "")
+                    orig = str(fix_obj.get("correct_code") or "")
+                except Exception:
+                    continue
+            else:
+                bc = str(raw_obj.get("buggy_code") or "")
+                orig = str(raw_obj.get("original") or "")
+                mod = str(raw_obj.get("modified") or "")
+            if not (bc and orig and mod and mod != orig and mod in bc):
+                continue
+            fc = bc.replace(mod, orig, 1)
+            mod_name = _extract_module_name(bc, f"bv_{idx}")
+            gid = f"buggyverilog::{mod_name}"
+            _try_add(
+                source_dataset="BuggyVerilog_Train",
+                record_id=f"{mod_name}::buggy_{idx}",
+                group_id=gid,
+                rtl_code=bc,
+                label=1,
+                origin="curated_verilog_bug",
+                fault_family=None,
+            )
+            _try_add(
+                source_dataset="BuggyVerilog_Train",
+                record_id=f"{mod_name}::fixed_{idx}",
+                group_id=gid,
+                rtl_code=fc,
+                label=0,
+                origin="curated_verilog_fix",
+                fault_family=None,
+            )
+
+    # 3c. architect-ubc-capstone/rtl-augmented-v3 (MIT domain-categorized RTL bugs + clean sources)
+    ra_p = raw_dir / "rtl_augmented_v3" / "extracted_pairs.jsonl"
+    if ra_p.exists():
+        for idx, line in enumerate(ra_p.read_text(encoding="utf-8", errors="replace").splitlines()):
+            if not line.strip():
+                continue
+            r = json.loads(line)
+            proj = str(r.get("project") or f"ra_{idx}")
+            gid = f"rtlaug::{proj}"
+            if r.get("kind") == "source_clean" and r.get("clean_code"):
+                _try_add(
+                    source_dataset="RTL_Augmented_v3",
+                    record_id=f"{proj}::clean_{idx}",
+                    group_id=gid,
+                    rtl_code=str(r["clean_code"]),
+                    label=0,
+                    origin="clean_reference",
+                )
+            elif r.get("kind") == "bug_pair" and r.get("buggy_code"):
+                fam = RTLAUG_TO_FAMILY.get(str(r.get("bug_category") or "").lower().strip())
+                _try_add(
+                    source_dataset="RTL_Augmented_v3",
+                    record_id=f"{proj}::bug_{idx}",
+                    group_id=gid,
+                    rtl_code=str(r["buggy_code"]),
+                    label=1,
+                    origin="curated_verilog_bug",
+                    fault_family=fam,
+                )
+
     # 4. pasantiesteban/CirFix_Repair benchmarks (deduped strictly against VeriBugBench)
     cf_dir = raw_dir / "cirfix" / "benchmarks"
     if cf_dir.exists():
@@ -314,7 +416,7 @@ def build_engine1_multidataset() -> dict[str, Any]:
     if pt_pq.exists():
         pt_added = 0
         for idx, row in pd.read_parquet(pt_pq).iterrows():
-            if pt_added >= 1000:
+            if pt_added >= 2400:
                 break
             pid = str(row.get("id") or f"pt_{idx}")
             code = str(row.get("unopt") or "")
@@ -331,11 +433,13 @@ def build_engine1_multidataset() -> dict[str, Any]:
                 if len(records) > before_n:
                     pt_added += 1
 
-    pn_p = raw_dir / "pyranet_clean" / "train_sample.jsonl"
+    pn_p = raw_dir / "pyranet_clean" / "train_sample24mb.jsonl"
+    if not pn_p.exists():
+        pn_p = raw_dir / "pyranet_clean" / "train_sample.jsonl"
     if pn_p.exists():
         pn_added = 0
         for idx, line in enumerate(pn_p.read_text(encoding="utf-8", errors="replace").splitlines()):
-            if pn_added >= 500:
+            if pn_added >= 2500:
                 break
             if not line.strip():
                 continue
