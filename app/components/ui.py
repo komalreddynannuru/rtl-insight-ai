@@ -134,6 +134,103 @@ def inject_theme() -> None:
             font-size: 0.85rem;
             margin-bottom: 0.45rem;
         }
+        /* Engaging custom sidebar theme */
+        [data-testid="stSidebar"] {
+            background: linear-gradient(180deg, #0b1f33 0%, #102a43 52%, #0f2942 100%);
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        [data-testid="stSidebar"] * {
+            color: #e2e8f0;
+        }
+        [data-testid="stSidebar"] [data-testid="stPageLink-NavLink"] {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 10px;
+            padding: 0.42rem 0.7rem;
+            margin-bottom: 0.28rem;
+            transition: all 0.16s ease;
+        }
+        [data-testid="stSidebar"] [data-testid="stPageLink-NavLink"]:hover {
+            background: rgba(13, 148, 136, 0.24);
+            border-color: rgba(45, 212, 191, 0.55);
+            transform: translateX(2px);
+        }
+        [data-testid="stSidebar"] [data-testid="stPageLink-NavLink"][aria-current="page"] {
+            background: linear-gradient(90deg, rgba(13, 148, 136, 0.42), rgba(27, 73, 101, 0.55));
+            border: 1px solid #2dd4bf;
+            box-shadow: 0 2px 10px rgba(13, 148, 136, 0.22);
+        }
+        [data-testid="stSidebar"] .stSelectbox div[data-baseweb="select"] > div {
+            background-color: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.16);
+            color: #f8fafc;
+        }
+        [data-testid="stSidebar"] .stButton button {
+            background: linear-gradient(90deg, #0d9488, #1b4965);
+            color: #ffffff;
+            border: 1px solid rgba(45, 212, 191, 0.4);
+            border-radius: 9px;
+            font-weight: 600;
+        }
+        [data-testid="stSidebar"] .stButton button:hover {
+            border-color: #5eead4;
+            filter: brightness(1.08);
+        }
+        .sb-brand {
+            background: linear-gradient(135deg, rgba(13, 148, 136, 0.26), rgba(27, 73, 101, 0.45));
+            border: 1px solid rgba(94, 234, 212, 0.28);
+            border-radius: 12px;
+            padding: 0.85rem 0.95rem;
+            margin-bottom: 0.85rem;
+        }
+        .sb-brand-title {
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: #ffffff !important;
+            letter-spacing: -0.01em;
+            margin: 0;
+        }
+        .sb-brand-sub {
+            font-size: 0.74rem;
+            color: #cbd5e1 !important;
+            margin-top: 0.2rem;
+        }
+        .sb-sec-label {
+            font-size: 0.70rem;
+            font-weight: 700;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            color: #5eead4 !important;
+            margin: 0.75rem 0 0.38rem 0.15rem;
+        }
+        .sb-active-card {
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            border-left: 3px solid #2dd4bf;
+            border-radius: 10px;
+            padding: 0.75rem 0.85rem;
+            margin: 0.55rem 0 0.7rem 0;
+        }
+        .sb-kpi-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.45rem;
+            margin-top: 0.45rem;
+        }
+        .sb-kpi-box {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 7px;
+            padding: 0.35rem 0.5rem;
+        }
+        .sb-kpi-val {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #ffffff !important;
+        }
+        .sb-kpi-lbl {
+            font-size: 0.68rem;
+            color: #94a3b8 !important;
+        }
         </style>
         """,
         unsafe_allow_html=True,

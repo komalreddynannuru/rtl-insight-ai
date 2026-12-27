@@ -187,6 +187,10 @@ with col_r:
             )
     if ds_rows:
         st.dataframe(pd.DataFrame(ds_rows), width="stretch", hide_index=True)
+        try:
+            st.page_link("pages/6_Dataset_Quality_Dashboard.py", label="Open Detailed Dataset Quality Audits", icon="📈")
+        except Exception:
+            pass
 
 # 5. Methodology & Scope Notes (Cleanly organized, never cluttering the main view)
 with st.expander("Methodology, Scientific Scope & Technical Notes"):

@@ -160,30 +160,103 @@ def set_active_analysis(bundle: dict[str, Any]) -> None:
     st.session_state["active_analysis"] = bundle
 
 
+def _safe_page_link(page_rel: str, label: str, icon: str) -> None:
+    """Render st.page_link cleanly even during isolated AppTest single-file runs."""
+    try:
+        st.page_link(page_rel, label=label, icon=icon, width="stretch")
+    except Exception:
+        pass
+
+
 def render_sidebar_status() -> None:
-    """Display a calm, helpful active-design card in the sidebar across all pages."""
+    """Engaging custom sidebar focused strictly on AI Models & Results windows."""
     with st.sidebar:
-        st.markdown("### Active Design")
+        # 1. Brand header with live model readiness pill
+        d_ok = get_defect_engine().is_available()
+        s_ok = get_synthesis_engine().is_available()
+        online_cnt = int(d_ok) + int(s_ok)
+        dot_color = "#2dd4bf" if online_cnt == 2 else ("#fbbf24" if online_cnt == 1 else "#94a3b8")
+        st.markdown(
+            f"""
+            <a href="/" target="_self" style="text-decoration:none;">
+              <div class="sb-brand">
+                <div class="sb-brand-title">RTL Insight AI</div>
+                <div class="sb-brand-sub">
+                  <span style="color:{dot_color};">●</span> {online_cnt}/2 AI Engines Ready &bull; Sky130 Pre-Synth
+                </div>
+              </div>
+            </a>
+            """,
+            unsafe_allow_html=True,
+        )
+
+        # 2. Focused Sidebar Navigation: AI Models + Results Only
+        st.markdown('<div class="sb-sec-label">AI Models</div>', unsafe_allow_html=True)
+        _safe_page_link("pages/2_Defect_Detection.py", "Defect Detection Model", "🛡️")
+        _safe_page_link("pages/3_Synthesis_Prediction.py", "Pre-Synthesis PPA Model", "⚡")
+        _safe_page_link("pages/8_Train_and_Improve_Models.py", "Train & Improve Models", "🧠")
+
+        st.markdown('<div class="sb-sec-label">Results & Reports</div>', unsafe_allow_html=True)
+        _safe_page_link("pages/1_RTL_Upload_and_Validation.py", "RTL Upload & Parse Results", "📤")
+        _safe_page_link("pages/5_RTL_Quality_Assessment.py", "Quality & Risk Results", "✅")
+        _safe_page_link("pages/4_Design_Comparison.py", "Design Comparison Results", "⚖️")
+        _safe_page_link("pages/7_Reports_and_History.py", "Reports & Analysis History", "📄")
+
+        # 3. Live Active Design Scorecard
+        st.markdown('<div class="sb-sec-label">Active Design</div>', unsafe_allow_html=True)
         active = get_active_analysis()
         if active and active.get("ok"):
             qa = active.get("quality_result") or {}
-            st.success(f"**{active['design_name']}**")
-            st.caption(
-                f"Quality: {qa.get('transparent_checklist_index', 'N/A')}/100  \n"
-                f"Priority: {(qa.get('risk_analysis') or {}).get('review_priority', 'N/A')}"
+            sr = active.get("synthesis_result") or {}
+            preds = sr.get("predictions") or {}
+            cells_val = (preds.get("cell_count") or {}).get("predicted_value")
+            cells_str = f"{cells_val:.1f}" if isinstance(cells_val, (int, float)) else "—"
+            score_val = qa.get("transparent_checklist_index", "—")
+            prio = (qa.get("risk_analysis") or {}).get("review_priority", "Ready")
+            st.markdown(
+                f"""
+                <div class="sb-active-card">
+                  <div style="font-weight:700;font-size:0.9rem;color:#ffffff;word-break:break-all;">
+                    {active['design_name']}
+                  </div>
+                  <div style="font-size:0.73rem;color:#5eead4;margin-top:0.15rem;">{prio}</div>
+                  <div class="sb-kpi-grid">
+                    <div class="sb-kpi-box">
+                      <div class="sb-kpi-val">{score_val}/100</div>
+                      <div class="sb-kpi-lbl">Quality Index</div>
+                    </div>
+                    <div class="sb-kpi-box">
+                      <div class="sb-kpi-val">{cells_str}</div>
+                      <div class="sb-kpi-lbl">Sky130 Cells</div>
+                    </div>
+                  </div>
+                </div>
+                """,
+                unsafe_allow_html=True,
             )
         else:
-            st.info("No design selected yet.")
-            st.caption("Load a quick sample below or upload your `.v`/`.sv` file on **RTL Upload & Validation**.")
+            st.markdown(
+                """
+                <div class="sb-active-card">
+                  <div style="font-weight:600;font-size:0.84rem;color:#f8fafc;">No RTL loaded yet</div>
+                  <div style="font-size:0.73rem;color:#94a3b8;margin-top:0.2rem;">
+                    Load a quick sample below or open <b>RTL Upload &amp; Parse Results</b>.
+                  </div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
+        # 4. Interactive Sample Switcher
         ex_names = [fn for fn in BUILTIN_EXAMPLES if (EXAMPLES_DIR / fn).exists()]
         if ex_names:
             pick = st.selectbox(
-                "Quick sample",
+                "Quick sample RTL",
                 options=ex_names,
                 format_func=lambda f: BUILTIN_EXAMPLES[f]["label"],
                 key="sidebar_sample_pick",
             )
-            if st.button("Load Sample", key="sidebar_load_btn", width="stretch"):
+            if st.button("Analyze Sample", key="sidebar_load_btn", width="stretch"):
                 res = load_example_analysis(pick, save_to_history=False)
                 if res.get("ok"):
                     set_active_analysis(res)

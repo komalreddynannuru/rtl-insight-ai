@@ -2,6 +2,9 @@
 headless = true
 maxUploadSize = 5
 
+[client]
+showSidebarNavigation = false
+
 [browser]
 gatherUsageStats = false
 
